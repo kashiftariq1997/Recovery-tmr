@@ -1,0 +1,4 @@
+{
+  "name": "Payment Customization",
+  "description": "A Payment Customization function to hide Afterpay and Paypal based on custom logic"
+}

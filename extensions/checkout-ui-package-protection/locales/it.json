@@ -1,0 +1,41 @@
+{
+  "label": "Protezione Spedizione",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Informazioni Protezione Spedizione",
+  "defaultContent": "Proteggi il tuo ordine da perdita, danni o furto durante la spedizione.",
+
+  "popup": {
+    "title": {
+      "selected": "Ti abbiamo coperto.",
+      "unselected": "Potremmo coprirti."
+    },
+    "subtitle": "La nostra Protezione Spedizione interna ti dà tranquillità al checkout coprendo i problemi di consegna comuni.",
+
+    "features": {
+      "protection": {
+        "title": "Protezione Ordine",
+        "description": "Copriremo il tuo ordine se viene perso, rubato o danneggiato durante la consegna."
+      },
+      "instantResolution": {
+        "title": "Risoluzioni Rapide",
+        "description": "Richiedi facilmente una sostituzione o un rimborso — nessuna terza parte coinvolta."
+      },
+      "claimSupport": {
+        "title": "Supporto Reattivo",
+        "description": "Rispondiamo rapidamente ai reclami, di solito entro un'ora durante l'orario di lavoro."
+      },
+      "carbonNeutral": {
+        "title": "Spedizione Neutrale al Carbonio",
+        "description": "Compensiamo le emissioni dalla consegna del tuo ordine — senza costi aggiuntivi per te."
+      }
+    },
+
+    "disclaimer": "La Protezione Spedizione è fornita direttamente dal nostro team. Copre perdita, furto o danni durante il transito per ordini idonei. I reclami devono essere inviati entro 10 giorni dalla consegna o data di consegna prevista. Questa protezione non è rimborsabile e si applica solo agli ordini con l'opzione selezionata al checkout.",
+
+    "links": {
+      "fileClaim": "Invia un Reclamo",
+      "privacy": "Politica sulla Privacy",
+      "terms": "Termini di Utilizzo"
+    }
+  }
+}

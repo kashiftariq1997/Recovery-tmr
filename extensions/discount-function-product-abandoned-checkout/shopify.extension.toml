@@ -1,0 +1,22 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "discount-function-product-abandoned-checkout"
+uid = "e0c82e1d-3363-faec-56ea-900d4c1ef92a98808db6"
+type = "function"
+
+description = "t:description"
+
+[[extensions.targeting]]
+target = "cart.lines.discounts.generate.run"
+input_query = "src/cart_lines_discounts_generate_run.graphql"
+export = "cart-lines-discounts-generate-run"
+
+[extensions.build]
+command = ""
+path = "dist/function.wasm"
+
+[extensions.ui.paths]
+create = "/app/function/abandoned-checkout-discount/:functionId"
+details = "/app/function/discount/:functionId/edit/:id"

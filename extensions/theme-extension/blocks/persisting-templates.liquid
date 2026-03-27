@@ -1,0 +1,570 @@
+{% if request.design_mode == false %}
+  {%- liquid
+    assign persisting_templates_empty = '' | split: ''
+    assign persisting_templates = shop.metafields['$app:tmr_app'].persisting_templates_production.value | default: persisting_templates_empty
+    if block.settings.is_development_environment
+      assign persisting_templates = shop.metafields['$app:tmr_app'].persisting_templates_development.value | default: persisting_templates
+    endif
+  -%}
+
+  <script>
+    (function() {
+      'use strict';
+
+      if (typeof window === 'undefined' ||
+          typeof localStorage === 'undefined' ||
+          typeof URL === 'undefined' ||
+          typeof MutationObserver === 'undefined') {
+        return;
+      }
+
+      const STORAGE_KEY = 'tmr_persisting_template';
+      const STORAGE_TIMESTAMP_KEY = 'tmr_persisting_template_timestamp';
+      const TEMPLATE_PARAM = 'view';
+      const HOME_PATH = '/';
+      const DEBUG = {{ block.settings.enable_debugging | json }};
+
+      function debug() {
+        if (!DEBUG) return;
+        if (typeof console === 'undefined' || !console.debug) return;
+        console.debug.apply(console, ['[TMR Persisting]:'].concat(Array.prototype.slice.call(arguments)));
+      }
+
+      function parseTTL(ttlString) {
+        if (!ttlString || typeof ttlString !== 'string') return null;
+
+        const normalized = ttlString.trim().toLowerCase();
+        const match = normalized.match(/^(\d+(?:\.\d+)?)\s*(minute|minutes|min|hour|hours|h|day|days|d|week|weeks|w|month|months|mo)s?$/i);
+
+        if (!match) return null;
+
+        const value = parseFloat(match[1]);
+        const unit = match[2];
+
+        const timeUnits = {
+          'minute': 60 * 1000,
+          'minutes': 60 * 1000,
+          'min': 60 * 1000,
+          'hour': 60 * 60 * 1000,
+          'hours': 60 * 60 * 1000,
+          'h': 60 * 60 * 1000,
+          'day': 24 * 60 * 60 * 1000,
+          'days': 24 * 60 * 60 * 1000,
+          'd': 24 * 60 * 60 * 1000,
+          'week': 7 * 24 * 60 * 60 * 1000,
+          'weeks': 7 * 24 * 60 * 60 * 1000,
+          'w': 7 * 24 * 60 * 60 * 1000,
+          'month': 30 * 24 * 60 * 60 * 1000,
+          'months': 30 * 24 * 60 * 60 * 1000,
+          'mo': 30 * 24 * 60 * 60 * 1000
+        };
+
+        const multiplier = timeUnits[unit];
+        if (!multiplier) return null;
+
+        return value * multiplier;
+      }
+
+      const config = {
+        currentPage: {{ template.name | json }},
+        currentTemplate: (function() {
+          const liquidTemplate = {{ template.suffix | json }};
+          if (liquidTemplate) return liquidTemplate;
+
+          try {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('view') || null;
+          } catch (e) {
+            return null;
+          }
+        })(),
+        currentPath: {{ request.path | json }},
+        currentProductId: {{ product.id | json }},
+        currentCollectionId: {{ collection.id | json }},
+        isDevTheme: {{ block.settings.is_development_environment | json }} && (typeof Shopify !== 'undefined' && Shopify.theme && Shopify.theme.role && Shopify.theme.role !== 'main'),
+        persistingTemplates: (function() {
+          try {
+            const templates = {{ persisting_templates | json }};
+            if (!Array.isArray(templates)) return [];
+
+            const now = Date.now();
+            return templates.filter(function(template) {
+              if (!template || !template.template) return false;
+
+              if (!template.start_time && !template.end_time) return true;
+
+              const startTime = template.start_time ? new Date(template.start_time).getTime() : null;
+              const endTime = template.end_time ? new Date(template.end_time).getTime() : null;
+
+              if (startTime && !endTime) return now >= startTime;
+              if (!startTime && endTime) return now <= endTime;
+              if (startTime && endTime) return now >= startTime && now <= endTime;
+
+              return true;
+            });
+          } catch (e) {
+            debug('Failed to parse persisting templates:', e);
+            return [];
+          }
+        })()
+      };
+
+      function safeExecute(fn, context) {
+        try {
+          return fn();
+        } catch (error) {
+          debug(`Error in ${context || 'operation'}:`, error.message);
+          return null;
+        }
+      }
+
+      const storage = {
+        get: function(key) {
+          return safeExecute(function() {
+            return localStorage.getItem(key);
+          }, 'localStorage.getItem');
+        },
+        set: function(key, value) {
+          return safeExecute(function() {
+            return localStorage.setItem(key, value);
+          }, 'localStorage.setItem');
+        },
+        remove: function(key) {
+          return safeExecute(function() {
+            return localStorage.removeItem(key);
+          }, 'localStorage.removeItem');
+        }
+      };
+
+      const urlHelpers = {
+        getCurrentUrl: function() {
+          return safeExecute(function() {
+            return new URL(window.location.href);
+          }, 'URL parsing');
+        },
+        isHomePage: function(url) {
+          if (!url) return false;
+
+          let pathname = url.pathname;
+          const localeMatch = pathname.match(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/);
+          if (localeMatch) {
+            pathname = pathname.substring(localeMatch[0].length) || '/';
+          }
+
+          return pathname === HOME_PATH;
+        },
+        hasTemplateParam: function(url) {
+          return url && url.searchParams.has(TEMPLATE_PARAM);
+        },
+        isSameOrigin: function(href) {
+          try {
+            const url = new URL(href, window.location.origin);
+            return url.origin === window.location.origin;
+          } catch {
+            return false;
+          }
+        },
+        getSurfaceFromUrl: function(url) {
+          if (!url) return null;
+
+          let pathname = url.pathname;
+          const localeMatch = pathname.match(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/);
+          if (localeMatch) {
+            pathname = pathname.substring(localeMatch[0].length) || '/';
+          }
+
+          if (pathname === HOME_PATH) return 'index';
+          if (pathname.startsWith('/collections/')) return 'collection';
+          if (pathname.startsWith('/products/')) return 'product';
+          if (pathname.startsWith('/pages/')) return 'page';
+          if (pathname.startsWith('/blogs/') && pathname.match(/\/blogs\/[^\/]+\/articles\//)) return 'article';
+          if (pathname.startsWith('/blogs/') && pathname.match(/\/blogs\/[^\/]+\/?$/)) return 'blog';
+
+          return null;
+        }
+      };
+
+      function getValidTemplateForPage(page, productId, collectionId) {
+        productId = productId || null;
+        collectionId = collectionId || null;
+
+        for (let i = 0; i < config.persistingTemplates.length; i++) {
+          const template = config.persistingTemplates[i];
+          if (!template.template) continue;
+
+          if (template.global === true) {
+            return template.template;
+          }
+
+          if (!template.surfaces || !Array.isArray(template.surfaces) || template.surfaces.length === 0) {
+            continue;
+          }
+
+          if (!template.surfaces.includes(page)) {
+            continue;
+          }
+
+          if (page === 'product' && productId) {
+            if (template.products && Array.isArray(template.products) && template.products.length > 0) {
+              const productGid = `gid://shopify/Product/${productId}`;
+              if (!template.products.includes(productGid)) {
+                continue;
+              }
+            }
+          }
+
+          if (page === 'collection' && collectionId) {
+            if (template.collections && Array.isArray(template.collections) && template.collections.length > 0) {
+              const collectionGid = `gid://shopify/Collection/${collectionId}`;
+              if (!template.collections.includes(collectionGid)) {
+                continue;
+              }
+            }
+          }
+
+          return template.template;
+        }
+
+        return null;
+      }
+
+      function isValidTemplate(template) {
+        if (!template || typeof template !== 'string' || template.length === 0) return false;
+
+        return config.persistingTemplates.some(function(template_config) {
+          return template_config.template === template;
+        });
+      }
+
+      function hasTemplateExpiredByTTL(template) {
+        if (!template) return false;
+
+        const templateConfig = config.persistingTemplates.find(function(c) {
+          return c.template === template;
+        });
+
+        if (!templateConfig || !templateConfig.time_to_live) {
+          return false;
+        }
+
+        const ttlMs = parseTTL(templateConfig.time_to_live);
+        if (!ttlMs) {
+          return false;
+        }
+
+        const savedTimestamp = storage.get(STORAGE_TIMESTAMP_KEY);
+        if (!savedTimestamp) {
+          return false;
+        }
+
+        const firstSeenTime = parseInt(savedTimestamp, 10);
+        if (isNaN(firstSeenTime)) {
+          return false;
+        }
+
+        const now = Date.now();
+        const expired = (now - firstSeenTime) > ttlMs;
+
+        if (expired) {
+          debug('Template expired by TTL:', {
+            template: template,
+            ttl: templateConfig.time_to_live,
+            firstSeen: new Date(firstSeenTime).toISOString(),
+            elapsed: Math.floor((now - firstSeenTime) / 1000 / 60) + ' minutes'
+          });
+        }
+
+        return expired;
+      }
+
+      function shouldApplyTemplateToUrl(template, url) {
+        if (!template || !url) return false;
+
+        const urlSurface = urlHelpers.getSurfaceFromUrl(url);
+        if (!urlSurface) return false;
+
+        const templateConfig = config.persistingTemplates.find(function(c) {
+          return c.template === template;
+        });
+
+        if (!templateConfig) return false;
+
+        if (templateConfig.global === true) return true;
+
+        if (!templateConfig.surfaces || !Array.isArray(templateConfig.surfaces) ||
+            templateConfig.surfaces.length === 0 || !templateConfig.surfaces.includes(urlSurface)) {
+          return false;
+        }
+
+        if (urlSurface === 'product' && templateConfig.products &&
+            Array.isArray(templateConfig.products) && templateConfig.products.length > 0) {
+          return false;
+        }
+
+        if (urlSurface === 'collection' && templateConfig.collections &&
+            Array.isArray(templateConfig.collections) && templateConfig.collections.length > 0) {
+          return false;
+        }
+
+        return true;
+      }
+
+      debug('Initialization', {
+        currentPage: config.currentPage,
+        currentTemplate: config.currentTemplate,
+        persistingTemplates: config.persistingTemplates,
+        currentProductId: config.currentProductId,
+        currentCollectionId: config.currentCollectionId,
+        isDevTheme: config.isDevTheme
+      });
+
+      if (config.currentTemplate && isValidTemplate(config.currentTemplate)) {
+        const existingTemplate = storage.get(STORAGE_KEY);
+        const existingTimestamp = storage.get(STORAGE_TIMESTAMP_KEY);
+
+        storage.set(STORAGE_KEY, config.currentTemplate);
+
+        if (!existingTimestamp || existingTemplate !== config.currentTemplate) {
+          storage.set(STORAGE_TIMESTAMP_KEY, Date.now().toString());
+          debug('Saved current template to storage with timestamp:', config.currentTemplate);
+        } else {
+          debug('Updated template in storage (timestamp preserved):', config.currentTemplate);
+        }
+      }
+
+      const currentUrl = urlHelpers.getCurrentUrl();
+      if (!currentUrl) return;
+
+      const savedTemplate = storage.get(STORAGE_KEY);
+      if (savedTemplate && !isValidTemplate(savedTemplate)) {
+        storage.remove(STORAGE_KEY);
+        storage.remove(STORAGE_TIMESTAMP_KEY);
+        debug('Removed invalid saved template:', savedTemplate);
+      } else if (savedTemplate && hasTemplateExpiredByTTL(savedTemplate)) {
+        storage.remove(STORAGE_KEY);
+        storage.remove(STORAGE_TIMESTAMP_KEY);
+        debug('Removed expired template (TTL exceeded):', savedTemplate);
+      }
+
+      if (!config.currentTemplate) {
+        const cleanSavedTemplate = storage.get(STORAGE_KEY);
+
+        if (cleanSavedTemplate && isValidTemplate(cleanSavedTemplate)) {
+          const templateConfig = config.persistingTemplates.find(function(c) {
+            return c.template === cleanSavedTemplate;
+          });
+
+          if (templateConfig) {
+            let shouldApply = false;
+
+            if (templateConfig.global === true) {
+              shouldApply = true;
+              debug('Applying global template:', cleanSavedTemplate);
+            }
+            else if (templateConfig.surfaces && Array.isArray(templateConfig.surfaces) &&
+                     templateConfig.surfaces.includes(config.currentPage)) {
+
+              if (config.currentPage === 'product' && config.currentProductId) {
+                if (templateConfig.products && Array.isArray(templateConfig.products) && templateConfig.products.length > 0) {
+                  const productGid = `gid://shopify/Product/${config.currentProductId}`;
+                  shouldApply = templateConfig.products.includes(productGid);
+                } else {
+                  shouldApply = true;
+                }
+              }
+              else if (config.currentPage === 'collection' && config.currentCollectionId) {
+                if (templateConfig.collections && Array.isArray(templateConfig.collections) && templateConfig.collections.length > 0) {
+                  const collectionGid = `gid://shopify/Collection/${config.currentCollectionId}`;
+                  shouldApply = templateConfig.collections.includes(collectionGid);
+                } else {
+                  shouldApply = true;
+                }
+              }
+              else {
+                shouldApply = true;
+              }
+
+              if (shouldApply) {
+                debug('Applying surface-specific template:', cleanSavedTemplate, 'to page:', config.currentPage);
+              }
+            }
+
+            if (shouldApply) {
+              const currentUrlTemplate = currentUrl.searchParams.get(TEMPLATE_PARAM);
+              if (currentUrlTemplate === cleanSavedTemplate) {
+                debug('Template already in URL, skipping reload to prevent infinite loop');
+                return;
+              }
+
+              currentUrl.searchParams.set(TEMPLATE_PARAM, cleanSavedTemplate);
+
+              safeExecute(function() {
+                window.history.replaceState({}, '', currentUrl.toString());
+                window.location.reload();
+              }, 'URL replacement and reload');
+              return;
+            }
+          }
+        }
+      }
+
+      let templateToApply = null;
+      const currentSavedTemplate = storage.get(STORAGE_KEY);
+
+      if (config.currentTemplate && isValidTemplate(config.currentTemplate)) {
+        templateToApply = config.currentTemplate;
+      } else if (isValidTemplate(currentSavedTemplate)) {
+        templateToApply = currentSavedTemplate;
+      }
+
+      if (!templateToApply) {
+        debug('No template to apply for link updating');
+        return;
+      }
+
+      debug('Using template for link updating:', templateToApply);
+
+      function updateLinks(links) {
+        if (!links || links.length === 0) return;
+
+        let updateCount = 0, skippedCount = 0, errorCount = 0;
+
+        for (let i = 0; i < links.length; i++) {
+          const link = links[i];
+          if (updateCount > 100) break;
+
+          try {
+            const href = link.getAttribute('href');
+            if (!href || !urlHelpers.isSameOrigin(href)) {
+              skippedCount++;
+              continue;
+            }
+
+            const url = new URL(href, window.location.origin);
+            if (urlHelpers.hasTemplateParam(url)) {
+              skippedCount++;
+              continue;
+            }
+
+            if (shouldApplyTemplateToUrl(templateToApply, url)) {
+              url.searchParams.set(TEMPLATE_PARAM, templateToApply);
+              link.href = url.toString();
+              updateCount++;
+            } else {
+              skippedCount++;
+            }
+          } catch (error) {
+            errorCount++;
+            debug('Link update error:', error.message);
+          }
+        }
+
+        debug(`Links: ${updateCount} updated, ${skippedCount} skipped, ${errorCount} errors of ${links.length} total`);
+      }
+
+      let observer;
+      function setupObserver() {
+        if (observer) return;
+
+        observer = new MutationObserver(function(mutations) {
+          const newLinks = [];
+
+          for (let i = 0; i < mutations.length; i++) {
+            const mutation = mutations[i];
+            if (mutation.type !== 'childList') continue;
+
+            for (let j = 0; j < mutation.addedNodes.length; j++) {
+              const node = mutation.addedNodes[j];
+              if (node.nodeType !== Node.ELEMENT_NODE) continue;
+
+              if (node.tagName === 'A' && node.hasAttribute('href')) {
+                newLinks.push(node);
+              }
+
+              if (node.querySelectorAll) {
+                const childLinks = node.querySelectorAll('a[href]');
+                for (let k = 0; k < childLinks.length; k++) {
+                  newLinks.push(childLinks[k]);
+                }
+              }
+            }
+          }
+
+          if (newLinks.length > 0) {
+            updateLinks(newLinks);
+          }
+        });
+
+        safeExecute(function() {
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true
+          });
+        }, 'MutationObserver setup');
+      }
+
+      function setupLinkUpdating() {
+        const existingLinks = document.querySelectorAll('a[href]');
+        updateLinks(existingLinks);
+        setupObserver();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupLinkUpdating);
+      } else {
+        setupLinkUpdating();
+      }
+
+      window.addEventListener('beforeunload', function() {
+        if (observer) {
+          observer.disconnect();
+        }
+      });
+
+      {% if block.settings.is_development_environment %}
+        if (config.isDevTheme) {
+          window.tmrPersistingTemplates = window.tmrPersistingTemplates || {};
+          window.tmrPersistingTemplates.config = config;
+          window.tmrPersistingTemplates.storage = storage;
+          window.tmrPersistingTemplates.storageKey = STORAGE_KEY;
+          window.tmrPersistingTemplates.isValidTemplate = isValidTemplate;
+
+          const devScript = document.createElement('script');
+          devScript.src = '{{ 'persisting-templates-dev-ui.min.js' | asset_url }}';
+          devScript.defer = true;
+          document.head.appendChild(devScript);
+        }
+      {% endif %}
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Persisting Templates",
+  "target": "head",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Manages template persistence across store surfaces using campaign-based configuration."
+    },
+    {
+      "type": "header",
+      "content": "Developer Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_debugging",
+      "label": "Enable Debugging",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "is_development_environment",
+      "label": "Development Environment",
+      "info": "Enable for development/staging themes. Disable for production.",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

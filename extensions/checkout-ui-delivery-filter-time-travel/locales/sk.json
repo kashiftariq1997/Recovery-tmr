@@ -1,0 +1,50 @@
+{
+  "title": "Filter doručenia: Cestovanie v čase",
+  "notice": "Toto rozšírenie je určené iba pre administrátorov a nezobrazí sa v živom pokladničnom procese.",
+  
+  "northAmerica": "Severná Amerika",
+  "europe": "Európa",
+  "pacificTime": "Tichomorský čas",
+  "centralEuropeanTime": "Stredoeurópsky čas",
+  
+  "northAmericaInstructions": "Vyberte preferovaný dátum a čas doručenia priamo v tichomorskom čase. Letný čas je automaticky rozpoznaný.",
+  "europeInstructions": "Vyberte preferovaný dátum a čas doručenia priamo v stredoeurópskom čase. Letný čas je automaticky rozpoznaný a aplikovaný.",
+  "northAmericaLimitation": "⚠️ Simulácia doručenia je obmedzená na nasledujúcich 30 dní od dnešného dňa.",
+  "europeLimitation": "⚠️ Simulácia doručenia je obmedzená na nasledujúcich 30 dní od dnešného dňa.",
+  
+  "selectDateTimePacific": "Vyberte Dátum a Čas (Tichomorský)",
+  "selectDateTimeCET": "Vyberte Dátum a Čas (SEČ)",
+  "pdtDaylightTime": " (PDT - Letný čas)",
+  "pstStandardTime": " (PST - Štandardný čas)",
+  "cestSummerTime": " (SELČ - Letný čas)",
+  "cetStandardTime": " (SEČ - Štandardný čas)",
+  
+  "dateLabel": "Dátum ({{ format }})",
+  "formatDateUS": "Formát: MM/DD/RRRR (Mesiac/Deň/Rok)",
+  "formatDateEU": "Formát: DD/MM/RRRR (Deň/Mesiac/Rok)",
+  
+  "timeLabel24": "Čas (24-hodinový formát)",
+  "timeLabel12": "Čas (12-hodinový formát)",
+  "selectTimePlaceholder24": "Vyberte čas (HH:MM)",
+  "selectTimePlaceholder12": "Vyberte čas (H:MM AM/PM)",
+  "european24HourFormat": "Európsky 24-hodinový formát (00:00-23:59)",
+  "american12HourFormat": "Americký 12-hodinový formát s AM/PM",
+  
+  "selectingTimePacific": "🕐 Výber času v tichomorskej zóne (letný čas automaticky rozpoznaný)",
+  "selectingTimeCET": "🕐 Výber času v stredoeurópskej zóne (letný čas automaticky rozpoznaný)",
+  
+  "selectedTime": "Vybraný čas v {{ timezone }} ({{ abbreviation }})",
+  "daylightSaving": "Letný čas",
+  "standardTime": "Štandardný čas",
+  
+  "simulationActive": "Simulácia Aktívna",
+  "selectedLabel": "Vybrané ({{ timezone }}):",
+  "utcForBackend": "UTC pre Backend:",
+  
+  "shippingCalculatedPacific": "🚚 Doprava vypočítaná pre {{ time }} {{ timezone }}{{ dst }}",
+  "shippingCalculatedEuropean": "🚛 Doprava vypočítaná pre {{ time }} {{ timezone }}{{ dst }}",
+  "daylightSuffix": " (Letný čas)",
+  "standardSuffix": " (Štandardný čas)",
+  "summerSuffix": " (Letný čas)",
+  "normalSuffix": " (Štandardný čas)"
+}

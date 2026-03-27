@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Récupérer ma commande en magasin :",
+  "updateFailedCheckoutType": "Échec de la mise à jour des options de paiement. Veuillez réessayer.",
+  "updateFailedAddress": "Échec de la mise à jour de l'adresse de livraison. Veuillez réessayer.",
+  "updating": "mise à jour..."
+}

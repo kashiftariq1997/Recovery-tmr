@@ -1,0 +1,47 @@
+"Translation operation completion details"
+type TranslationOperationCompleted {
+  "Unique identifier of the completed operation"
+  operationId: ID!
+  "Type of operation that completed"
+  operationType: OperationType!
+  "Specific locale that was processed"
+  targetLocale: String
+  "All locales that were processed"
+  targetLocales: [String!]
+  "Resource types that were processed"
+  resourceTypes: [String!]
+  "Operation completion status"
+  status: String!
+  "Operation progress percentage"
+  progress: Float!
+  "Total number of translation entries processed"
+  totalEntries: Int!
+  "Number of entries successfully processed"
+  processedEntries: Int!
+  "ISO timestamp when operation completed"
+  completedAt: String!
+  "Shop domain where operation was performed"
+  shop: String!
+  "How operation was initiated"
+  source: OperationSource!
+  "Who or what initiated the operation"
+  initiatedBy: String
+  "Whether this represents completion of an entire sequence"
+  isSequenceComplete: Boolean!
+  "Total number of resource types in the operation/sequence"
+  totalResourceTypes: Int!
+  "Number of resource types successfully processed"
+  processedResourceTypes: Int!
+}
+
+"Type of translation operation"
+enum OperationType {
+  SYNC
+  TRANSLATION
+}
+
+"Source of operation initiation"
+enum OperationSource {
+  FLOW
+  MANUAL
+}

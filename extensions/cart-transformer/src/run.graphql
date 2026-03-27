@@ -1,0 +1,72 @@
+query RunInput {
+  shop {
+    # Package Protection Configuration
+    packageProtectionConfigJson: metafield(
+      namespace: "$app:tmr_app"
+      key: "package_protection_config_json"
+    ) {
+      jsonValue
+    }
+    # Abandoned Cart Offer Configuration
+    abandonedCheckoutConfigJson: metafield(
+      namespace: "$app:tmr_app"
+      key: "abandoned_checkout_config_json"
+    ) {
+      type
+      jsonValue
+    }
+    # Products Discounter Configuration
+    productsDiscounterConfigJson: metafield(
+      namespace: "$app:tmr_app"
+      key: "products_discounter_config_json"
+    ) {
+      jsonValue
+    }
+  }
+  cart {
+    # Cart-level attributes
+    attribute(key: "__ABANDONED_CHECKOUT_QUALIFIED") {
+      key
+      value
+    }
+    lines {
+      id
+      quantity
+      # Line-level attributes
+      attribute(key: "__ABANDONED_CART_OFFER") {
+        key
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+            hasTags(tags: ["tmr-app-protection-exempt"]) {
+              hasTag
+              tag
+            }
+          }
+        }
+      }
+      cost {
+        compareAtAmountPerQuantity {
+          amount
+        }
+        amountPerQuantity {
+          amount
+        }
+        subtotalAmount {
+          amount
+          currencyCode
+        }
+        totalAmount {
+          amount
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+api_version = "2026-01"
+
+[[extensions]]
+name = "t:name"
+handle = "cart-transformer-products-discounter"
+uid = "89072163-ba1d-517e-0552-99f75bef6da3ed0b70c6"
+type = "function"
+
+description = "t:description"
+
+[[extensions.targeting]]
+target = "cart.transform.run"
+input_query = "src/run.graphql"
+export = "run"
+
+[extensions.build]
+command = ""
+path = "dist/function.wasm"
+
+[extensions.ui.paths]
+create = "/"
+details = "/"

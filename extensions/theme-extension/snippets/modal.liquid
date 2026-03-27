@@ -1,0 +1,65 @@
+{% doc %}
+  @summary
+  MODAL COMPONENT - Generate a reusable modal that can be used throughout the theme.
+
+  @description
+  This component renders a modal with customizable content, title, image, and styling options.
+  It supports various size options and additional CSS classes for customization.
+
+  @param {string} modal_id - Unique ID for the modal (required)
+  @param {string} [title] - Optional title for the modal
+  @param {object} [image] - Optional image to display in the modal
+  @param {string} [image_alt] - Optional alt text for the image
+  @param {number} [image_width] - Optional width to constrain the image
+  @param {string} [content_class] - Optional additional classes for the content wrapper
+  @param {string} [modal_class] - Optional additional classes for the modal
+  @param {string} [size] - Optional size of the modal (lg, md, sm). Default is "md"
+  @param {string} [content] - Optional content for the modal
+  @param {string} [description] - Optional description for the modal
+
+  @return [HTML] Rendered modal element
+
+  @example
+  {% render 'modal',
+       modal_id: 'example-modal',
+       title: 'Example Modal',
+       size: 'lg' %}
+{% enddoc %}
+
+<x-modal
+  id="{{ modal_id | escape }}"
+  class="modal {{ size | default: 'modal--md' }} {{ modal_class }} color-scheme color-scheme--dialog"
+>
+  <span class="h5" slot="header">{{ title | escape }}</span>
+
+  <div class="modal-content {{ content_class }}">
+    {%- if image != blank -%}
+      {%- liquid
+        assign image_style_attribute = 'margin-inline-start: auto; width: 100%; margin-bottom: 20px;'
+        assign image_sizes_attribute = 'min(600px, 100vw)'
+      -%}
+      {{-
+        image
+        | image_url: width: image_width
+        | default: image.width
+        | image_tag:
+          loading: 'lazy',
+          sizes: image_sizes_attribute,
+          widths: '200,300,400,500,600,800,1000,1200,1400,1600',
+          class: 'constrained-image',
+          style: image_style_attribute,
+          alt: image_alt
+        | default: title
+        | escape
+      -}}
+    {%- endif -%}
+
+    {%- if description != blank -%}
+      <div class="prose" style="margin-bottom: 20px;">
+        {{ description }}
+      </div>
+    {%- endif -%}
+
+    {{ content }}
+  </div>
+</x-modal>

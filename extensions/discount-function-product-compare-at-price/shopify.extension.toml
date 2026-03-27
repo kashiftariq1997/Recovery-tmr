@@ -1,0 +1,22 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "discount-function-product-compare-at-price"
+uid = "ff3c183a-da45-10db-4d7f-06022ecb83132e2b02c8"
+type = "function"
+
+description = "t:description"
+
+[[extensions.targeting]]
+target = "cart.lines.discounts.generate.run"
+input_query = "src/cart_lines_discounts_generate_run.graphql"
+export = "cart-lines-discounts-generate-run"
+
+[extensions.build]
+command = ""
+path = "dist/function.wasm"
+
+[extensions.ui.paths]
+create = "/app/function/compare-at-price-discount/:functionId"
+details = "/app/function/discount/:functionId/edit/:id"

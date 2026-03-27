@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Tengo suerte"
+    },
+    "modal": {
+      "form": {
+        "title": "Información del cliente",
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "phone": "Número de teléfono",
+        "shipping": {
+          "title": "Dirección de envío",
+          "address1": "Dirección",
+          "address2": "Apartamento, suite, etc. (opcional)",
+          "city": "Ciudad",
+          "province": "Estado/Provincia",
+          "zip": "Código postal",
+          "country": "País"
+        },
+        "preferences": {
+          "title": "Preferencias de entrega",
+          "date": "Fecha de entrega preferida (opcional)",
+          "occasion": "Ocasión (opcional)",
+          "occasions": {
+            "birthday": "Cumpleaños",
+            "anniversary": "Aniversario",
+            "wedding": "Boda",
+            "thank_you": "Gracias",
+            "just_because": "Solo porque sí"
+          },
+          "occasion_placeholder": "Selecciona una ocasión",
+          "gift_message": "Mensaje de regalo (opcional)"
+        },
+        "marketing": {
+          "title": "Preferencias de marketing",
+          "consent": "Acepto recibir correos electrónicos de marketing.",
+          "disclaimer": "Puedes cancelar la suscripción en cualquier momento."
+        },
+        "sms": {
+          "consent": "Acepto recibir mensajes SMS de marketing.",
+          "disclaimer": "Puedes cancelar la suscripción en cualquier momento."
+        },
+        "submit": "¡Tengo suerte!",
+        "cancel": "Cancelar",
+        "input": {
+          "required": "Campo requerido",
+          "email": "Por favor ingresa una dirección de correo electrónico válida",
+          "phone": "Por favor ingresa un número de teléfono válido",
+          "max_length": "{{ max_length }} caracteres máximo",
+          "min_length": "{{ min_length }} caracteres mínimo",
+          "invalid": "Por favor ingresa un valor válido",
+          "invalid_date": "Por favor ingresa una fecha válida (AAAA-MM-DD)",
+          "invalid_occasion": "Por favor selecciona una ocasión válida",
+          "marketing_consent_required": "Debes aceptar recibir comunicaciones de marketing para participar",
+          "sms_consent_required": "Debes aceptar recibir mensajes SMS para participar",
+          "network_error": "Error de red. Por favor verifica tu conexión e inténtalo de nuevo.",
+          "general_error": "Por favor verifica el formulario en busca de errores.",
+          "server_error": "Error del servidor. Por favor inténtalo más tarde.",
+          "invalid_request": "Solicitud inválida. Por favor verifica tu información.",
+          "invalid_response": "Respuesta inválida del servidor. Por favor inténtalo de nuevo."
+        }
+      },
+      "order_summary": {
+        "title": "Resumen del pedido",
+        "product": "Producto",
+        "price": "Precio",
+        "total": "Total"
+      },
+      "success": {
+        "title": "¡Gracias!",
+        "return": "Volver a comprar"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Tu pedido está protegido por {price}",
+    "see_why": "ver por qué",
+    "see_less": "ver menos",
+    "benefits_header": "",
+    "benefits": "Beneficios",
+    "with_coverage": "Con cobertura",
+    "no_coverage": "Sin cobertura",
+    "refund_replacement": "Reembolso o reemplazo si es robado, perdido o dañado",
+    "priority_support": "Soporte prioritario 24/7",
+    "protected_by": "Protegido por",
+    "label": "Protección de Paquetes",
+    "popup": {
+      "title": {
+        "selected": "Te tenemos cubierto.",
+        "unselected": "Podríamos cubrirte."
+      },
+      "subtitle": "¿Qué está cubierto?",
+      "features": {
+        "protection": {
+          "title": "Protección contra pérdida, robo y daños",
+          "description": "Obtén una resolución rápida si tu paquete nunca llega o llega dañado."
+        },
+        "instantResolution": {
+          "title": "Resolución instantánea",
+          "description": "Reporta un problema y obtén un reembolso o reemplazo tan rápido como 1 día hábil."
+        },
+        "claimSupport": {
+          "title": "Experiencia de reclamo simple",
+          "description": "Presenta un reclamo en menos de 30 segundos con nuestro equipo de soporte galardonado."
+        },
+        "carbonNeutral": {
+          "title": "Envío neutro en carbono",
+          "description": "Tus pedidos protegidos se enviarán de manera neutra en carbono sin costo adicional."
+        }
+      },
+      "disclaimer": "La Protección de Envío es proporcionada directamente por nuestro equipo. Cubre pérdida, robo o daño durante el tránsito para pedidos elegibles. Las reclamaciones deben enviarse dentro de 10 días de la entrega o fecha de entrega esperada. Esta protección no es reembolsable y solo aplica a pedidos con la opción seleccionada al finalizar la compra.",
+      "links": {
+        "fileClaim": "Presentar un reclamo",
+        "privacy": "Política de privacidad",
+        "terms": "Términos de servicio"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Cerrar banner"
+  }
+}

@@ -1,0 +1,314 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "generated/client"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  settings      Json?
+}
+
+model Webhook {
+  id   String @id @default(cuid())
+  shop String
+
+  webhookId String @unique
+  topic     String
+  payload   Json
+
+  treated Boolean @default(false)
+
+  errors Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FileExport {
+  id   String @id @default(uuid())
+  shop String
+
+  filename  String
+  url       String
+  automatic Boolean @default(false)
+  type      String  @default("standard")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AdminOperation {
+  id              String               @id @default(uuid())
+  bulkOperationId String?
+  shop            String
+  type            String
+  name            String
+  status          AdminOperationStatus @default(PENDING)
+  progress        Float                @default(0)
+  total           Int                  @default(0)
+  processed       Int                  @default(0)
+  data            Json?
+  result          Json?
+  error           String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum AdminOperationStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model LuckyDraw {
+  id   String @id @default(uuid())
+  shop String
+
+  email    String
+  formBody Json
+  isWinner Boolean @default(false)
+
+  productId  String
+  variantId  String
+  customerId String?
+
+  discountId String?
+
+  status LuckyDrawStatus @default(PENDING)
+
+  wonAt  DateTime?
+  lostAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  errors Json?
+}
+
+enum LuckyDrawStatus {
+  PENDING
+  LOST
+  WON
+}
+
+model AbandonedCheckout {
+  id   String @id @default(uuid())
+  shop String
+
+  checkoutId    String
+  checkoutToken String?
+
+  email String?
+  phone String?
+
+  totalPrice    String
+  subtotalPrice String
+
+  lineItems       Json
+  shippingAddress Json?
+  billingAddress  Json?
+
+  source  String  @default("shopify")
+  isValid Boolean @default(false)
+
+  abandonedAt DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([shop, checkoutId])
+  @@index([checkoutToken])
+}
+
+model TranslatableResource {
+  id         String @id @default(uuid())
+  shop       String
+  resourceId String
+
+  resourceType String
+
+  entries TranslationEntry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([shop, resourceId])
+  @@index([shop, resourceType])
+}
+
+model TranslationEntry {
+  id   String @id @default(uuid())
+  shop String
+
+  translatableResourceId String
+  translatableResource   TranslatableResource @relation(fields: [translatableResourceId], references: [id], onDelete: Cascade)
+
+  locale String
+  key    String
+  value  String?
+  digest String
+
+  shouldTranslate Boolean @default(true)
+  isTranslated    Boolean @default(false)
+  isOutdated      Boolean @default(false)
+  isRegistered    Boolean @default(false)
+
+  originalValue   String?
+  translatedValue String?
+
+  contentType String?
+
+  registrationAttempts  Int     @default(0)
+  lastRegistrationError String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([translatableResourceId, locale, key])
+  @@index([shop, locale])
+  @@index([shop, shouldTranslate])
+  @@index([shop, isTranslated])
+  @@index([shop, isRegistered])
+  @@index([shop, isOutdated])
+  @@index([shop, locale, shouldTranslate, isTranslated, isOutdated])
+}
+
+// Price Management Models - One-time operations with tag filtering
+model PriceManagementVariant {
+  id                String   @id @default(uuid())
+  shop              String
+  variantId         String // Shopify variant ID (gid://...)
+  productId         String // Shopify product ID
+  variantTitle      String? // Variant title
+  productTitle      String // Product title
+  productHandle     String // Product handle
+  currentPrice      Decimal // Current price (tracked)
+  originalPrice     Decimal? // Price at first sync
+  compareAtPrice    Decimal? // Compare at price
+  cost              Decimal? // Cost per item
+  sku               String? // SKU
+  barcode           String? // Barcode
+  inventoryQuantity Int? // Inventory quantity
+  productTags       Json // JSON array of product tags
+  lastSyncedAt      DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  operations PriceManagementOperation[]
+
+  @@unique([shop, variantId])
+  @@index([shop])
+  @@index([shop, productId])
+  @@index([shop, lastSyncedAt])
+}
+
+model PriceManagementOperation {
+  id   String @id @default(uuid())
+  shop String
+
+  // Reference to variant (optional for batch operations)
+  variantRefId String? // Reference to PriceManagementVariant.id
+  variant      PriceManagementVariant? @relation(fields: [variantRefId], references: [id], onDelete: Cascade)
+
+  // Shopify IDs stored directly for history
+  variantId String // Shopify variant ID
+  productId String // Shopify product ID
+
+  operationType   String // "INITIAL_SYNC" | "PRICE_UPDATE" | "ROLLBACK"
+  operationAction String? // "INCREASE" | "DECREASE" | "SET" | null for sync
+
+  // Price tracking
+  previousPrice          Decimal // Price before operation
+  newPrice               Decimal // Price after operation
+  priceChange            Decimal // Amount of change
+  changePercentage       Decimal? // Percentage change
+  previousCompareAtPrice Decimal? // Compare at price before operation
+  newCompareAtPrice      Decimal? // Compare at price after operation
+
+  // Operation details
+  changeValue Decimal? // Amount/percentage used for change
+  changeType  String? // "AMOUNT" | "PERCENTAGE"
+
+  // Metadata
+  productTitle String // Product title at time of operation
+  variantTitle String? // Variant title at time of operation
+  productTags  Json // JSON array of tags at time of operation
+
+  // Status and tracking
+  status       String // "PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "ROLLED_BACK"
+  errorMessage String? // Error details if failed
+
+  // Batch tracking
+  batchId        String? // Group operations in same batch
+  batchTotal     Int? // Total variants in batch
+  batchProcessed Int? // Number processed so far
+
+  // Timestamps
+  executedAt  DateTime  @default(now())
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([shop])
+  @@index([shop, variantId])
+  @@index([shop, batchId])
+  @@index([shop, operationType])
+  @@index([shop, status])
+  @@index([executedAt])
+}
+
+model PromoBannerTracking {
+  id   String @id @default(uuid())
+  shop String
+
+  bannerId   String // Banner handle/ID
+  eventType  PromoBannerEventType // VIEW, CLICK, DISMISS
+  market     String // Market handle where banner was shown
+  cartData   Json? // Cart JSON data at time of event
+  customerId String? // Customer ID if logged in
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([shop])
+  @@index([shop, bannerId])
+  @@index([shop, eventType])
+  @@index([shop, market])
+  @@index([shop, bannerId, eventType])
+  @@index([createdAt])
+}
+
+enum PromoBannerEventType {
+  VIEW
+  CLICK
+  DISMISS
+}

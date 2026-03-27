@@ -1,0 +1,50 @@
+{
+  "title": "Cestování časem filtrem doručení",
+  "notice": "Toto rozšíření je určeno pouze pro administrátory. Na živém pokladním procesu nebude zobrazeno!",
+  
+  "northAmerica": "Severní Amerika",
+  "europe": "Evropa",
+  "pacificTime": "Tichomořský čas",
+  "centralEuropeanTime": "Středoevropský čas",
+  
+  "northAmericaInstructions": "Vyberte preferované datum a čas dodání přímo v tichomořském čase. Letní čas je automaticky detekován.",
+  "europeInstructions": "Vyberte preferované datum a čas dodání přímo ve středoevropském čase. Letní čas je automaticky detekován a aplikován.",
+  "northAmericaLimitation": "⚠️ Simulace dodání je omezena na následujících 30 dní od dnešního dne.",
+  "europeLimitation": "⚠️ Simulace dodání je omezena na následujících 30 dní od dnešního dne.",
+  
+  "selectDateTimePacific": "Vyberte Datum a Čas (Tichomořský)",
+  "selectDateTimeCET": "Vyberte Datum a Čas (SEČ)",
+  "pdtDaylightTime": " (PDT - Letní čas)",
+  "pstStandardTime": " (PST - Standardní čas)",
+  "cestSummerTime": " (SELČ - Letní čas)",
+  "cetStandardTime": " (SEČ - Standardní čas)",
+  
+  "dateLabel": "Datum ({{ format }})",
+  "formatDateUS": "Formát: MM/DD/RRRR (Měsíc/Den/Rok)",
+  "formatDateEU": "Formát: DD/MM/RRRR (Den/Měsíc/Rok)",
+  
+  "timeLabel24": "Čas (24hodinový formát)",
+  "timeLabel12": "Čas (12hodinový formát)",
+  "selectTimePlaceholder24": "Vyberte čas (HH:MM)",
+  "selectTimePlaceholder12": "Vyberte čas (H:MM AM/PM)",
+  "european24HourFormat": "Evropský 24hodinový formát (00:00-23:59)",
+  "american12HourFormat": "Americký 12hodinový formát s AM/PM",
+  
+  "selectingTimePacific": "🕐 Výběr času v tichomořské zóně (letní čas automaticky detekován)",
+  "selectingTimeCET": "🕐 Výběr času ve středoevropské zóně (letní čas automaticky detekován)",
+  
+  "selectedTime": "Vybraný čas v {{ timezone }} ({{ abbreviation }})",
+  "daylightSaving": "Letní čas",
+  "standardTime": "Standardní čas",
+  
+  "simulationActive": "Simulace Aktivní",
+  "selectedLabel": "Vybráno ({{ timezone }}):",
+  "utcForBackend": "UTC pro Backend:",
+  
+  "shippingCalculatedPacific": "🚚 Doprava vypočítána pro {{ time }} {{ timezone }}{{ dst }}",
+  "shippingCalculatedEuropean": "🚛 Doprava vypočítána pro {{ time }} {{ timezone }}{{ dst }}",
+  "daylightSuffix": " (Letní čas)",
+  "standardSuffix": " (Standardní čas)",
+  "summerSuffix": " (Letní čas)",
+  "normalSuffix": " (Standardní čas)"
+}

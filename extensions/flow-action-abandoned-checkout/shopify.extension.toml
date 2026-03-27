@@ -1,0 +1,33 @@
+[[extensions]]
+name = "Abandoned Checkout"
+handle = "flow-action-abandoned-checkout"
+uid = "b3befa6a-d338-fea4-faca-9f3adbcc65ad4a0ba5da"
+type = "flow_action"
+
+description = "Saves the abandoned checkout to the app database"
+runtime_url = "https://tmr-app.onrender.com/flow/abandoned-checkout"
+# runtime_url = "https://app.themillionroses.com/flow/abandoned-checkout"
+# runtime_url = "https://egg-ebony-practitioner-signatures.trycloudflare.com/flow/abandoned-checkout"
+schema = "./schema.graphql"
+return_type_ref = "AbandonedCheckoutResult"
+
+module = "./template.flow"
+
+require_app = true
+discoverable = true
+
+[settings]
+
+# Abandonment reference (keep as reference field)
+[[settings.fields]]
+type = "abandonment_reference"
+description = "The reference of the abandoned checkout"
+required = true
+
+# Alternative shop
+[[settings.fields]]
+type = "single_line_text_field"
+key = "alternative shop"
+name = "Alternative Shop"
+description = "A different shop (use if the target shop is not on the Plus plan)."
+required = false

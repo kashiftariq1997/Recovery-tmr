@@ -1,0 +1,21 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "discount-function-three-for-price"
+type = "function"
+uid = "207c1da1-dc73-4e3b-3367-31f3d5846f62bb3b3bf7"
+description = "t:description"
+
+[[extensions.targeting]]
+target = "cart.lines.discounts.generate.run"
+input_query = "src/run.graphql"
+export = "run"
+
+[extensions.build]
+command = ""
+path = "dist/function.wasm"
+
+[extensions.ui.paths]
+create = "/app/function/three-for-price-discount/:functionId"
+details = "/app/function/discount/:functionId/edit/:id"

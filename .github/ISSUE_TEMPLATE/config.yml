@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Shopify Partner Documentation
+    url: https://shopify.dev
+    about: For Shopify API and app development questions
+  - name: Remix Documentation
+    url: https://remix.run/docs
+    about: For Remix framework questions
+  - name: Polaris Design System
+    url: https://polaris.shopify.com
+    about: For Polaris component questions

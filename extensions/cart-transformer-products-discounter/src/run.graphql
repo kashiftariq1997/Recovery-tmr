@@ -1,0 +1,39 @@
+query RunInput {
+  shop {
+    productsDiscounterConfigJson: metafield(
+      namespace: "$app:tmr_app"
+      key: "products_discounter_config_json"
+    ) {
+      jsonValue
+    }
+  }
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+          }
+        }
+      }
+      cost {
+        amountPerQuantity {
+          amount
+        }
+        subtotalAmount {
+          amount
+          currencyCode
+        }
+        totalAmount {
+          amount
+        }
+      }
+    }
+  }
+}

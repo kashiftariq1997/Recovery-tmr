@@ -1,0 +1,13 @@
+{
+  "offer": {
+    "heading": "Complétez le Coffret Cadeau",
+    "addToCart": "Ajouter",
+    "addToCartLabel": "Ajouter {{title}} au panier",
+    "addError": "Un problème est survenu lors de l'ajout de ce produit. Veuillez réessayer."
+  },
+  "remove": {
+    "removeButtonText": "Supprimer",
+    "removingText": "Suppression...",
+    "removeError": "Un problème est survenu lors de la suppression de ce produit. Veuillez réessayer."
+  }
+}

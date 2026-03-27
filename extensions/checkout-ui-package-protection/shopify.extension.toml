@@ -1,0 +1,102 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-07"
+
+[[extensions]]
+name = "Package Protection"
+handle = "checkout-ui-package-protection"
+uid = "e439220c-d7cf-fa5e-8cb3-a461db88017a7106e7b5"
+type = "ui_extension"
+
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/Checkout.tsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+# network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+[[extensions.metafields]]
+namespace = "$app:tmr_app"
+key = "package_protection_config"
+
+[[extensions.metafields]]
+namespace = "$app:tmr_app"
+key = "package_protection_config_json"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#settings-definition
+
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "file_claim_url"
+type = "single_line_text_field"
+name = "File Claim URL"
+description = "URL for the 'File A Claim' link (optional)"
+
+[[extensions.settings.fields]]
+key = "privacy_url"
+type = "single_line_text_field"
+name = "Privacy URL"
+description = "URL for the 'User Privacy' link (optional)"
+
+[[extensions.settings.fields]]
+key = "terms_url"
+type = "single_line_text_field"
+name = "Terms URL"
+description = "URL for the 'Terms of Service' link (optional)"
+
+[[extensions.settings.fields]]
+key = "control_type"
+type = "single_line_text_field"
+name = "Control Type"
+description = "Enter 'switch' or 'checkbox' to choose the control type"
+[[extensions.settings.fields.validations]]
+name = "choices"
+value = "[\"switch\", \"checkbox\"]"
+
+[[extensions.settings.fields]]
+key = "default_checked"
+type = "boolean"
+name = "Default Checked"
+description = "Whether the package protection should be checked by default when customers first visit checkout"
+
+[[extensions.settings.fields]]
+key = "modal_size"
+type = "single_line_text_field"
+name = "Modal Size"
+description = "Size of the protection modal (auto, large, small, max)"
+[[extensions.settings.fields.validations]]
+name = "choices"
+value = "[\"auto\", \"large\", \"small\", \"max\"]"
+
+[[extensions.settings.fields]]
+key = "debug_enabled"
+type = "boolean"
+name = "Debug Enabled"
+description = "Enable debug logging in browser console"
+
+[[extensions.settings.fields]]
+key = "enable_loading_state"
+type = "boolean"
+name = "Enable Loading State"
+description = "Enable loading state indicators"

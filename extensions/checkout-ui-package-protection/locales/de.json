@@ -1,0 +1,41 @@
+{
+  "label": "Versandschutz",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Versandschutz-Informationen",
+  "defaultContent": "Schützen Sie Ihre Bestellung vor Verlust, Beschädigung oder Diebstahl während des Versands.",
+
+  "popup": {
+    "title": {
+      "selected": "Wir haben Sie abgedeckt.",
+      "unselected": "Wir könnten Sie abdecken."
+    },
+    "subtitle": "Unser hauseigener Versandschutz gibt Ihnen beim Checkout Sicherheit, indem er häufige Lieferprobleme abdeckt.",
+
+    "features": {
+      "protection": {
+        "title": "Bestellschutz",
+        "description": "Wir decken Ihre Bestellung ab, wenn sie während der Lieferung verloren geht, gestohlen oder beschädigt wird."
+      },
+      "instantResolution": {
+        "title": "Schnelle Lösungen",
+        "description": "Fordern Sie einfach einen Ersatz oder eine Rückerstattung an — keine Drittparteien beteiligt."
+      },
+      "claimSupport": {
+        "title": "Reaktionsschneller Support",
+        "description": "Wir antworten schnell auf Ansprüche, normalerweise innerhalb einer Stunde während der Geschäftszeiten."
+      },
+      "carbonNeutral": {
+        "title": "Klimaneutraler Versand",
+        "description": "Wir gleichen Emissionen aus der Lieferung Ihrer Bestellung aus — ohne zusätzliche Kosten für Sie."
+      }
+    },
+
+    "disclaimer": "Der Versandschutz wird direkt von unserem Team bereitgestellt. Er deckt Verlust, Diebstahl oder Beschädigung während des Transports für berechtigte Bestellungen ab. Ansprüche müssen innerhalb von 10 Tagen nach Lieferung oder erwartetem Lieferdatum eingereicht werden. Dieser Schutz ist nicht erstattungsfähig und gilt nur für Bestellungen mit der beim Checkout ausgewählten Option.",
+
+    "links": {
+      "fileClaim": "Anspruch einreichen",
+      "privacy": "Datenschutzrichtlinie",
+      "terms": "Nutzungsbedingungen"
+    }
+  }
+}

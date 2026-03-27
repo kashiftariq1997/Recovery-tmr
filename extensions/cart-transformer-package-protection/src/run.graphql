@@ -1,0 +1,40 @@
+query RunInput {
+  shop {
+    packageProtectionConfigJson: metafield(namespace: "$app:tmr_app", key: "package_protection_config_json") {
+      jsonValue
+    }
+  }
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          __typename
+          id
+          product{
+            id
+            hasTags(tags: ["tmr-app-protection-exempt"]) {
+              hasTag
+              tag
+            }
+          }
+        }
+      }
+      cost {
+        compareAtAmountPerQuantity{
+          amount
+        }
+        amountPerQuantity {
+          amount
+        }
+        subtotalAmount{
+          amount
+        }
+        totalAmount {
+          amount
+        }
+      }
+    }
+  }
+}

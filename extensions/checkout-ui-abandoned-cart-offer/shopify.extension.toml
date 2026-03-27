@@ -1,0 +1,130 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-07"
+
+[[extensions]]
+name = "checkout-ui-abandoned-cart-offer"
+handle = "checkout-ui-abandoned-cart-offer"
+uid = "505008db-2763-642c-823f-73b547475d2fb10b828a"
+type = "ui_extension"
+
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/AbandonedCartOffer.tsx"
+target = "purchase.checkout.cart-line-list.render-after"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+[[extensions.metafields]]
+namespace = "$app:tmr_app"
+key = "abandoned_checkout_config_json"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#settings-definition
+
+[extensions.settings]
+
+# Display settings
+[[extensions.settings.fields]]
+key = "max_products_display"
+type = "number_integer"
+name = "Products Visible at Once"
+description = "Number of products visible at once in the scroll viewport (remaining products accessible via scrolling)"
+[[extensions.settings.fields.validations]]
+name = "min"
+value = "3"
+[[extensions.settings.fields.validations]]
+name = "max"
+value = "6"
+
+[[extensions.settings.fields]]
+key = "scroll_direction"
+type = "single_line_text_field"
+name = "Scroll Direction"
+description = "Direction for scrolling when products exceed display limit"
+[[extensions.settings.fields.validations]]
+name = "choices"
+value = "[\"horizontal\", \"vertical\"]"
+
+# Card and display settings
+[[extensions.settings.fields]]
+key = "card_width"
+type = "number_integer"
+name = "Product Card Width"
+description = "Width of product cards in horizontal scroll mode"
+[[extensions.settings.fields.validations]]
+name = "min"
+value = "150"
+[[extensions.settings.fields.validations]]
+name = "max"
+value = "500"
+
+[[extensions.settings.fields]]
+key = "peek_amount"
+type = "number_integer"
+name = "Peek Amount"
+description = "Amount of the next card visible when scrolling horizontally"
+[[extensions.settings.fields.validations]]
+name = "min"
+value = "20"
+[[extensions.settings.fields.validations]]
+name = "max"
+value = "200"
+
+[[extensions.settings.fields]]
+key = "max_title_length"
+type = "number_integer"
+name = "Maximum Title Length"
+description = "Maximum length of product titles before truncation"
+[[extensions.settings.fields.validations]]
+name = "min"
+value = "10"
+[[extensions.settings.fields.validations]]
+name = "max"
+value = "100"
+
+[[extensions.settings.fields]]
+key = "scroll_height"
+type = "number_integer"
+name = "Vertical Scroll Height"
+description = "Height (in pixels) of the vertical scrollable area for products"
+[[extensions.settings.fields.validations]]
+name = "min"
+value = "100"
+[[extensions.settings.fields.validations]]
+name = "max"
+value = "500"
+
+# Debug settings
+[[extensions.settings.fields]]
+key = "enable_debug_logs"
+type = "boolean"
+name = "Enable Debug Logs"
+description = "Enable debug console logs for abandoned checkout functionality (for development and troubleshooting)"
+
+# App domain configuration
+[[extensions.settings.fields]]
+key = "app_domain"
+type = "single_line_text_field"
+name = "App Domain"
+description = "Domain of your TMR app (e.g., app.themillionroses.com for production, or your tunnel domain for development). Required for production use."

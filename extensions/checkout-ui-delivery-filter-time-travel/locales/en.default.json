@@ -1,0 +1,50 @@
+{
+  "title": "Delivery Filter: Time Travel",
+  "notice": "This extension is for admin use only and will not appear on the live checkout!",
+  
+  "northAmerica": "North America",
+  "europe": "Europe",
+  "pacificTime": "Pacific Time",
+  "centralEuropeanTime": "Central European Time",
+  
+  "northAmericaInstructions": "Select your preferred delivery date and time directly in Pacific Time. DST (Daylight Saving Time) is automatically detected and applied.",
+  "europeInstructions": "Select your preferred delivery date and time directly in Central European Time. DST (Daylight Saving Time) is automatically detected and applied.",
+  "northAmericaLimitation": "⚠️ Delivery simulation is limited to the next 30 days from today.",
+  "europeLimitation": "⚠️ Delivery simulation is limited to the next 30 days from today.",
+  
+  "selectDateTimePacific": "Select Date & Time (Pacific)",
+  "selectDateTimeCET": "Select Date & Time (CET)",
+  "pdtDaylightTime": " (PDT - Daylight Time)",
+  "pstStandardTime": " (PST - Standard Time)",
+  "cestSummerTime": " (CEST - Summer Time)",
+  "cetStandardTime": " (CET - Standard Time)",
+  
+  "dateLabel": "Date ({{ format }})",
+  "formatDateUS": "Format: MM/DD/YYYY (Month/Day/Year)",
+  "formatDateEU": "Format: DD/MM/YYYY (Day/Month/Year)",
+  
+  "timeLabel24": "Time (24-hour format)",
+  "timeLabel12": "Time (12-hour format)",
+  "selectTimePlaceholder24": "Select time (HH:MM)",
+  "selectTimePlaceholder12": "Select time (H:MM AM/PM)",
+  "european24HourFormat": "European 24-hour format (00:00-23:59)",
+  "american12HourFormat": "American 12-hour format with AM/PM",
+  
+  "selectingTimePacific": "🕐 Selecting time in Pacific Zone (DST automatically detected)",
+  "selectingTimeCET": "🕐 Selecting time in Central European Zone (DST automatically detected)",
+  
+  "selectedTime": "Selected time in {{ timezone }} ({{ abbreviation }})",
+  "daylightSaving": "Daylight Saving",
+  "standardTime": "Standard Time",
+  
+  "simulationActive": "Simulation Active",
+  "selectedLabel": "Selected ({{ timezone }}):",
+  "utcForBackend": "UTC for Backend:",
+  
+  "shippingCalculatedPacific": "🚚 Shipping calculated for {{ time }} {{ timezone }}{{ dst }}",
+  "shippingCalculatedEuropean": "🚛 Shipping calculated for {{ time }} {{ timezone }}{{ dst }}",
+  "daylightSuffix": " (Daylight)",
+  "standardSuffix": " (Standard)",
+  "summerSuffix": " (Summer Time)",
+  "normalSuffix": " (Standard Time)"
+}

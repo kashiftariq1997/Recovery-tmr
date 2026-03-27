@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Ritirare il mio ordine in negozio:",
+  "updateFailedCheckoutType": "Impossibile aggiornare le opzioni di pagamento. Si prega di riprovare.",
+  "updateFailedAddress": "Impossibile aggiornare l'indirizzo di spedizione. Si prega di riprovare.",
+  "updating": "aggiornamento in corso..."
+}

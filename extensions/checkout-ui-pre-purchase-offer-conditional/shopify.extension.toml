@@ -1,0 +1,47 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2026-01"
+
+[[extensions]]
+name = "Conditional pre-purchase offer"
+handle = "checkout-ui-pre-purchase-offer-conditional"
+uid = "10257eb7-c345-5acf-9bac-2474eb39bcfb17848b6c"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/OfferBlock.jsx"
+target = "purchase.checkout.block.render"
+
+[[extensions.targeting]]
+module = "./src/OfferCartLineList.jsx"
+target = "purchase.checkout.cart-line-list.render-after"
+
+[[extensions.targeting]]
+module = "./src/OfferThankYou.jsx"
+target = "purchase.thank-you.cart-line-list.render-after"
+
+[[extensions.targeting]]
+module = "./src/RemoveCheckout.jsx"
+target = "purchase.checkout.cart-line-item.render-after"
+
+[[extensions.targeting]]
+module = "./src/RemoveThankYou.jsx"
+target = "purchase.thank-you.cart-line-item.render-after"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "$app:tmr_app"
+key = "products_discounter_config_json"
+
+[extensions.settings]
+
+[[extensions.settings.fields]]
+key = "enable_debug_logs"
+type = "boolean"
+name = "Enable Debug Logs"
+description = "Enable debug console logs for conditional pre-purchase offer (for development and troubleshooting)"

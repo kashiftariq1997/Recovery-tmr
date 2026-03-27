@@ -1,0 +1,53 @@
+{% comment %}
+  Promo Banner Timer Loading Placeholder
+  Server-side rendered skeleton to prevent content shift
+  This should be added to the theme where the banner will appear
+{% endcomment %}
+
+<height-observer variable="promo-banner">
+  <div
+    class="tmr-promo-banner tmr-promo-banner-loading"
+    style="
+      --banner-height: {{ block.settings.banner_height | default: 50 }}px;
+      --banner-padding: {{ block.settings.padding | default: 10 }}px;
+      min-height: var(--banner-height);
+      padding: var(--banner-padding) 0;
+    "
+  >
+    <div class="tmr-promo-banner__carousel">
+      <div class="tmr-promo-banner-slide tmr-promo-banner-slide-loading">
+        <div class="tmr-promo-banner-slide__container">
+          <div class="tmr-promo-banner-slide__content">
+            <span class="tmr-promo-banner-slide-loading__skeleton"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</height-observer>
+
+<style>
+  .tmr-promo-banner-loading {
+    background-color: var(--banner-bg-color, #000000);
+    color: var(--banner-text-color, #ffffff);
+  }
+
+  .tmr-promo-banner-slide-loading__skeleton {
+    display: inline-block;
+    height: 16px;
+    width: 200px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    animation: tmr-banner-skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes tmr-banner-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+</style>

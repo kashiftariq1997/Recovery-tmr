@@ -1,0 +1,41 @@
+{
+  "label": "Protección de Envío",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Información de Protección de Envío",
+  "defaultContent": "Protege tu pedido contra pérdida, daño o robo durante el envío.",
+
+  "popup": {
+    "title": {
+      "selected": "Te tenemos cubierto.",
+      "unselected": "Podríamos cubrirte."
+    },
+    "subtitle": "Nuestra Protección de Envío interna te da tranquilidad al finalizar la compra cubriendo problemas comunes de entrega.",
+
+    "features": {
+      "protection": {
+        "title": "Protección de Pedido",
+        "description": "Cubriremos tu pedido si se pierde, es robado o dañado durante la entrega."
+      },
+      "instantResolution": {
+        "title": "Resoluciones Rápidas",
+        "description": "Solicita fácilmente un reemplazo o reembolso — sin terceros involucrados."
+      },
+      "claimSupport": {
+        "title": "Soporte Responsivo",
+        "description": "Respondemos rápidamente a las reclamaciones, generalmente dentro de una hora durante horario comercial."
+      },
+      "carbonNeutral": {
+        "title": "Envío Neutro en Carbono",
+        "description": "Compensamos las emisiones de la entrega de tu pedido — sin costo adicional para ti."
+      }
+    },
+
+    "disclaimer": "La Protección de Envío es proporcionada directamente por nuestro equipo. Cubre pérdida, robo o daño durante el tránsito para pedidos elegibles. Las reclamaciones deben enviarse dentro de 10 días de la entrega o fecha de entrega esperada. Esta protección no es reembolsable y solo aplica a pedidos con la opción seleccionada al finalizar la compra.",
+
+    "links": {
+      "fileClaim": "Enviar una Reclamación",
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Uso"
+    }
+  }
+}

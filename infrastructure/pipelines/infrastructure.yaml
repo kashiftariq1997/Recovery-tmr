@@ -1,0 +1,61 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml Internal Development ARM Service Connection
+
+trigger:
+  branches:  
+    include:
+      - main
+  paths:
+    exclude:
+      - app
+      - .vscode
+      - extensions
+      - prisma
+      - public
+      - translations
+    include:
+      - infrastructure/bicep/*
+
+name: Deploy infrastructure from bicep file
+
+variables:
+  vmImageName: 'ubuntu-latest'
+  azureServiceConnection: 'TMR Shopfy Apps ARM Connection'
+  resourceGroupName: 'tmr-shopify-apps'
+  location: 'westeurope'
+  templateFile: './infrastructure/bicep/main.bicep'
+  parametersFile: './infrastructure/bicep/parameters.json'
+
+pool:
+  vmImage: $(vmImageName)
+
+steps:
+- task: AzureResourceManagerTemplateDeployment@3
+  displayName: 'Validate infrastructure deployment'
+  inputs:
+    deploymentScope: 'Resource Group'
+    azureResourceManagerConnection: '$(azureServiceConnection)'
+    action: 'Create Or Update Resource Group'
+    resourceGroupName: '$(resourceGroupName)'
+    location: '$(location)'
+    templateLocation: Linked artifact
+    csmFile: '$(templateFile)'
+    csmParametersFile: '$(parametersFile)'
+    deploymentMode: Validation
+    deploymentName: 'deployment-validation-$(Build.BuildId)'
+
+- task: AzureResourceManagerTemplateDeployment@3
+  displayName: 'Deploy infrastructure'
+  inputs:
+    deploymentScope: 'Resource Group'
+    azureResourceManagerConnection: '$(azureServiceConnection)'
+    action: 'Create Or Update Resource Group'
+    resourceGroupName: '$(resourceGroupName)'
+    location: '$(location)'
+    templateLocation: Linked artifact
+    csmFile: '$(templateFile)'
+    csmParametersFile: '$(parametersFile)'
+    deploymentMode: Incremental
+    deploymentName: 'deployment-$(Build.BuildId)'

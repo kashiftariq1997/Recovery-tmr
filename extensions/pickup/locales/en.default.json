@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Pick up my order in store:",
+  "updateFailedCheckoutType": "Failed to update checkout options. Please try again.",
+  "updateFailedAddress": "Failed to update shipping address. Please try again.",
+  "updating": "updating..."
+}

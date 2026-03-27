@@ -1,0 +1,71 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-07"
+
+[[extensions]]
+name = "Million ECard Redirect"
+handle = "million-ecard-redirect"
+uid = "ca0e8fa8-0dba-2acf-3c49-2f4dfcecb865d95d0340"
+type = "ui_extension"
+
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/MillionECard.tsx"
+target = "customer-account.order-status.block.render"
+export = "customer-account-order-status-block-render"
+
+[[extensions.targeting]]
+module = "./src/MillionECard.tsx"
+target = "purchase.thank-you.block.render"
+export = "purchase-thank-you-block-render"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+# network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_key"
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_other_key"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#settings-definition
+
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "url"
+type = "single_line_text_field"
+name = "Banner URL"
+description = "Enter the redirect URL for the Million ECard banner"
+
+[[extensions.settings.fields]]
+key = "attribute"
+type = "single_line_text_field"
+name = "Attribute"
+description = "Enter the attribute to listen to in order to show the Million ECard banner"
+
+[[extensions.settings.fields]]
+key = "values"
+type = "multi_line_text_field"
+name = "Values"
+description = "Enter the values of the attribute to listen to in order to show the Million ECard banner"

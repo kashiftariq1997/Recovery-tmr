@@ -1,0 +1,41 @@
+{
+  "label": "Protection Expédition",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Informations sur la Protection Expédition",
+  "defaultContent": "Protégez votre commande contre la perte, les dommages ou le vol pendant l'expédition.",
+
+  "popup": {
+    "title": {
+      "selected": "Nous vous protégeons.",
+      "unselected": "Nous pourrions vous protéger."
+    },
+    "subtitle": "Notre Protection Expédition interne vous offre la tranquillité d'esprit lors du paiement en couvrant les problèmes de livraison courants.",
+
+    "features": {
+      "protection": {
+        "title": "Protection de Commande",
+        "description": "Nous couvrirons votre commande si elle est perdue, volée ou endommagée pendant la livraison."
+      },
+      "instantResolution": {
+        "title": "Résolutions Rapides",
+        "description": "Demandez facilement un remplacement ou un remboursement — aucun tiers impliqué."
+      },
+      "claimSupport": {
+        "title": "Support Réactif",
+        "description": "Nous répondons rapidement aux réclamations, généralement dans l'heure pendant les heures de bureau."
+      },
+      "carbonNeutral": {
+        "title": "Expédition Neutre en Carbone",
+        "description": "Nous compensons les émissions de la livraison de votre commande — sans frais supplémentaires pour vous."
+      }
+    },
+
+    "disclaimer": "La Protection Expédition est fournie directement par notre équipe. Elle couvre la perte, le vol ou les dommages pendant le transit pour les commandes éligibles. Les réclamations doivent être soumises dans les 10 jours suivant la livraison ou la date de livraison prévue. Cette protection n'est pas remboursable et ne s'applique qu'aux commandes avec l'option sélectionnée lors du paiement.",
+
+    "links": {
+      "fileClaim": "Soumettre une Réclamation",
+      "privacy": "Politique de Confidentialité",
+      "terms": "Conditions d'Utilisation"
+    }
+  }
+}

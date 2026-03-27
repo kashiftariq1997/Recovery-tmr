@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Ho fortuna"
+    },
+    "modal": {
+      "form": {
+        "title": "Informazioni cliente",
+        "name": "Nome completo",
+        "email": "Email",
+        "phone": "Numero di telefono",
+        "shipping": {
+          "title": "Indirizzo di spedizione",
+          "address1": "Indirizzo",
+          "address2": "Appartamento, suite, ecc. (opzionale)",
+          "city": "Città",
+          "province": "Stato/Provincia",
+          "zip": "Codice postale",
+          "country": "Paese"
+        },
+        "preferences": {
+          "title": "Preferenze di consegna",
+          "date": "Data di consegna preferita (opzionale)",
+          "occasion": "Occasione (opzionale)",
+          "occasions": {
+            "birthday": "Compleanno",
+            "anniversary": "Anniversario",
+            "wedding": "Matrimonio",
+            "thank_you": "Grazie",
+            "just_because": "Solo perché"
+          },
+          "occasion_placeholder": "Seleziona un'occasione",
+          "gift_message": "Messaggio regalo (opzionale)"
+        },
+        "marketing": {
+          "title": "Preferenze marketing",
+          "consent": "Accetto di ricevere email di marketing.",
+          "disclaimer": "Puoi annullare l'iscrizione in qualsiasi momento."
+        },
+        "sms": {
+          "consent": "Accetto di ricevere messaggi SMS di marketing.",
+          "disclaimer": "Puoi annullare l'iscrizione in qualsiasi momento."
+        },
+        "submit": "Ho fortuna!",
+        "cancel": "Annulla",
+        "input": {
+          "required": "Campo obbligatorio",
+          "email": "Inserisci un indirizzo email valido",
+          "phone": "Inserisci un numero di telefono valido",
+          "max_length": "{{ max_length }} caratteri massimo",
+          "min_length": "{{ min_length }} caratteri minimo",
+          "invalid": "Inserisci un valore valido",
+          "invalid_date": "Inserisci una data valida (AAAA-MM-GG)",
+          "invalid_occasion": "Seleziona un'occasione valida",
+          "marketing_consent_required": "Devi accettare di ricevere comunicazioni di marketing per partecipare",
+          "sms_consent_required": "Devi accettare di ricevere messaggi SMS per partecipare",
+          "network_error": "Errore di rete. Controlla la tua connessione e riprova.",
+          "general_error": "Controlla il modulo per errori.",
+          "server_error": "Errore del server. Riprova più tardi.",
+          "invalid_request": "Richiesta non valida. Controlla le tue informazioni.",
+          "invalid_response": "Risposta non valida dal server. Riprova."
+        }
+      },
+      "order_summary": {
+        "title": "Riepilogo ordine",
+        "product": "Prodotto",
+        "price": "Prezzo",
+        "total": "Totale"
+      },
+      "success": {
+        "title": "Grazie!",
+        "return": "Torna agli acquisti"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Il tuo ordine è protetto per {price}",
+    "see_why": "vedi perché",
+    "see_less": "vedi meno",
+    "benefits_header": "",
+    "benefits": "Vantaggi",
+    "with_coverage": "Con copertura",
+    "no_coverage": "Senza copertura",
+    "refund_replacement": "Rimborso o sostituzione se rubato, perso o danneggiato",
+    "priority_support": "Supporto prioritario 24/7",
+    "protected_by": "Protetto da",
+    "label": "Protezione del Pacco",
+    "popup": {
+      "title": {
+        "selected": "Ti abbiamo coperto.",
+        "unselected": "Potremmo coprirti."
+      },
+      "subtitle": "Cosa è coperto?",
+      "features": {
+        "protection": {
+          "title": "Protezione contro perdita, furto e danni",
+          "description": "Ottieni una risoluzione rapida se il tuo pacco non arriva mai o arriva danneggiato."
+        },
+        "instantResolution": {
+          "title": "Risoluzione istantanea",
+          "description": "Segnala un problema e ottieni un rimborso o una sostituzione in appena 1 giorno lavorativo."
+        },
+        "claimSupport": {
+          "title": "Esperienza di reclamo semplice",
+          "description": "Presenta un reclamo in meno di 30 secondi con il nostro team di supporto pluripremiato."
+        },
+        "carbonNeutral": {
+          "title": "Spedizione a impatto zero",
+          "description": "I tuoi ordini protetti saranno spediti a impatto zero senza costi aggiuntivi."
+        }
+      },
+      "disclaimer": "La Protezione Spedizione è fornita direttamente dal nostro team. Copre perdita, furto o danni durante il transito per ordini idonei. I reclami devono essere inviati entro 10 giorni dalla consegna o data di consegna prevista. Questa protezione non è rimborsabile e si applica solo agli ordini con l'opzione selezionata al checkout.",
+      "links": {
+        "fileClaim": "Presenta un reclamo",
+        "privacy": "Politica sulla privacy",
+        "terms": "Termini di servizio"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Chiudi banner"
+  }
+}

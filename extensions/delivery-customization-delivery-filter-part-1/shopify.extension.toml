@@ -1,0 +1,22 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "delivery-customization-delivery-filter-part-1"
+uid = "cb35de6a-f242-e7b4-4161-92786ea03a0814e5d158"
+type = "function"
+
+description = "t:description"
+
+  [[extensions.targeting]]
+  target = "cart.delivery-options.transform.run"
+  input_query = "src/cart_delivery_options_transform_run.graphql"
+  export = "cart-delivery-options-transform-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui.paths]
+  create = "/app/function/delivery-customization/:functionId"
+  details = "/app/function/delivery-customization/:functionId"

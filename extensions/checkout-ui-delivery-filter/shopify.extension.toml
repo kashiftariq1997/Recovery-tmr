@@ -1,0 +1,85 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-07"
+
+[[extensions]]
+name = "Delivery Filter"
+description = "Displays a date picker to filter delivery options, prioritizing the date chosen by the customer."
+handle = "checkout-ui-delivery-filter"
+uid = "1f31fa25-3c8f-34e3-dfa3-59dd7f11119b1112e2ca"
+type = "ui_extension"
+
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/DeliveryPicker.tsx"
+target = "purchase.checkout.shipping-option-list.render-before"
+export = "purchase-check-out-shipping-option-list-render-before"
+
+[[extensions.targeting]]
+module = "./src/DeliveryPicker.tsx"
+target = "purchase.checkout.block.render"
+export = "purchase-check-out-block-render"
+
+[[extensions.targeting]]
+module = "./src/DeliveryPickerHelpers.tsx"
+target = "purchase.checkout.header.render-after"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_key"
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_other_key"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/2025-04/configuration#settings-definition
+
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "url"
+type = "single_line_text_field"
+name = "URL"
+description = "Contact the developer for the URL to use."
+
+[[extensions.settings.fields]]
+key = "shipping_options"
+type = "boolean"
+name = "Shipping Options"
+description = "Enable or disable shipping options (US only)."
+
+[[extensions.settings.fields]]
+key = "initial_selected_day"
+type = "single_line_text_field"
+name = "Initial Selected Day"
+description = "Choose which day is initially selected in the delivery filter calendar."
+[[extensions.settings.fields.validations]]
+name = "choices"
+value = "[\"Cheapest\", \"Earliest\"]"
+
+[[extensions.settings.fields]]
+key = "preserve_initial_date_on_address_change"
+type = "boolean"
+name = "Preserve Initial Date on Address Change"
+description = "Maintain the customer's initial date selection when the shipping address changes, if applicable."

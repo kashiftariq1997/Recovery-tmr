@@ -1,0 +1,12 @@
+{
+  "offer": {
+    "heading": "Romantické Prekvapenie",
+    "addToCart": "Pridať",
+    "addToCartLabel": "Pridať {{title}} do košíka",
+    "addError": "Vyskytol sa problém pri pridávaní tohto produktu. Skúste to prosím znova."
+  },
+  "remove": {
+    "removeButtonText": "Odstrániť",
+    "removeError": "Vyskytol sa problém pri odstraňovaní tohto produktu. Skúste to prosím znova."
+  }
+}

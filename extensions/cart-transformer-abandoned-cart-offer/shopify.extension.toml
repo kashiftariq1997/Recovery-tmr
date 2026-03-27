@@ -1,0 +1,22 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "cart-transformer-abandoned-cart-offer"
+uid = "ee98898f-0e94-4a96-5c92-ddfd20603e32e602766d"
+type = "function"
+
+description = "t:description"
+
+[[extensions.targeting]]
+target = "purchase.cart-transform.run"
+input_query = "src/run.graphql"
+export = "run"
+
+[extensions.build]
+command = ""
+path = "dist/function.wasm"
+
+[extensions.ui.paths]
+create = "/"
+details = "/"

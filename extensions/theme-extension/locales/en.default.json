@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "I'm Feeling Lucky"
+    },
+    "modal": {
+      "form": {
+        "title": "Customer Information",
+        "name": "Full Name",
+        "email": "Email",
+        "phone": "Phone Number",
+        "shipping": {
+          "title": "Shipping Address",
+          "address1": "Address",
+          "address2": "Apartment, suite, etc. (optional)",
+          "city": "City",
+          "province": "State/Province",
+          "zip": "Postal Code",
+          "country": "Country"
+        },
+        "preferences": {
+          "title": "Delivery Preferences",
+          "date": "Preferred Delivery Date (optional)",
+          "occasion": "Occasion (optional)",
+          "occasions": {
+            "birthday": "Birthday",
+            "anniversary": "Anniversary",
+            "wedding": "Wedding",
+            "thank_you": "Thank You",
+            "just_because": "Just Because"
+          },
+          "occasion_placeholder": "Select an occasion",
+          "gift_message": "Gift Message (optional)"
+        },
+        "marketing": {
+          "title": "Marketing Preferences",
+          "consent": "I agree to receive marketing emails.",
+          "disclaimer": "You can unsubscribe at any time."
+        },
+        "sms": {
+          "consent": "I agree to receive SMS marketing messages.",
+          "disclaimer": "You can unsubscribe at any time."
+        },
+        "submit": "I Feel Lucky!",
+        "cancel": "Cancel",
+        "input": {
+          "required": "Field is required",
+          "email": "Please enter a valid email address",
+          "phone": "Please enter a valid phone number",
+          "max_length": "{{ max_length }} characters max",
+          "min_length": "{{ min_length }} characters min",
+          "invalid": "Please enter a valid value",
+          "invalid_date": "Please enter a valid date (YYYY-MM-DD)",
+          "invalid_occasion": "Please select a valid occasion",
+          "marketing_consent_required": "You must agree to receive marketing communications to participate",
+          "sms_consent_required": "You must agree to receive SMS messages to participate",
+          "network_error": "Network error. Please check your connection and try again.",
+          "general_error": "Please check the form for errors.",
+          "server_error": "Server error. Please try again later.",
+          "invalid_request": "Invalid request. Please check your information.",
+          "invalid_response": "Invalid response from server. Please try again."
+        }
+      },
+      "order_summary": {
+        "title": "Order Summary",
+        "product": "Product",
+        "price": "Price",
+        "total": "Total"
+      },
+      "success": {
+        "title": "Thank You!",
+        "return": "Return to Shopping"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Your order is protected for {price}",
+    "see_why": "see why",
+    "see_less": "see less",
+    "benefits_header": "",
+    "benefits": "Benefits",
+    "with_coverage": "With Coverage",
+    "no_coverage": "No Coverage",
+    "refund_replacement": "Refund or replacement if stolen, lost, or damaged",
+    "priority_support": "24/7 Priority support",
+    "protected_by": "Protected by",
+    "label": "Package Protection",
+    "popup": {
+      "title": {
+        "selected": "We've got you covered.",
+        "unselected": "We could cover you."
+      },
+      "subtitle": "What's covered?",
+      "features": {
+        "protection": {
+          "title": "Protection against loss, theft & damage",
+          "description": "Get a fast resolution if your package never arrives or arrives damaged."
+        },
+        "instantResolution": {
+          "title": "Instant resolution",
+          "description": "Report an issue and get a refund or replacement as fast as 1 business day."
+        },
+        "claimSupport": {
+          "title": "Simple claim experience",
+          "description": "File a claim in under 30 seconds with our award-winning support team."
+        },
+        "carbonNeutral": {
+          "title": "Carbon neutral shipping",
+          "description": "Your protected orders will be shipped carbon neutral at no extra cost."
+        }
+      },
+      "disclaimer": "Package Protection is provided directly by our team. It covers loss, theft, or damage during transit for eligible orders. Claims must be submitted within 10 days of delivery or expected delivery date. This protection is non-refundable and only applies to orders with the option selected at checkout.",
+      "links": {
+        "fileClaim": "File a claim",
+        "privacy": "Privacy policy",
+        "terms": "Terms of service"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Close banner"
+  }
+}

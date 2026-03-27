@@ -1,0 +1,50 @@
+{
+  "title": "Filtro di Consegna: Viaggio nel Tempo",
+  "notice": "Questa estensione è riservata agli amministratori e non apparirà nel checkout live.",
+  
+  "northAmerica": "Nord America",
+  "europe": "Europa",
+  "pacificTime": "Ora del Pacifico",
+  "centralEuropeanTime": "Ora dell'Europa Centrale",
+  
+  "northAmericaInstructions": "Seleziona la data e l'ora di consegna preferite direttamente nell'ora del Pacifico. L'ora legale viene rilevata automaticamente.",
+  "europeInstructions": "Seleziona la data e l'ora di consegna preferite direttamente nell'ora dell'Europa centrale. L'ora legale viene rilevata e applicata automaticamente.",
+  "northAmericaLimitation": "⚠️ La simulazione di consegna è limitata ai prossimi 30 giorni da oggi.",
+  "europeLimitation": "⚠️ La simulazione di consegna è limitata ai prossimi 30 giorni da oggi.",
+  
+  "selectDateTimePacific": "Seleziona Data e Ora (Pacifico)",
+  "selectDateTimeCET": "Seleziona Data e Ora (CET)",
+  "pdtDaylightTime": " (PDT - Ora legale)",
+  "pstStandardTime": " (PST - Ora standard)",
+  "cestSummerTime": " (CEST - Ora legale)",
+  "cetStandardTime": " (CET - Ora standard)",
+  
+  "dateLabel": "Data ({{ format }})",
+  "formatDateUS": "Formato: MM/GG/AAAA (Mese/Giorno/Anno)",
+  "formatDateEU": "Formato: GG/MM/AAAA (Giorno/Mese/Anno)",
+  
+  "timeLabel24": "Ora (formato 24 ore)",
+  "timeLabel12": "Ora (formato 12 ore)",
+  "selectTimePlaceholder24": "Seleziona ora (HH:MM)",
+  "selectTimePlaceholder12": "Seleziona ora (H:MM AM/PM)",
+  "european24HourFormat": "Formato europeo 24 ore (00:00-23:59)",
+  "american12HourFormat": "Formato americano 12 ore con AM/PM",
+  
+  "selectingTimePacific": "🕐 Selezione dell'ora nel fuso del Pacifico (ora legale rilevata automaticamente)",
+  "selectingTimeCET": "🕐 Selezione dell'ora nel fuso dell'Europa centrale (ora legale rilevata automaticamente)",
+  
+  "selectedTime": "Ora selezionata in {{ timezone }} ({{ abbreviation }})",
+  "daylightSaving": "Ora legale",
+  "standardTime": "Ora standard",
+  
+  "simulationActive": "Simulazione Attiva",
+  "selectedLabel": "Selezionato ({{ timezone }}):",
+  "utcForBackend": "UTC per il Backend:",
+  
+  "shippingCalculatedPacific": "🚚 Spedizione calcolata per {{ time }} {{ timezone }}{{ dst }}",
+  "shippingCalculatedEuropean": "🚛 Spedizione calcolata per {{ time }} {{ timezone }}{{ dst }}",
+  "daylightSuffix": " (Ora legale)",
+  "standardSuffix": " (Ora standard)",
+  "summerSuffix": " (Ora legale)",
+  "normalSuffix": " (Ora standard)"
+}

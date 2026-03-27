@@ -1,0 +1,111 @@
+{% doc %}
+  @summary
+  INPUT COMPONENT - Generate an input field or textarea with customizable appearance and functionality.
+
+  @description
+  This component renders either an input field or a textarea (when multiline is specified) with various customization options.
+  It supports different input types, validation attributes, and styling options.
+
+  @param {string} [name] - The HTML name attribute that is used when the field is submitted (required)
+  @param {string} [type] - The HTML type to use (e.g., "email", "password"). Default is "text"
+  @param {string} [value] - The default value for the input
+  @param {string} [form] - ID of the form this input is linked to
+  @param {string} [label] - The label text to display
+  @param {boolean} [label_hidden] - If true, the label is visually hidden but still accessible
+  @param {boolean} [show_label_as_block] - If true, the label is shown as a block element
+  @param {number} [minlength] - Minimum length for input validation
+  @param {number} [maxlength] - Maximum length for input validation
+  @param {string} [pattern] - Regex pattern for validation
+  @param {number} [multiline] - Number of rows to show (when specified, renders a textarea)
+  @param {string} [placeholder] - Placeholder text (only visible if label is shown as a block)
+  @param {boolean} [required] - If true, the input is required
+  @param {boolean} [disabled] - If true, the input is disabled
+  @param {boolean} [show_max_characters_count] - If true, shows remaining characters count
+  @param {number} [tabindex] - Custom tabindex value
+  @param {string} [autocomplete] - Hint for browser autocompletion
+  @param {string} [autocapitalize] - Hint for auto-capitalization
+  @param {string} [autocorrect] - Hint for browser auto-correct (Safari only)
+  @param {string} [enterkeyhint] - Hint for virtual keyboard enter key behavior
+  @param {string} [id_prefix] - Optional prefix for the input ID
+
+
+  @return [HTML] Rendered input or textarea element
+
+  @example
+  {% render 'input',
+       name: 'email',
+       type: 'email',
+       label: 'Email address',
+       required: true,
+       autocomplete: 'email' %}
+{% enddoc %}
+
+{% # theme-check-disable UndefinedObject %}
+{%- capture id -%}input-{{ id_prefix }}-{{ section.id }}-{{ form }}-{{ name | handle }}{%- endcapture -%}
+{% # theme-check-enable UndefinedObject %}
+
+{%- capture optional_attributes -%}
+  {% if form %}form="{{ form }}"{% endif %}
+  {% if value and multiline == blank %}value="{{ value }}"{% endif %}
+  {% if tabindex %}tabindex="{{ tabindex }}"{% endif %}
+  {% if minlength and minlength > 0 %}minlength="{{ minlength }}"{% endif %}
+  {% if maxlength and maxlength > 0 %}maxlength="{{ maxlength }}"{% endif %}
+  {% if show_label_as_block and placeholder != blank %}placeholder="{{ placeholder | escape }}"{% endif %}
+  {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+  {% if autocapitalize %}autocapitalize="{{ autocapitalize }}"{% endif %}
+  {% if enterkeyhint %}enterkeyhint="{{ enterkeyhint }}"{% endif %}
+  {% if required %}required{% endif %}
+  {% if disabled %}disabled{% endif %}
+  {% if autocorrect %}autocorrect="{{ autocorrect }}"{% endif %}
+  {% if pattern %}pattern="{{ pattern }}"{% endif %}
+{%- endcapture -%}
+
+{%- if type == 'hidden' -%}
+  <input type="hidden" name="{{ name }}" value="{{ value }}">
+{%- else -%}
+  <div class="form-control">
+    {%- if label != blank and show_label_as_block -%}
+      <label for="{{ id }}">{{ label }}</label>
+    {%- endif -%}
+
+    {%- if multiline != blank -%}
+      <textarea
+        id="{{ id }}"
+        class="textarea"
+        is="resizable-textarea"
+        name="{{ name }}"
+        {% unless show_label_as_block %}
+          placeholder="{{ label | escape }}"
+        {% endunless %}
+        rows="{{ multiline }}"
+        {{ optional_attributes -}}
+      >{{- value -}}</textarea>
+    {%- else -%}
+      <input
+        id="{{ id }}"
+        class="input"
+        type="{{ type | default: 'text' }}"
+        {% if type == 'email' or type == 'tel' %}
+          dir="ltr"
+        {% endif %}
+        name="{{ name }}"
+        {% unless show_label_as_block %}
+          placeholder="{{ label | escape }}"
+        {% endunless %}
+        {{ optional_attributes }}
+      >
+    {%- endif -%}
+
+    {%- if show_max_characters_count and maxlength > 0 -%}
+      <span class="form-control__max-characters-count text-sm text-subdued text-end">
+        {{- 'i-feel-lucky.modal.form.input.max_length' | t: max_chars: maxlength -}}
+      </span>
+    {%- endif -%}
+
+    {%- if label != blank and show_label_as_block != true -%}
+      <label for="{{ id }}" class="{% if label_hidden %}sr-only{% else %}floating-label text-xs{% endif %}">
+        {{- label -}}
+      </label>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "J'ai de la chance"
+    },
+    "modal": {
+      "form": {
+        "title": "Informations client",
+        "name": "Nom complet",
+        "email": "Email",
+        "phone": "Numéro de téléphone",
+        "shipping": {
+          "title": "Adresse de livraison",
+          "address1": "Adresse",
+          "address2": "Appartement, suite, etc. (optionnel)",
+          "city": "Ville",
+          "province": "État/Province",
+          "zip": "Code postal",
+          "country": "Pays"
+        },
+        "preferences": {
+          "title": "Préférences de livraison",
+          "date": "Date de livraison préférée (optionnel)",
+          "occasion": "Occasion (optionnel)",
+          "occasions": {
+            "birthday": "Anniversaire",
+            "anniversary": "Anniversaire de mariage",
+            "wedding": "Mariage",
+            "thank_you": "Merci",
+            "just_because": "Juste parce que"
+          },
+          "occasion_placeholder": "Sélectionnez une occasion",
+          "gift_message": "Message cadeau (optionnel)"
+        },
+        "marketing": {
+          "title": "Préférences marketing",
+          "consent": "J'accepte de recevoir des emails marketing.",
+          "disclaimer": "Vous pouvez vous désabonner à tout moment."
+        },
+        "sms": {
+          "consent": "J'accepte de recevoir des messages SMS marketing.",
+          "disclaimer": "Vous pouvez vous désabonner à tout moment."
+        },
+        "submit": "J'ai de la chance !",
+        "cancel": "Annuler",
+        "input": {
+          "required": "Champ requis",
+          "email": "Veuillez saisir une adresse email valide",
+          "phone": "Veuillez saisir un numéro de téléphone valide",
+          "max_length": "{{ max_length }} caractères maximum",
+          "min_length": "{{ min_length }} caractères minimum",
+          "invalid": "Veuillez saisir une valeur valide",
+          "invalid_date": "Veuillez saisir une date valide (AAAA-MM-JJ)",
+          "invalid_occasion": "Veuillez sélectionner une occasion valide",
+          "marketing_consent_required": "Vous devez accepter de recevoir des communications marketing pour participer",
+          "sms_consent_required": "Vous devez accepter de recevoir des messages SMS pour participer",
+          "network_error": "Erreur réseau. Veuillez vérifier votre connexion et réessayer.",
+          "general_error": "Veuillez vérifier le formulaire pour les erreurs.",
+          "server_error": "Erreur serveur. Veuillez réessayer plus tard.",
+          "invalid_request": "Demande invalide. Veuillez vérifier vos informations.",
+          "invalid_response": "Réponse invalide du serveur. Veuillez réessayer."
+        }
+      },
+      "order_summary": {
+        "title": "Résumé de commande",
+        "product": "Produit",
+        "price": "Prix",
+        "total": "Total"
+      },
+      "success": {
+        "title": "Merci !",
+        "return": "Retour aux achats"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Votre commande est protégée pour {price}",
+    "see_why": "voir pourquoi",
+    "see_less": "voir moins",
+    "benefits_header": "",
+    "benefits": "Avantages",
+    "with_coverage": "Avec couverture",
+    "no_coverage": "Sans couverture",
+    "refund_replacement": "Remboursement ou remplacement si volé, perdu ou endommagé",
+    "priority_support": "Support prioritaire 24/7",
+    "protected_by": "Protégé par",
+    "label": "Protection de Colis",
+    "popup": {
+      "title": {
+        "selected": "Nous vous couvrons.",
+        "unselected": "Nous pourrions vous couvrir."
+      },
+      "subtitle": "Qu'est-ce qui est couvert ?",
+      "features": {
+        "protection": {
+          "title": "Protection contre la perte, le vol et les dommages",
+          "description": "Obtenez une résolution rapide si votre colis n'arrive jamais ou arrive endommagé."
+        },
+        "instantResolution": {
+          "title": "Résolution instantanée",
+          "description": "Signalez un problème et obtenez un remboursement ou un remplacement en aussi peu qu'un jour ouvrable."
+        },
+        "claimSupport": {
+          "title": "Expérience de réclamation simple",
+          "description": "Déposez une réclamation en moins de 30 secondes avec notre équipe de support primée."
+        },
+        "carbonNeutral": {
+          "title": "Expédition neutre en carbone",
+          "description": "Vos commandes protégées seront expédiées de manière neutre en carbone sans frais supplémentaires."
+        }
+      },
+      "disclaimer": "La Protection Expédition est fournie directement par notre équipe. Elle couvre la perte, le vol ou les dommages pendant le transit pour les commandes éligibles. Les réclamations doivent être soumises dans les 10 jours suivant la livraison ou la date de livraison prévue. Cette protection n'est pas remboursable et ne s'applique qu'aux commandes avec l'option sélectionnée lors du paiement.",
+      "links": {
+        "fileClaim": "Déposer une réclamation",
+        "privacy": "Politique de confidentialité",
+        "terms": "Conditions d'utilisation"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Fermer la bannière"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "La entrega para el día seleccionado no está disponible en su área",
+      "description": "Por favor, llame al +36 1 700 9144 para más opciones"
+    },
+    "free": {
+      "local": {
+        "service_name": "Entrega gratuita por mensajería en el área de Los Ángeles (Antes del final del día)",
+        "description": "3 a 5 días hábiles"
+      },
+      "standard": {
+        "service_name": "Entrega gratuita de FedEx/UPS (Antes del final del día)",
+        "description": "3 a 5 días hábiles"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Entrega prioritaria por mensajería en el área de Los Ángeles - {{date}} (Antes de las 2pm)",
+        "description": "",
+        "weekend": {
+          "service_name": "Entrega prioritaria de fin de semana por mensajería en el área de Los Ángeles - {{date}} (Antes de las 2pm)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Entrega estándar por mensajería en el área de Los Ángeles - {{date}} (Antes del final del día)",
+        "description": "",
+        "weekend": {
+          "service_name": "Entrega de fin de semana por mensajería en el área de Los Ángeles - {{date}} (Antes del final del día)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Entrega especial del Día de San Valentín en Los Ángeles - {{date}} (Antes del final del día)",
+        "description": "Entrega especial por mensajería en la zona de Los Ángeles para el Día de San Valentín"
+      },
+      "mothersday": {
+        "service_name": "Entrega especial del Día de la Madre en Los Ángeles - {{date}} (Antes del final del día)",
+        "description": "Entrega especial por mensajería en la zona de Los Ángeles para el Día de la Madre"
+      }
+    },
+    "standard": {
+      "service_name": "Entrega internacional de FedEx - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "Entrega internacional de FedEx el fin de semana - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "Entrega prioritaria de FedEx/UPS - {{date}} (Antes de la 1pm)",
+        "description": "",
+        "weekend": {
+          "service_name": "Entrega prioritaria del sábado de FedEx/UPS - {{date}} (Antes de la 1pm)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Entrega estándar de FedEx/UPS - {{date}} (Antes del final del día)",
+        "description": "",
+        "weekend": {
+          "service_name": "Entrega estándar del sábado de FedEx/UPS - {{date}} (Antes del final del día)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Entrega especial del Día de San Valentín - {{date}} (Antes del final del día)",
+      "description": "Entrega especial para el Día de San Valentín"
+    },
+    "mothersday": {
+      "service_name": "Entrega especial del Día de la Madre - {{date}} (Antes del final del día)",
+      "description": "Entrega especial para el Día de la Madre"
+    },
+    "row_standard": {
+      "service_name": "{{type}} Entrega UPS - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "Mismo día",
+        "next_day": "Día siguiente",
+        "express": "Exprés",
+        "express_air": "Aéreo exprés",
+        "standard": "Estándar",
+        "saturday": "Sábado",
+        "air_only": "Aéreo exprés"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Recogida en {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Recogida en {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Recogida en {{address}} - {{date}}",
+        "description": "Recogida exclusiva para el Día de la Madre"
+      },
+      "valentine": {
+        "service_name": "Recogida en {{address}} - {{date}}",
+        "description": "Recogida exclusiva para el Día de San Valentín"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Entrega al día siguiente - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS Entrega en 2 días - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Terrestre - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS Selección de 3 días - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Ahorro en entrega al día siguiente - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Entrega temprana al día siguiente - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS Entrega en 2 días por la mañana - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Carga pesada - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Exprés mundial - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Acelerado mundial - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Estándar mundial - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Exprés Plus mundial - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Saver mundial - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Carga exprés mundial - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Carga exprés mundial (mediodía) - {{date}}",
+      "description": ""
+    }
+  }
+}

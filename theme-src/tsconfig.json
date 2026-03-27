@@ -1,0 +1,71 @@
+{
+  "compilerOptions": {
+    // Target ES2018 for broad browser compatibility while maintaining modern features
+    "target": "ES2018",
+    "module": "ES2020",
+    "lib": ["ES2018", "DOM", "DOM.Iterable"],
+
+    // Module resolution
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Type checking - strict but practical for theme development
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    // Additional checks
+    "noUnusedLocals": false, // Allow unused locals during development
+    "noUnusedParameters": false, // Allow unused parameters during development
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": false,
+    "noUncheckedIndexedAccess": false,
+
+    // Emit settings (for IDE support, actual compilation handled by build script)
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": true, // Enable source maps for debugging
+    "removeComments": false, // Keep comments in IDE
+    "noEmit": true, // Don't emit files (build script handles this)
+
+    // Advanced
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Experimental
+    "experimentalDecorators": false,
+    "emitDecoratorMetadata": false,
+
+    // Isolation settings - make this completely standalone
+    "composite": false,
+    "incremental": false,
+    "isolatedModules": true,
+
+    // Path mapping for better imports within theme-src only
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "temp-js",
+    "**/*.min.js",
+    "**/*.js" // Exclude JS files to focus on TS
+  ],
+  "compileOnSave": false,
+  "typeAcquisition": {
+    "enable": true,
+    "include": ["dom", "es2018"]
+  }
+}

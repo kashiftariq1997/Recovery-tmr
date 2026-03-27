@@ -1,0 +1,4 @@
+{
+  "name": "Shipping rates filter - Part 1",
+  "description": "A function that filters the shipping rates based on a cart session attribute, The attribute value is the selected delivery date"
+}

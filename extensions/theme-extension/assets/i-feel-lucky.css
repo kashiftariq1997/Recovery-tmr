@@ -1,0 +1,688 @@
+/**
+ * I Feel Lucky Component Styles
+ * The Million Roses
+ *
+ * This file contains all styles for the I Feel Lucky button and modal
+ * with high specificity to avoid conflicts with other styles.
+ *
+ * All selectors are prefixed with .tmr-app for higher specificity
+ * All animations are prefixed with tmr- to avoid naming conflicts
+ */
+
+/**
+ * Button Styles
+ */
+.tmr-app i-feel-lucky-button .lucky-button,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  /* Luxurious gold border effect with subtle shine */
+  box-shadow: 0 0 5px rgba(203, 161, 53, 0.2);
+}
+
+/* Golden border shimmer effect */
+.tmr-app i-feel-lucky-button .lucky-button::after,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(203, 161, 53, 0.1) 25%,
+    rgba(203, 161, 53, 0.3) 50%,
+    rgba(203, 161, 53, 0.1) 75%,
+    transparent 100%
+  );
+  z-index: -1;
+  border-radius: 4px;
+  background-size: 400% 400%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Animation class that will be added via JavaScript */
+.tmr-app i-feel-lucky-button .lucky-button.animate::after,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.animate::after {
+  animation: tmr-goldShimmer 2s ease forwards;
+}
+
+@keyframes tmr-goldShimmer {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 100% 50%;
+    opacity: 0;
+  }
+}
+
+/* Pulse animation effect */
+.tmr-app i-feel-lucky-button .lucky-button.pulse:hover,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.pulse:hover {
+  animation: tmr-luxuryPulse 1s 1;
+}
+
+@keyframes tmr-luxuryPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(203, 161, 53, 0.7),
+      0 0 5px rgba(203, 161, 53, 0.2);
+  }
+  70% {
+    box-shadow:
+      0 0 0 10px rgba(203, 161, 53, 0),
+      0 0 15px rgba(203, 161, 53, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(203, 161, 53, 0),
+      0 0 5px rgba(203, 161, 53, 0.2);
+  }
+}
+
+/* Grow animation effect */
+.tmr-app i-feel-lucky-button .lucky-button.grow,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.grow {
+  transform: scale(1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tmr-app i-feel-lucky-button .lucky-button.grow:hover,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.grow:hover,
+.tmr-app i-feel-lucky-button .lucky-button.grow:has(.text-with-icon:hover),
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.grow:has(.text-with-icon:hover) {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(203, 161, 53, 0.4);
+}
+
+/* Hover states */
+.tmr-app i-feel-lucky-button .lucky-button:hover,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button:hover,
+.tmr-app i-feel-lucky-button .lucky-button:has(.text-with-icon:hover),
+.tmr-app i-feel-lucky-button .i-feel-lucky-button:has(.text-with-icon:hover) {
+  box-shadow: 0 0 15px rgba(203, 161, 53, 0.4);
+}
+
+/* Text with icon container - ensure pointer cursor and transition */
+.tmr-app i-feel-lucky-button .lucky-button .text-with-icon,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button .text-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Text with icon hover state */
+.tmr-app i-feel-lucky-button .lucky-button:hover .text-with-icon,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button:hover .text-with-icon,
+.tmr-app i-feel-lucky-button .lucky-button .text-with-icon:hover,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button .text-with-icon:hover {
+  color: rgb(var(--button-background));
+}
+
+/* Make the icon more luxurious */
+.tmr-app i-feel-lucky-button .lucky-button .text-with-icon svg,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button .text-with-icon svg {
+  filter: drop-shadow(0px 0px 2px rgba(203, 161, 53, 0.5));
+  transition: filter 0.3s ease;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: none;
+}
+
+.tmr-app i-feel-lucky-button .lucky-button:hover .text-with-icon svg,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button:hover .text-with-icon svg,
+.tmr-app i-feel-lucky-button .lucky-button .text-with-icon:hover svg,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button .text-with-icon:hover svg {
+  filter: drop-shadow(0px 0px 4px rgba(203, 161, 53, 0.8));
+  color: rgb(var(--button-background));
+  background-position: var(--hover-background-position);
+  border-color: rgb(var(--button-background));
+  background-size: 0 100%, 100% 100%;
+}
+
+/* Size variations - these will be applied in addition to the button component styles */
+.tmr-app i-feel-lucky-button .lucky-button.small,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.small {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.tmr-app i-feel-lucky-button .lucky-button.large,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.large {
+  padding: 1rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/**
+ * Checkout Layout Styles
+ * These styles define the two-column checkout layout
+ * with responsive behavior for mobile devices
+ */
+.i-feel-lucky-states .checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.i-feel-lucky-states .checkout-sidebar {
+  grid-area: 1/1;
+}
+
+@media screen and (min-width: 768px) {
+  .i-feel-lucky-states .checkout-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .i-feel-lucky-states .checkout-main-column {
+    padding-right: 2rem;
+  }
+
+  .i-feel-lucky-states .checkout-sidebar {
+    grid-area: 1/2/1/3;
+    width: 30%;
+    min-width: 300px;
+  }
+}
+
+/**
+ * Form Styles
+ * These styles define the form layout and input styling
+ * Includes special styling for disabled fields when customer is logged in
+ */
+.i-feel-lucky-states .form-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.i-feel-lucky-states .form-section-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.i-feel-lucky-states .form-field {
+  margin-bottom: 1rem;
+}
+
+.i-feel-lucky-states .form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.i-feel-lucky-states .form-input,
+.i-feel-lucky-states .form-select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+/* Disabled input styles for logged-in customers */
+.i-feel-lucky-states .input:disabled,
+.i-feel-lucky-states .select:disabled {
+  background-color: #f8f8f8 !important;
+  color: #666 !important;
+  cursor: not-allowed !important;
+  opacity: 0.8 !important;
+  border-color: #e0e0e0 !important;
+}
+
+/* Disabled input focus state - prevent focus styling */
+.i-feel-lucky-states .input:disabled:focus,
+.i-feel-lucky-states .select:disabled:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #e0e0e0 !important;
+}
+
+/* Style for form fields containing disabled inputs */
+.i-feel-lucky-states .form-field:has(.input:disabled) .form-label,
+.i-feel-lucky-states .form-field:has(.select:disabled) .form-label,
+.i-feel-lucky-states .form-field:has(.input:disabled) .floating-label,
+.i-feel-lucky-states .form-field:has(.select:disabled) .floating-label {
+  color: #888 !important;
+}
+
+/* Fallback for browsers that don't support :has() */
+.i-feel-lucky-states .form-control:has(input:disabled) label,
+.i-feel-lucky-states .form-control:has(input:disabled) .floating-label {
+  color: #888 !important;
+}
+
+/* Ensure the form-control has relative positioning for the absolute positioned icon */
+.i-feel-lucky-states .form-control {
+  position: relative;
+}
+
+.i-feel-lucky-states .form-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.i-feel-lucky-states .form-row .form-field {
+  flex: 1;
+  min-width: 0; /* Allows field to shrink */
+}
+
+/* Specific field widths in form rows */
+.tmr-app .form-row .form-field--zip {
+  flex: 1;
+}
+
+.tmr-app .form-row .form-field--state {
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.tmr-app .form-row .form-field--address2 {
+  flex: 1;
+}
+
+.tmr-app .form-row .form-field--city {
+  flex: 1;
+}
+
+/* When province field is hidden, ensure proper layout */
+.tmr-app .form-row .form-field--state[style*="display: none"] {
+  display: none !important;
+  flex: 0;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive form row */
+@media (max-width: 768px) {
+  .tmr-app .form-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tmr-app .form-row .form-field {
+    flex: 1 1 100%;
+  }
+}
+
+.tmr-app [type="date"] {
+  background: rgb(var(--input-background, transparent));
+}
+
+/**
+ * Order Summary Styles
+ * These styles define the right column product summary
+ * with product image, details, and pricing information
+ */
+.i-feel-lucky-states .order-summary {
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.i-feel-lucky-states .order-summary-title {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.i-feel-lucky-states .order-summary-product {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.i-feel-lucky-states .product-image img {
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.i-feel-lucky-states .product-details {
+  flex: 1;
+}
+
+.i-feel-lucky-states .product-title {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.i-feel-lucky-states .product-variant {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0 0 0.5rem;
+}
+
+.i-feel-lucky-states .product-price {
+  font-weight: 500;
+}
+
+.i-feel-lucky-states .order-summary-total {
+  margin-top: 1rem;
+}
+
+.i-feel-lucky-states .total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/**
+ * Form Action Styles
+ * These styles define the form submission buttons
+ */
+.i-feel-lucky-states .form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/**
+ * State Toggle Styles
+ * Used to switch between form and success views
+ */
+.i-feel-lucky-states .i-feel-lucky-state {
+  display: none;
+}
+
+.i-feel-lucky-states .i-feel-lucky-state.active {
+  display: block;
+}
+
+/**
+ * Success State Styles
+ * Styles for the success message shown after form submission
+ */
+.i-feel-lucky-states .success-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.i-feel-lucky-states .success-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.i-feel-lucky-states .success-message {
+  margin-bottom: 2rem;
+}
+
+/**
+ * Modal Base Styles
+ * Sets the font for the modal content
+ */
+.i-feel-lucky-states .i-feel-lucky-form {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+}
+
+/**
+ * Notification Styles
+ * Used for success/error messages that appear after form submission
+ */
+.tmr-app .i-feel-lucky-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100000; /* Very high z-index to ensure it appears above all content */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 250px;
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+}
+
+.tmr-app .i-feel-lucky-notification--success {
+  background: #5cb85c;
+  color: white;
+}
+
+.tmr-app .i-feel-lucky-notification--error {
+  background: #d9534f;
+  color: white;
+}
+
+.tmr-app .i-feel-lucky-notification__content {
+  display: flex;
+  align-items: center;
+}
+
+.tmr-app .i-feel-lucky-notification__icon {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+.tmr-app .i-feel-lucky-notification__close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* Form validation styles */
+.tmr-app .field-error {
+  color: #d9534f;
+  font-size: 0.85em;
+  margin-top: 0.3em;
+  padding-left: 0.5em;
+  display: block;
+}
+
+.tmr-app .field-with-error {
+  border-color: #d9534f !important;
+  background-color: rgba(217, 83, 79, 0.05);
+}
+
+.tmr-app .field-with-error:focus {
+  box-shadow: 0 0 0 1px rgba(217, 83, 79, 0.5);
+  outline: none;
+}
+
+/**
+ * Previously Submitted Status
+ */
+/* Previously submitted button state */
+.tmr-app i-feel-lucky-button .lucky-button.previously-submitted,
+.tmr-app i-feel-lucky-button .i-feel-lucky-button.previously-submitted {
+  position: relative;
+  overflow: visible;
+  opacity: 0.8;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Checkmark indicator for previously submitted form */
+.tmr-app i-feel-lucky-button .submitted-indicator {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #5cb85c;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  animation: tmr-fadeIn 0.3s ease-in-out;
+}
+
+/* Disabled button state - for both regular disabled and aria-disabled */
+.tmr-app i-feel-lucky-button .lucky-button[disabled],
+.tmr-app i-feel-lucky-button .i-feel-lucky-button[disabled],
+.tmr-app i-feel-lucky-button .lucky-button[aria-disabled="true"],
+.tmr-app i-feel-lucky-button .i-feel-lucky-button[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+@keyframes tmr-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Back to shopping button style */
+.tmr-app .back-to-shopping-button {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-top: 20px;
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.tmr-app .back-to-shopping-button:hover {
+  background-color: #eaeaea;
+}
+
+/**
+ * Submit Button Disabled State
+ */
+.tmr-app .submit-button:disabled,
+.tmr-app .submit-button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  background-color: #9ca3af !important;
+  border-color: #9ca3af !important;
+}
+
+.tmr-app .submit-button:disabled:hover,
+.tmr-app .submit-button[disabled]:hover {
+  background-color: #9ca3af !important;
+  border-color: #9ca3af !important;
+  transform: none;
+}
+
+/**
+ * Marketing Consent Checkbox Styles
+ */
+.tmr-app .checkbox-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tmr-app .checkbox-input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.tmr-app .checkbox-input:hover {
+  border-color: #9ca3af;
+}
+
+.tmr-app .checkbox-input:checked {
+  background-color: var(--color-accent, #cba135);
+  border-color: var(--color-accent, #cba135);
+}
+
+.tmr-app .checkbox-input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.tmr-app .checkbox-label {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  flex: 1;
+}
+
+.tmr-app .required-asterisk {
+  color: #ef4444;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+.tmr-app .marketing-disclaimer,
+.tmr-app .sms-disclaimer {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 4px;
+  padding-left: 30px;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .tmr-app .checkbox-wrapper {
+    gap: 10px;
+  }
+
+  .tmr-app .checkbox-input {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tmr-app .checkbox-label {
+    font-size: 13px;
+  }
+
+  .tmr-app .marketing-disclaimer,
+  .tmr-app .sms-disclaimer {
+    font-size: 11px;
+    padding-left: 26px;
+  }
+}

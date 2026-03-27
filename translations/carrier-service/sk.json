@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "Doručenie pre vybraný deň nie je vo vašej oblasti dostupné",
+      "description": "Prosím, zavolajte na +36 1 700 9144 pre viac možností"
+    },
+    "free": {
+      "local": {
+        "service_name": "Bezplatné doručenie kuriérom v oblasti Los Angeles (Do konca dňa)",
+        "description": "3 až 5 pracovných dní"
+      },
+      "standard": {
+        "service_name": "Bezplatné doručenie FedEx/UPS (Do konca dňa)",
+        "description": "3 až 5 pracovných dní"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Prioritné doručenie kuriérom v oblasti Los Angeles - {{date}} (Do 14:00)",
+        "description": "",
+        "weekend": {
+          "service_name": "Prioritné víkendové doručenie kuriérom v oblasti Los Angeles - {{date}} (Do 14:00)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Doručenie kuriérom v oblasti Los Angeles - {{date}} (Do konca dňa)",
+        "description": "",
+        "weekend": {
+          "service_name": "Víkendové doručenie kuriérom v oblasti Los Angeles - {{date}} (Do konca dňa)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Špeciálne doručenie na Valentína v Los Angeles - {{date}} (Do konca dňa)",
+        "description": "Špeciálne kuriérske doručenie v oblasti Los Angeles na Valentína"
+      },
+      "mothersday": {
+        "service_name": "Špeciálne doručenie na Deň matiek v Los Angeles - {{date}} (Do konca dňa)",
+        "description": "Špeciálne kuriérske doručenie v oblasti Los Angeles na Deň matiek"
+      }
+    },
+    "standard": {
+      "service_name": "Medzinárodné doručenie FedEx - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "Medzinárodné doručenie FedEx cez víkend - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "Prioritné doručenie FedEx/UPS - {{date}} (Do 13:00)",
+        "description": "",
+        "weekend": {
+          "service_name": "Sobotné prioritné doručenie FedEx/UPS - {{date}} (Do 13:00)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Štandardné doručenie FedEx/UPS - {{date}} (Do konca dňa)",
+        "description": "",
+        "weekend": {
+          "service_name": "Sobotné štandardné doručenie FedEx/UPS - {{date}} (Do konca dňa)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Špeciálne doručenie na Valentína - {{date}} (Do konca dňa)",
+      "description": "Špeciálne doručenie na Valentína"
+    },
+    "mothersday": {
+      "service_name": "Špeciálne doručenie na Deň matiek - {{date}} (Do konca dňa)",
+      "description": "Špeciálne doručenie na Deň matiek"
+    },
+    "row_standard": {
+      "service_name": "{{type}} UPS doručenie - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "Rovnaký deň",
+        "next_day": "Nasledujúci deň",
+        "express": "Expresné",
+        "express_air": "Expresné letecké",
+        "standard": "Štandardné",
+        "saturday": "Sobota",
+        "air_only": "Expresné letecké"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Osobný odber na {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Osobný odber na {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Osobný odber na {{address}} - {{date}}",
+        "description": "Exkluzívny osobný odber na Deň matiek"
+      },
+      "valentine": {
+        "service_name": "Osobný odber na {{address}} - {{date}}",
+        "description": "Exkluzívny osobný odber na Valentína"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Dodanie nasledujúci deň - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS Dodanie do 2 dní - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Pozemná preprava - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS 3-dňový výber - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Dodanie nasledujúci deň (úsporné) - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Dodanie nasledujúci deň (ranné) - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS Dodanie do 2 dní (ranné) - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Ťažký tovar - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Svetový expres - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Svetový zrýchlený - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Svetový štandard - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Svetový expres Plus - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Svetový úsporný - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Svetová expresná nákladná doprava - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Svetová expresná nákladná doprava (poludnie) - {{date}}",
+      "description": ""
+    }
+  }
+}

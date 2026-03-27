@@ -1,0 +1,51 @@
+[[extensions]]
+name = "Start Translation Operation"
+handle = "fa-translation-operation"
+uid = "baae1eda-0ca2-7ed5-0e7d-41a82380ee2e79cb03ca"
+type = "flow_action"
+
+description = "Starts translation sync or translation operations with configurable parameters for locales and resource types"
+runtime_url = "https://tmr-app.onrender.com/flow/translation-operation"
+# runtime_url = "https://app.themillionroses.com/flow/translation-operation"
+# runtime_url = "https://alone-complicated-adapted-lock.trycloudflare.com/flow/translation-operation"
+schema = "./schema.graphql"
+return_type_ref = "TranslationOperationResult"
+
+require_app = true
+discoverable = true
+
+module = "./template.flow"
+
+[settings]
+
+# Operation Type
+[[settings.fields]]
+type = "single_line_text_field"
+key = "operation type"
+name = "Operation Type"
+description = "Type of operation: 'sync' or 'translation'"
+required = true
+
+# Target Locale
+[[settings.fields]]
+type = "single_line_text_field"
+key = "target locale"
+name = "Target Locale"
+description = "Target locale for the operation (e.g., 'fr', 'es'). Leave empty to target all non-primary locales."
+required = false
+
+# Resource Types
+[[settings.fields]]
+type = "single_line_text_field"
+key = "resource types"
+name = "Resource Types"
+description = "Comma-separated list of resource types (e.g., 'PRODUCT,MENU,COLLECTION'). Leave empty to use ALL supported resource types."
+required = false
+
+# Mark Existing as Outdated
+[[settings.fields]]
+type = "boolean"
+key = "mark existing as outdated"
+name = "Mark Existing as Outdated"
+description = "For sync operations: mark existing translations as outdated for retranslation"
+required = false

@@ -1,0 +1,41 @@
+{
+  "label": "Ochrana Přepravy",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Informace o Ochraně Přepravy",
+  "defaultContent": "Chraňte svou objednávku před ztrátou, poškozením nebo krádeží během přepravy.",
+
+  "popup": {
+    "title": {
+      "selected": "Máme vás pokryté.",
+      "unselected": "Mohli bychom vás pokrýt."
+    },
+    "subtitle": "Naše vlastní Ochrana Přepravy vám poskytuje klid při placení pokrytím běžných problémů s doručením.",
+
+    "features": {
+      "protection": {
+        "title": "Ochrana Objednávky",
+        "description": "Pokryjeme vaši objednávku, pokud se ztratí, bude ukradena nebo poškozena během doručování."
+      },
+      "instantResolution": {
+        "title": "Rychlá Řešení",
+        "description": "Snadno požádejte o náhradu nebo vrácení peněz — žádné třetí strany."
+      },
+      "claimSupport": {
+        "title": "Rychlá Podpora",
+        "description": "Rychle odpovídáme na nároky, obvykle do hodiny během pracovní doby."
+      },
+      "carbonNeutral": {
+        "title": "Uhlíkově Neutrální Přeprava",
+        "description": "Kompenzujeme emisje z doručení vaší objednávky — bez dalších nákladů pro vás."
+      }
+    },
+
+    "disclaimer": "Ochrana Přepravy je poskytována přímo naším týmem. Pokrývá ztrátu, krádež nebo poškození během přepravy pro způsobilé objednávky. Nároky musí být podány do 10 dnů od doručení nebo očekávaného data doručení. Tato ochrana není vratná a platí pouze pro objednávky s vybranou možností při placení.",
+
+    "links": {
+      "fileClaim": "Podat Nárok",
+      "privacy": "Zásady Ochrany Soukromí",
+      "terms": "Podmínky Použití"
+    }
+  }
+}

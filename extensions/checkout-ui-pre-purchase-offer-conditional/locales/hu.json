@@ -1,0 +1,13 @@
+{
+  "offer": {
+    "heading": "Egészítse ki az ajándékszettet",
+    "addToCart": "Hozzáadás",
+    "addToCartLabel": "{{title}} hozzáadása a kosárhoz",
+    "addError": "Hiba történt a termék hozzáadásakor. Kérjük, próbálja újra."
+  },
+  "remove": {
+    "removeButtonText": "Eltávolítás",
+    "removingText": "Eltávolítás...",
+    "removeError": "Hiba történt a termék eltávolítása során. Kérjük, próbálja újra."
+  }
+}

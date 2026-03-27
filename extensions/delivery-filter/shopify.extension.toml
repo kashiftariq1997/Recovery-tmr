@@ -1,0 +1,22 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "t:name"
+handle = "delivery-filter"
+uid = "9a39ab0d-8ec2-169e-e802-b91485fcf41a207a5963"
+type = "function"
+
+description = "t:description"
+
+  [[extensions.targeting]]
+  target = "purchase.delivery-customization.run"
+  input_query = "src/run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui.paths]
+  create = "/app/function/delivery-customization/:functionId"
+  details = "/app/function/delivery-customization/:functionId"

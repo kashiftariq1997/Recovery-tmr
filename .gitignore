@@ -1,0 +1,95 @@
+# Dependencies
+# NPM dependencies directory
+node_modules
+
+# Build and Cache directories
+# Temporary build cache
+/.cache
+# Main build output
+/build
+# App-specific build files
+/app/build
+# Public assets build directory
+/public/build/
+# Development public assets
+/public/_dev
+# App public build files
+/app/public/build
+
+# Database files
+# Development SQLite database
+/prisma/dev.sqlite
+# SQLite journal files
+/prisma/dev.sqlite-journal
+# Main SQLite database
+database.sqlite
+
+# Environment and configuration
+# Main environment variables
+.env
+# Environment variables for different environments
+.env.*
+# JSON format environment variables
+.env.json
+
+# IDE and Documentation
+# VS Code settings
+.vscode
+# Shopify Polaris documentation
+.github/polaris.shopify.com
+
+# Generated files
+# Prisma generated files
+prisma/generated
+# Theme TypeScript build files
+temp-js/
+tsconfig.build.json
+
+# Extension builds
+# Extension distribution files
+/extensions/*/dist
+
+# Shopify specific
+# Shopify CLI configuration
+.shopify
+# Shopify dependencies lock file
+.shopify.lock
+
+# Local files
+# Local development documentation
+LOCALREADME.md
+
+# ============================================
+
+
+
+# ============================================
+
+
+
+# ============================================
+# AI Configuration Repository Files
+# These are synced from the AI config repo but only AI-specific configs are ignored
+# Project-necessary files (workflows, templates) are tracked in this repo
+# ============================================
+
+# AI Agent Configurations (synced but not tracked - AI-specific)
+CLAUDE.md
+.cursorrules
+.cursor/
+.claude/
+.github/copilot-instructions.md
+.github/.copilot-config.yml
+
+# Editor configurations (synced but not tracked - AI-specific)
+.vscode/settings.json
+.vscode/extensions.json
+.editorconfig
+
+# NOTE: .github/workflows/ are NOT synced - each repo manages its own workflows
+#       .github/CODEOWNERS, .github/ISSUE_TEMPLATE/, .github/pull_request_template.md
+#       CAN be synced if needed and tracked as project files
+
+# ============================================
+# END AI Configuration Repository Files
+# ============================================

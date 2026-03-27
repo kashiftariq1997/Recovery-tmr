@@ -1,0 +1,13 @@
+{
+  "offer": {
+    "heading": "Completa il Set Regalo",
+    "addToCart": "Aggiungi",
+    "addToCartLabel": "Aggiungi {{title}} al carrello",
+    "addError": "Si è verificato un problema durante l'aggiunta di questo prodotto. Per favore riprova."
+  },
+  "remove": {
+    "removeButtonText": "Rimuovi",
+    "removingText": "Rimozione...",
+    "removeError": "Si è verificato un problema durante la rimozione di questo prodotto. Per favore riprova."
+  }
+}

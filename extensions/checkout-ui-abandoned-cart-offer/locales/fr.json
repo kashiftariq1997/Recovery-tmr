@@ -1,0 +1,22 @@
+{
+  "offer": {
+    "heading": "Offre Spéciale",
+    "addToCart": "Ajouter au Panier",
+    "changeSelection": "Changer la Sélection",
+    "updateSelection": "Mettre à Jour la Sélection",
+    "cancelChange": "Annuler",
+    "claimedTitle": "Offre Réclamée",
+    "selectProduct": "Sélectionner {{title}}",
+    "free": "GRATUIT",
+    "addError": "Impossible d'ajouter l'article au panier. Veuillez réessayer.",
+    "applyingDiscount": "Application du code de réduction {{code}}...",
+    "discountApplied": "Code de réduction {{code}} appliqué avec succès!",
+    "progress": {
+      "label": "Progression de l'Offre",
+      "remaining": "{{amount}} pour vous qualifier",
+      "qualified": "Qualifié!",
+      "claimed": "Réclamé!",
+      "description": "Dépensez {{amount}} pour débloquer cette offre ({{remaining}} restant)"
+    }
+  }
+}

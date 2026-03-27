@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Recoger mi pedido en la tienda:",
+  "updateFailedCheckoutType": "No se pudieron actualizar las opciones de pago. Por favor, inténtalo de nuevo.",
+  "updateFailedAddress": "No se pudo actualizar la dirección de envío. Por favor, inténtalo de nuevo.",
+  "updating": "actualizando..."
+}

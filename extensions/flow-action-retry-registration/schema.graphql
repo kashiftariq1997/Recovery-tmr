@@ -1,0 +1,17 @@
+"Retry registration request parameters"
+type RetryRegistrationRequest {
+  "Whether to force register all translations (true) or only retry failed ones (false)"
+  forceAll: Boolean!
+}
+
+"Retry registration result details"
+type RetryRegistrationResult {
+  "Unique identifier of the started operation"
+  operationId: ID!
+  "Type of operation that was started"
+  operationType: String!
+  "Whether all translations will be force registered"
+  forceAll: Boolean!
+  "Success message describing what was started"
+  message: String!
+}

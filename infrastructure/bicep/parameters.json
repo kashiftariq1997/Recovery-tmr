@@ -1,0 +1,75 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "database_admin_password": {
+            "reference": {
+                "keyVault": {
+                    "id": "/subscriptions/119139ae-3609-49d3-a7bd-a892504029f6/resourceGroups/tmr-shopify-apps/providers/Microsoft.KeyVault/vaults/tmrshopifykv"
+                },
+                "secretName": "database-admin-password"
+            }
+        },
+        "vpn_dedicated_static_ip_addresses": {
+            "value": [
+                "147.78.129.180",
+                "147.78.129.185"
+            ]
+        },
+        "key_vault_name": {
+            "value": "tmrshopifykv"
+        },
+        "app_service_plan_sku": {
+            "value": "P1v3"
+        },
+        "app_service_plan_sku_tier": {
+            "value": "PremiumV3"
+        },
+        "app_service_name": {
+            "value": "tmr-shopify-checkout-app"
+        },
+        "app_service_startup_script": {
+            "value": "npm run setup --prefix /home/site/wwwroot && npm start --prefix /home/site/wwwroot"
+        },
+        "database_resource_name": {
+            "value": "tmr-shopify-database"
+        },
+        "database_sku_name": {
+            "value": "Standard_B1ms"
+        },
+        "static_access_policies": {
+            "value": [
+                {
+                    "tenantId": "6939dd6b-d6a4-4d32-9c99-a4399c783cd8",
+                    "objectId": "8a2adbde-db63-4b3c-8767-70aa5710b62d",
+                    "permissions": {
+                        "keys": [
+                            "all"
+                        ],
+                        "secrets": [
+                            "all"
+                        ],
+                        "certificates": [
+                            "all"
+                        ]
+                    }
+                },
+                {
+                    "tenantId": "6939dd6b-d6a4-4d32-9c99-a4399c783cd8",
+                    "objectId": "ab286cdb-7162-4450-80e1-797ec3712094",
+                    "permissions": {
+                        "keys": [
+                            "all"
+                        ],
+                        "secrets": [
+                            "all"
+                        ],
+                        "certificates": [
+                            "all"
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

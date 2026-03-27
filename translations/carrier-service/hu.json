@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "A kiválasztott napra vonatkozó kiszállítás nem elérhető az Ön területén",
+      "description": "Kérjük, hívja a +36 1 700 9144-et további lehetőségekért"
+    },
+    "free": {
+      "local": {
+        "service_name": "Ingyenes futárszolgálat Los Angeles területén (A nap végéig)",
+        "description": "3-5 munkanap"
+      },
+      "standard": {
+        "service_name": "Ingyenes FedEx/UPS kiszállítás (A nap végéig)",
+        "description": "3-5 munkanap"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Elsőbbségi futárszolgálat Los Angeles területén - {{date}} (14:00-ig)",
+        "description": "",
+        "weekend": {
+          "service_name": "Elsőbbségi hétvégi futárszolgálat Los Angeles területén - {{date}} (14:00-ig)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Futárszolgálat Los Angeles területén - {{date}} (A nap végéig)",
+        "description": "",
+        "weekend": {
+          "service_name": "Hétvégi futárszolgálat Los Angeles területén - {{date}} (A nap végéig)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Valentin-napi kiszállítás Los Angeles területén - {{date}} (A nap végéig)",
+        "description": "Különleges futárszolgálat a Los Angeles-i régióban Valentin-napra"
+      },
+      "mothersday": {
+        "service_name": "Anyák napi kiszállítás Los Angeles területén FedEx-szel - {{date}} (A nap végéig)",
+        "description": "Különleges futárszolgálat a Los Angeles-i régióban Anyák napjára"
+      }
+    },
+    "standard": {
+      "service_name": "FedEx nemzetközi kiszállítás - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "FedEx nemzetközi kiszállítás hétvégén - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "Elsőbbségi FedEx/UPS kiszállítás - {{date}} (13:00-ig)",
+        "description": "",
+        "weekend": {
+          "service_name": "Szombati elsőbbségi FedEx/UPS kiszállítás - {{date}} (13:00-ig)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Standard FedEx/UPS kiszállítás - {{date}} (A nap végéig)",
+        "description": "",
+        "weekend": {
+          "service_name": "Szombati standard FedEx/UPS kiszállítás - {{date}} (A nap végéig)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Valentin-napi kiszállítás - {{date}} (A nap végéig)",
+      "description": "Különleges kiszállítás Valentin-napra"
+    },
+    "mothersday": {
+      "service_name": "Anyák napi kiszállítás FedEx-szel - {{date}} (A nap végéig)",
+      "description": "Különleges kiszállítás Anyák napjára"
+    },
+    "row_standard": {
+      "service_name": "{{type}} UPS kiszállítás - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "Ugyanazon a napon",
+        "next_day": "Következő nap",
+        "express": "Expressz",
+        "express_air": "Expressz légi",
+        "standard": "Standard",
+        "saturday": "Szombat",
+        "air_only": "Expressz légi"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Átvétel itt: {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Átvétel itt: {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Átvétel itt: {{address}} - {{date}}",
+        "description": "Exkluzív átvételi lehetőség Anyák napjára"
+      },
+      "valentine": {
+        "service_name": "Átvétel itt: {{address}} - {{date}}",
+        "description": "Exkluzív átvételi lehetőség Valentin-napra"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Másnapi kiszállítás - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS 2 napos kiszállítás - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Földi szállítás - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS 3 napos kiválasztás - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Másnapi kiszállítás (kedvezményes) - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Másnapi kiszállítás (korai) - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS 2 napos kiszállítás (reggeli) - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Nehéz áruk - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Nemzetközi Expressz - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Gyorsított Nemzetközi - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Nemzetközi Standard - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Nemzetközi Express Plus - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Nemzetközi Saver - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Nemzetközi Expressz Teherszállítás - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Nemzetközi Expressz Teherszállítás Délben - {{date}}",
+      "description": ""
+    }
+  }
+}

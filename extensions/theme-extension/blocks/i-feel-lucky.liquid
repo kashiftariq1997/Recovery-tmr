@@ -1,0 +1,850 @@
+{% # theme-check-disable AssetSizeAppBlockJavaScript %}
+
+{%- liquid
+  assign required_suffix = block.settings.template_suffix | strip
+  assign should_render = false
+
+  if required_suffix == blank or template.suffix == required_suffix
+    assign should_render = true
+  endif
+
+  # Only enable this for the US, before getting some information regarding the legal aspect.
+  unless localization.country.iso_code == 'US'
+    assign should_render = false
+  endunless
+-%}
+
+{%- if should_render and product -%}
+  {%- style %}
+    /**
+    * Custom styling for this specific button instance that needs dynamic values from liquid
+    * High specificity selectors to prevent conflicts
+    */
+    .tmr-app i-feel-lucky-button .lucky-button,
+    .tmr-app i-feel-lucky-button .i-feel-lucky-button {
+      color: {{ block.settings.text_color }};
+      border: 1px solid {{ block.settings.accent_color }};
+      {% if block.settings.button_style == 'solid' %}
+        background: linear-gradient(135deg,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 1) 0%,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 0.85) 50%,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 1) 100%);
+      {% else %}
+        background: linear-gradient(135deg,
+                  rgba(255, 255, 255, 0.05) 0%,
+                  rgba(255, 255, 255, 0) 50%,
+                  rgba(255, 255, 255, 0.05) 100%);
+      {% endif %}
+    }
+
+    .tmr-app i-feel-lucky-button .lucky-button:hover,
+    .tmr-app i-feel-lucky-button .i-feel-lucky-button:hover {
+      color: {{ block.settings.accent_color }};
+      {% if block.settings.button_style == 'solid' %}
+        background: linear-gradient(135deg,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 0.9) 0%,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 0.7) 50%,
+                  rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 0.9) 100%);
+      {% else %}
+        background-color: rgba({{ block.settings.accent_color.red }}, {{ block.settings.accent_color.green }}, {{ block.settings.accent_color.blue }}, 0.1);
+      {% endif %}
+    }
+
+    /* Styling for the discounted price display */
+    .tmr-app .i-feel-lucky-modal .original-price {
+      color: #777;
+      text-decoration: line-through;
+      margin-right: 8px;
+      font-size: 0.9em;
+    }
+
+    .tmr-app .i-feel-lucky-modal .discounted-price {
+      color: #00a94f;
+      font-weight: bold;
+    }
+  {%- endstyle %}
+
+  {%- liquid
+    assign product_form_id = product.id | append: '-' | append: section.id | prepend: 'product-form-'
+    assign product_id = product.id
+    assign variant_id = product.selected_or_first_available_variant.id
+
+    assign modal_id = 'i-feel-lucky-modal-' | append: section.id | append: '-' | append: block.id
+
+    assign button_content = 'i-feel-lucky.button.label' | t
+    assign button_additional_classes = 'i-feel-lucky-button lucky-button'
+    if block.settings.button_size == 'small'
+      assign button_additional_classes = button_additional_classes | append: ' small'
+    elsif block.settings.button_size == 'large'
+      assign button_additional_classes = button_additional_classes | append: ' large'
+    endif
+    assign button_disabled = false
+
+    # Set button icon based on settings
+    assign button_icon = ''
+    if block.settings.icon != 'none'
+      assign button_icon = block.settings.icon
+    endif
+
+    # Set button size
+    assign button_size = ''
+    if block.settings.button_size != 'medium'
+      assign button_size = block.settings.button_size
+    endif
+  -%}
+
+  <i-feel-lucky-button
+    data-product-id="{{ product_id }}"
+    data-variant-id="{{ variant_id }}"
+    data-product-form-id="{{ product_form_id }}"
+    data-animation-effect="{{ block.settings.animation_effect }}"
+    data-modal-id="{{ modal_id }}"
+  >
+    {%- render 'button',
+      type: 'button',
+      style: block.settings.button_style,
+      content: button_content,
+      disabled: button_disabled,
+      stretch: true,
+      block: block,
+      size: button_size,
+      text_color: block.settings.text_color,
+      background: block.settings.accent_color,
+      icon: button_icon,
+      href: '',
+      subdued: false,
+      name: 'i-feel-lucky',
+      form: '',
+      external: false,
+      is: '',
+      aria_controls: modal_id,
+      additional_classes: button_additional_classes
+    -%}
+  </i-feel-lucky-button>
+
+  {% # theme-check-disable-next-line %}
+  {% capture modal_content %}
+    <div class="i-feel-lucky-states">
+      <!-- Form State -->
+      <div class="i-feel-lucky-state i-feel-lucky-form-state active">
+        {%- if block.settings.description != blank -%}
+          <div class="form-description prose" style="margin-bottom: 20px;">
+            {{ block.settings.description }}
+          </div>
+        {%- endif -%}
+
+        <form id="i-feel-lucky-form-{{ modal_id }}" class="i-feel-lucky-form">
+          <!-- Hidden fields -->
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <input type="hidden" name="variant_id" value="{{ variant_id }}">
+          {%- if customer -%}
+            <input type="hidden" name="properties[customer_id]" value="{{ customer.id }}">
+          {%- endif -%}
+
+          <div class="checkout-layout">
+            <!-- Main Column - Customer Information -->
+            <div class="checkout-main-column">
+              <!-- Customer Information Section -->
+              <div class="form-section">
+                <h2 class="form-section-title">{{ 'i-feel-lucky.modal.form.title' | t }}</h2>
+
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.name' | t
+                    assign id_prefix = 'name-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[name]',
+                    type: 'text',
+                    label: label,
+                    required: true,
+                    value: customer.name,
+                    id_prefix: id_prefix,
+                    disabled: customer
+                  %}
+                </div>
+
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.email' | t
+                    assign id_prefix = 'email-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[email]',
+                    type: 'email',
+                    label: label,
+                    required: true,
+                    autocomplete: 'email',
+                    value: customer.email,
+                    id_prefix: id_prefix,
+                    disabled: customer
+                  %}
+                </div>
+              </div>
+
+              <!-- Shipping Address Section -->
+              <div class="form-section">
+                <h2 class="form-section-title">{{ 'i-feel-lucky.modal.form.shipping.title' | t }}</h2>
+
+                <!-- Country - First field -->
+                <div class="form-field form-field--country">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.shipping.country' | t
+                    assign id_prefix = 'country-' | append: modal_id
+                    assign default_country = customer.default_address.country.name | default: '---' | prepend: 'value="' | append: '"'
+                    assign selected_country = default_country | append: ' selected'
+                    assign all_country_option_tags = all_country_option_tags | replace: default_country, selected_country
+                  %}
+                  {% render 'select',
+                    name: 'properties[country]',
+                    label: label,
+                    required: true,
+                    autocomplete: 'country',
+                    id_prefix: id_prefix,
+                    options: all_country_option_tags
+                  %}
+                </div>
+
+                <!-- Postal Code and Province Row -->
+                <div class="form-row">
+                  <div class="form-field form-field--zip">
+                    {% liquid
+                      assign label = 'i-feel-lucky.modal.form.shipping.zip' | t
+                      assign id_prefix = 'zip-' | append: modal_id
+                    %}
+                    {% render 'input',
+                      name: 'properties[zip]',
+                      type: 'text',
+                      label: label,
+                      required: true,
+                      autocomplete: 'postal-code',
+                      value: customer.default_address.zip,
+                      id_prefix: id_prefix
+                    %}
+                  </div>
+
+                  <!-- Province field - Initially hidden, will be shown/hidden by JavaScript based on country selection -->
+                  <div class="form-field form-field--state" style="display: none;">
+                    {% liquid
+                      assign label = 'i-feel-lucky.modal.form.shipping.province' | t
+                      assign id_prefix = 'state-' | append: modal_id
+                    %}
+                    {% render 'select',
+                      name: 'properties[province]',
+                      label: label,
+                      required: true,
+                      autocomplete: 'address-level1',
+                      id_prefix: id_prefix,
+                      empty_label: '---',
+                      show_selectable_empty_value: true
+                    %}
+                  </div>
+                </div>
+
+                <!-- Address Line 1 -->
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.shipping.address1' | t
+                    assign id_prefix = 'address1-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[address]',
+                    type: 'text',
+                    label: label,
+                    required: true,
+                    autocomplete: 'address-line1',
+                    value: customer.default_address.address1,
+                    id_prefix: id_prefix
+                  %}
+                </div>
+
+                <!-- Address Line 2 - Full width -->
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.shipping.address2' | t
+                    assign id_prefix = 'address2-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[address2]',
+                    type: 'text',
+                    label: label,
+                    autocomplete: 'address-line2',
+                    value: customer.default_address.address2,
+                    id_prefix: id_prefix
+                  %}
+                </div>
+
+                <!-- City - Full width -->
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.shipping.city' | t
+                    assign id_prefix = 'city-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[city]',
+                    type: 'text',
+                    label: label,
+                    required: true,
+                    autocomplete: 'address-level2',
+                    value: customer.default_address.city,
+                    id_prefix: id_prefix
+                  %}
+                </div>
+
+                <!-- Phone Number - Last field in shipping section -->
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.phone' | t
+                    assign id_prefix = 'phone-' | append: modal_id
+                    assign default_phone = customer.phone | default: customer.default_address.phone
+                  %}
+                  {% render 'input',
+                    name: 'properties[phone]',
+                    type: 'tel',
+                    label: label,
+                    required: true,
+                    autocomplete: 'tel',
+                    value: default_phone,
+                    id_prefix: id_prefix
+                  %}
+                </div>
+              </div>
+
+              <!-- Delivery Preferences Section -->
+              <div class="form-section">
+                <h2 class="form-section-title">{{ 'i-feel-lucky.modal.form.preferences.title' | t }}</h2>
+
+                <!-- Delivery Date Calendar -->
+                <div class="form-field">
+                  {% liquid
+                    assign delivery_date_label = 'Delivery Date'
+                    assign id_prefix = 'delivery-date-' | append: modal_id
+                  %}
+                  <div class="input-wrapper">
+                    <label for="{{ id_prefix }}" class="form-label">{{ delivery_date_label }}</label>
+                    <input
+                      type="date"
+                      id="{{ id_prefix }}"
+                      name="properties[delivery_date]"
+                      class="input"
+                      required
+                    >
+                  </div>
+                  <script>
+                    // Set up the date picker with today and 30 days range
+                    (function() {
+                      const dateInput = document.getElementById('{{ id_prefix }}');
+                      if (!dateInput) return;
+
+                      // Calculate today and max date (30 days from today)
+                      const today = new Date();
+                      const maxDate = new Date();
+                      maxDate.setDate(today.getDate() + 30);
+
+                      // Format date as YYYY-MM-DD for the input
+                      const formatDate = (date) => {
+                        const year = date.getFullYear();
+                        const month = String(date.getMonth() + 1).padStart(2, '0');
+                        const day = String(date.getDate()).padStart(2, '0');
+                        return `${year}-${month}-${day}`;
+                      };
+
+                      // Set min and max attributes
+                      dateInput.setAttribute('min', formatDate(today));
+                      dateInput.setAttribute('max', formatDate(maxDate));
+
+                      // Set default value to today
+                      dateInput.value = formatDate(today);
+                    })();
+                  </script>
+                </div>
+
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.preferences.gift_message' | t
+                    assign id_prefix = 'gift-message-' | append: modal_id
+                  %}
+                  {% render 'input',
+                    name: 'properties[gift_message]',
+                    type: 'text',
+                    label: label,
+                    multiline: 3,
+                    id_prefix: id_prefix,
+                    show_label_as_block: true
+                  %}
+                </div>
+
+                <div class="form-field">
+                  {% liquid
+                    assign label = 'i-feel-lucky.modal.form.preferences.occasion' | t
+                    assign id_prefix = 'occasion-' | append: modal_id
+                    assign options = ''
+
+                    assign birthday_option= 'i-feel-lucky.modal.form.preferences.occasions.birthday' | t
+                    assign options= options | append: 'birthday:' | append: birthday_option | append: ','
+
+                    assign anniversary_option= 'i-feel-lucky.modal.form.preferences.occasions.anniversary' | t
+                    assign options= options | append: 'anniversary:' | append: anniversary_option | append: ','
+
+                    assign wedding_option= 'i-feel-lucky.modal.form.preferences.occasions.wedding' | t
+                    assign options= options | append: 'wedding:' | append: wedding_option | append: ','
+
+                    assign thank_you_option= 'i-feel-lucky.modal.form.preferences.occasions.thank_you' | t
+                    assign options= options | append: 'thank_you:' | append: thank_you_option | append: ','
+
+                    assign just_because_option= 'i-feel-lucky.modal.form.preferences.occasions.just_because' | t
+                    assign options= options | append: 'just_because:' | append: just_because_option
+
+                    assign options = options | split: ','
+                  %}
+                  {% render 'select',
+                    name: 'properties[occasion]',
+                    label: label,
+                    empty_label: '---',
+                    id_prefix: id_prefix,
+                    option_values: options,
+                    show_selectable_empty_value: true
+                  %}
+                </div>
+              </div>
+
+              <!-- Marketing Preferences Section -->
+              {%- liquid
+                # Check if email marketing should be shown based on template settings
+                assign show_email_marketing = false
+                assign email_templates = block.settings.email_templates | strip
+                if email_templates == blank
+                  assign show_email_marketing = true
+                else
+                  assign email_templates_array = email_templates | split: ','
+                  for template_suffix in email_templates_array
+                    assign trimmed_suffix = template_suffix | strip
+                    if template.suffix == trimmed_suffix
+                      assign show_email_marketing = true
+                      break
+                    endif
+                  endfor
+                endif
+
+                # Check if SMS marketing should be shown based on template settings
+                assign show_sms_marketing = false
+                assign sms_templates = block.settings.sms_templates | strip
+                if sms_templates == blank
+                  assign show_sms_marketing = true
+                else
+                  assign sms_templates_array = sms_templates | split: ','
+                  for template_suffix in sms_templates_array
+                    assign trimmed_suffix = template_suffix | strip
+                    if template.suffix == trimmed_suffix
+                      assign show_sms_marketing = true
+                      break
+                    endif
+                  endfor
+                endif
+
+                # Determine if we should show the marketing section at all
+                assign show_marketing_section = false
+                if block.settings.email_marketing_enabled and show_email_marketing
+                  assign show_marketing_section = true
+                elsif block.settings.sms_marketing_enabled and show_sms_marketing
+                  assign show_marketing_section = true
+                endif
+              -%}
+
+              {%- if show_marketing_section -%}
+                <div class="form-section">
+                  {% comment %} <h2 class="form-section-title">{{ 'i-feel-lucky.modal.form.marketing.title' | t }}</h2> {% endcomment %}
+
+                  {%- if block.settings.email_marketing_enabled and show_email_marketing -%}
+                    <div class="form-field">
+                      <div class="checkbox-wrapper">
+                        <input
+                          type="checkbox"
+                          id="marketing-consent-{{ modal_id }}"
+                          name="properties[marketing_consent]"
+                          value="true"
+                          {% if block.settings.email_marketing_enabled %}required{% endif %}
+                          {% if block.settings.email_marketing_enabled and block.settings.marketing_consent_default %}checked{% endif %}
+                          class="checkbox-input"
+                          data-submit-toggle
+                          data-marketing-enabled="{{ block.settings.email_marketing_enabled }}">
+                        <label for="marketing-consent-{{ modal_id }}" class="checkbox-label">
+                          {{ 'i-feel-lucky.modal.form.marketing.consent' | t }} {% if block.settings.email_marketing_enabled %}<span class="required-asterisk">*</span>{% endif %}
+                        </label>
+                      </div>
+                      <div class="marketing-disclaimer">
+                        {{ 'i-feel-lucky.modal.form.marketing.disclaimer' | t }}
+                      </div>
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.sms_marketing_enabled and show_sms_marketing -%}
+                    <div class="form-field">
+                      <div class="checkbox-wrapper">
+                        <input
+                          type="checkbox"
+                          id="sms-consent-{{ modal_id }}"
+                          name="properties[sms_consent]"
+                          value="true"
+                          {% if block.settings.sms_marketing_enabled %}required{% endif %}
+                          {% if block.settings.sms_marketing_enabled and block.settings.sms_consent_default %}checked{% endif %}
+                          class="checkbox-input"
+                          data-submit-toggle
+                          data-marketing-enabled="{{ block.settings.sms_marketing_enabled }}">
+                        <label for="sms-consent-{{ modal_id }}" class="checkbox-label">
+                          {{ 'i-feel-lucky.modal.form.sms.consent' | t }} {% if block.settings.sms_marketing_enabled %}<span class="required-asterisk">*</span>{% endif %}
+                        </label>
+                      </div>
+                      <div class="sms-disclaimer">
+                        {{ 'i-feel-lucky.modal.form.sms.disclaimer' | t }}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              <div class="form-actions">
+                {% liquid
+                  assign label = 'i-feel-lucky.modal.form.submit' | t
+                  assign button_disabled = false
+
+                  # Check if email marketing is enabled and shown, and if default is not checked
+                  if block.settings.email_marketing_enabled and show_email_marketing
+                    unless block.settings.marketing_consent_default
+                      assign button_disabled = true
+                    endunless
+                  endif
+
+                  # Check if SMS marketing is enabled and shown, and if default is not checked
+                  if block.settings.sms_marketing_enabled and show_sms_marketing
+                    unless block.settings.sms_consent_default
+                      assign button_disabled = true
+                    endunless
+                  endif
+                %}
+                {% render 'button',
+                  content: label,
+                  type: 'submit',
+                  style: 'solid',
+                  stretch: true,
+                  text_color: '#ffffff',
+                  background: block.settings.accent_color,
+                  additional_classes: 'button--primary submit-button',
+                  disabled: button_disabled
+                %}
+              </div>
+            </div>
+
+            <!-- Sidebar - Order Summary -->
+            <div class="checkout-sidebar">
+              <div class="order-summary">
+                <h2 class="order-summary-title">{{ 'i-feel-lucky.modal.order_summary.title' | t }}</h2>
+
+                <div class="order-summary-product">
+                  <div class="product-image">
+                    <img src="{{ product.featured_image | image_url: width: 100 }}" alt="{{ product.title | escape }}" width="100" height="100">
+                  </div>
+                  <div class="product-details">
+                    <h3 class="product-title">{{ product.title }}</h3>
+                    {% if product.selected_or_first_available_variant.title != 'Default Title' %}
+                      <p class="product-variant">{{ product.selected_or_first_available_variant.title }}</p>
+                    {% endif %}
+                    <p class="product-price">
+                      <s class="original-price">{{ product.selected_or_first_available_variant.price | money }}</s>
+                      <span class="discounted-price">{{ 0 | money }}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="order-summary-total">
+                  <div class="total-row">
+                    <span class="total-label">{{ 'i-feel-lucky.modal.order_summary.total' | t }}</span>
+                    <span class="total-value">
+                      <s class="original-price">{{ product.selected_or_first_available_variant.price | money }}</s>
+                      <span class="discounted-price">{{ 0 | money }}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div class="i-feel-lucky-state i-feel-lucky-success-state">
+        <div class="success-content">
+          <h2 class="success-title">{{ 'i-feel-lucky.modal.success.title' | t }}</h2>
+          <div class="success-message">{{ block.settings.success_message }}</div>
+          <button type="button" class="button button--primary back-to-shopping" data-modal-close>
+            {{ 'i-feel-lucky.modal.success.return' | t }}
+          </button>
+        </div>
+      </div>
+    </div>
+  {% endcapture %}
+
+  {%-
+    render 'modal',
+    modal_id: modal_id,
+    title: block.settings.modal_title,
+    image: block.settings.image,
+    image_alt: block.settings.image.alt,
+    content: modal_content,
+    modal_class: 'i-feel-lucky-modal tmr-app',
+    size: 'modal--lg'
+  -%}
+
+  <script type="application/json" id="i-feel-lucky-translations-{{ modal_id }}">
+    {
+      "translations": {
+        "invalid": {{ 'i-feel-lucky.modal.form.input.invalid' | t | json }},
+        "required": {{ 'i-feel-lucky.modal.form.input.required' | t | json }},
+        "invalid_email": {{ 'i-feel-lucky.modal.form.input.email' | t | json }},
+        "invalid_phone": {{ 'i-feel-lucky.modal.form.input.phone' | t | json }},
+        "invalid_date": {{ 'i-feel-lucky.modal.form.input.invalid_date' | t | json }},
+        "invalid_occasion": {{ 'i-feel-lucky.modal.form.input.invalid_occasion' | t | json }},
+        "marketing_consent_required": {{ 'i-feel-lucky.modal.form.input.marketing_consent_required' | t | json }},
+        "sms_consent_required": {{ 'i-feel-lucky.modal.form.input.sms_consent_required' | t | json }},
+        "max_length_255": {{ 'i-feel-lucky.modal.form.input.max_length' | t: max_length: 255 | json }},
+        "min_length_5": {{ 'i-feel-lucky.modal.form.input.min_length' | t: min_length: 5 | json }}
+      }
+    }
+  </script>
+{%- else -%}
+  <script>
+    console.debug('I Feel Lucky: Template suffix does not match required suffix.', {
+      template: '{{ template.suffix }}',
+      required: '{{ required_suffix }}',
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "I Feel Lucky Button",
+  "target": "section",
+  "class": "tmr-app",
+  "enabled_on": {
+    "templates": ["product"],
+    "groups": ["aside"]
+  },
+  "stylesheet": "i-feel-lucky.css",
+  "javascript": "i-feel-lucky.min.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "I Feel Lucky",
+      "info": "This text will be displayed above the button."
+    },
+    {
+      "type": "text",
+      "id": "template_suffix",
+      "label": "Template suffix",
+      "default": "lucky",
+      "info": "Only show button when product template has this suffix"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "autofill": true
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#cba135",
+      "info": "This color will be used for the button border and hover effects."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000",
+      "info": "This color will be used for the button text."
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "animation_effect",
+      "label": "Animation effect",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "shine",
+          "label": "Shine"
+        },
+        {
+          "value": "pulse",
+          "label": "Pulse"
+        },
+        {
+          "value": "grow",
+          "label": "Grow"
+        }
+      ],
+      "default": "shine"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Button icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "discount",
+          "label": "Discount"
+        },
+        {
+          "value": "picto-award-gift",
+          "label": "Award Gift"
+        },
+        {
+          "value": "picto-gift",
+          "label": "Gift"
+        }
+      ],
+      "default": "picto-gift"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Modal Settings"
+    },
+    {
+      "type": "text",
+      "id": "modal_title",
+      "label": "Modal Title",
+      "default": "I Feel Lucky - Enter Daily Draw"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Modal Image"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Modal Description",
+      "default": "<p>Enter our daily draw for a chance to win this product! Applications are accepted until midnight each day.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "<p>Your application has been successfully submitted! Good luck in today's draw - winners will be announced soon!</p>"
+    },
+    {
+      "type": "header",
+      "content": "Marketing Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "email_marketing_enabled",
+      "label": "Enable email marketing consent",
+      "default": true,
+      "info": "When enabled, the email marketing consent checkbox will be shown to users."
+    },
+    {
+      "type": "checkbox",
+      "id": "marketing_consent_default",
+      "label": "Email marketing consent checked by default",
+      "default": true,
+      "info": "When enabled, the email marketing consent checkbox will be pre-checked for users."
+    },
+    {
+      "type": "text",
+      "id": "email_templates",
+      "label": "Email marketing template suffixes",
+      "info": "Comma-separated list of template suffixes where email marketing should be shown (e.g., lucky,special). Leave blank to show on all templates."
+    },
+    {
+      "type": "checkbox",
+      "id": "sms_marketing_enabled",
+      "label": "Enable SMS marketing consent",
+      "default": true,
+      "info": "When enabled, the SMS consent checkbox will be shown to users."
+    },
+    {
+      "type": "checkbox",
+      "id": "sms_consent_default",
+      "label": "SMS consent checked by default",
+      "default": true,
+      "info": "When enabled, the SMS consent checkbox will be pre-checked for users."
+    },
+    {
+      "type": "text",
+      "id": "sms_templates",
+      "label": "SMS marketing template suffixes",
+      "info": "Comma-separated list of template suffixes where SMS marketing should be shown (e.g., lucky,special). Leave blank to show on all templates."
+    }
+  ]
+}
+{% endschema %}

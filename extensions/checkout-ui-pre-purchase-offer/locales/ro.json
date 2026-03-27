@@ -1,0 +1,12 @@
+{
+  "offer": {
+    "heading": "Surpriză Romantică",
+    "addToCart": "Adaugă",
+    "addToCartLabel": "Adaugă {{title}} în coș",
+    "addError": "A apărut o problemă la adăugarea acestui produs. Vă rugăm să încercați din nou."
+  },
+  "remove": {
+    "removeButtonText": "Elimină",
+    "removeError": "A apărut o problemă la eliminarea acestui produs. Vă rugăm să încercați din nou."
+  }
+}

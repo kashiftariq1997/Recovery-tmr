@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Možnosti doručení",
+      "description": "Vybraný datum doručení je odhadované datum příjezdu poskytnuté kurýrem a není zaručeno pro mezinárodní zásilky. Pro více informací a pokyny, jak zajistit konkrétní datum doručení, navštivte naši stránku 'Doprava'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Možnosti doručení",
+    "subtitle": "Vyberte si způsob doručení, který vyhovuje vaší speciální příležitosti.",
+    "options": {
+      "free": {
+        "title": "Doručení zdarma",
+        "subtitle": "Využijte bezplatné doručení",
+        "information": "Dorazí během 3-5 pracovních dnů."
+      },
+      "scheduled": {
+        "title": "Plánované doručení",
+        "subtitle": "Vyberte si perfektní den",
+        "information": "Zvolte přesné datum doručení, které vyhovuje vaší speciální příležitosti."
+      },
+      "pickup": {
+        "title": "Vyzvednutí v obchodě",
+        "subtitle": "Vyzvedněte si dle vašeho pohodlí",
+        "information": "K dispozici v našem místním obchodě."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Naplánujte si doručení"
+    },
+    "pickup": {
+      "title": "Naplánujte si vyzvednutí"
+    }
+  }
+}

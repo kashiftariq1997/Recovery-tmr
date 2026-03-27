@@ -1,0 +1,12 @@
+{
+  "offer": {
+    "heading": "Romantische Überraschung",
+    "addToCart": "Hinzufügen",
+    "addToCartLabel": "{{title}} in den Warenkorb legen",
+    "addError": "Beim Hinzufügen dieses Produkts ist ein Problem aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "remove": {
+    "removeButtonText": "Entfernen",
+    "removeError": "Beim Entfernen dieses Produkts ist ein Problem aufgetreten. Bitte versuchen Sie es erneut."
+  }
+}

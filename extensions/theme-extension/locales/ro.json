@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Am noroc"
+    },
+    "modal": {
+      "form": {
+        "title": "Informații client",
+        "name": "Nume complet",
+        "email": "Email",
+        "phone": "Număr de telefon",
+        "shipping": {
+          "title": "Adresa de livrare",
+          "address1": "Adresa",
+          "address2": "Apartament, suită, etc. (opțional)",
+          "city": "Oraș",
+          "province": "Stat/Provincie",
+          "zip": "Cod poștal",
+          "country": "Țară"
+        },
+        "preferences": {
+          "title": "Preferințe de livrare",
+          "date": "Data preferată de livrare (opțional)",
+          "occasion": "Ocazie (opțional)",
+          "occasions": {
+            "birthday": "Ziua de naștere",
+            "anniversary": "Aniversare",
+            "wedding": "Nuntă",
+            "thank_you": "Mulțumesc",
+            "just_because": "Doar așa"
+          },
+          "occasion_placeholder": "Selectează o ocazie",
+          "gift_message": "Mesaj cadou (opțional)"
+        },
+        "marketing": {
+          "title": "Preferințe marketing",
+          "consent": "Sunt de acord să primesc email-uri de marketing.",
+          "disclaimer": "Te poți dezabona oricând."
+        },
+        "sms": {
+          "consent": "Sunt de acord să primesc mesaje SMS de marketing.",
+          "disclaimer": "Te poți dezabona oricând."
+        },
+        "submit": "Am noroc!",
+        "cancel": "Anulează",
+        "input": {
+          "required": "Câmpul este obligatoriu",
+          "email": "Te rugăm să introduci o adresă de email validă",
+          "phone": "Te rugăm să introduci un număr de telefon valid",
+          "max_length": "{{ max_length }} caractere maxim",
+          "min_length": "{{ min_length }} caractere minim",
+          "invalid": "Te rugăm să introduci o valoare validă",
+          "invalid_date": "Te rugăm să introduci o dată validă (AAAA-LL-ZZ)",
+          "invalid_occasion": "Te rugăm să selectezi o ocazie validă",
+          "marketing_consent_required": "Trebuie să fii de acord să primești comunicări de marketing pentru a participa",
+          "sms_consent_required": "Trebuie să fii de acord să primești mesaje SMS pentru a participa",
+          "network_error": "Eroare de rețea. Verifică conexiunea și încearcă din nou.",
+          "general_error": "Te rugăm să verifici formularul pentru erori.",
+          "server_error": "Eroare de server. Te rugăm să încerci mai târziu.",
+          "invalid_request": "Cerere nevalidă. Te rugăm să verifici informațiile.",
+          "invalid_response": "Răspuns nevalid de la server. Te rugăm să încerci din nou."
+        }
+      },
+      "order_summary": {
+        "title": "Rezumatul comenzii",
+        "product": "Produs",
+        "price": "Preț",
+        "total": "Total"
+      },
+      "success": {
+        "title": "Mulțumim!",
+        "return": "Întoarce-te la cumpărături"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Comanda ta este protejată pentru {price}",
+    "see_why": "vezi de ce",
+    "see_less": "vezi mai puțin",
+    "benefits_header": "",
+    "benefits": "Beneficii",
+    "with_coverage": "Cu acoperire",
+    "no_coverage": "Fără acoperire",
+    "refund_replacement": "Rambursare sau înlocuire dacă este furat, pierdut sau deteriorat",
+    "priority_support": "Suport prioritar 24/7",
+    "protected_by": "Protejat de",
+    "label": "Protecția Pachetului",
+    "popup": {
+      "title": {
+        "selected": "Te avem acoperit.",
+        "unselected": "Te-am putea acoperi."
+      },
+      "subtitle": "Ce este acoperit?",
+      "features": {
+        "protection": {
+          "title": "Protecție împotriva pierderii, furtului și deteriorării",
+          "description": "Primești o rezolvare rapidă dacă pachetul tău nu sosește niciodată sau sosește deteriorat."
+        },
+        "instantResolution": {
+          "title": "Rezolvare instantanee",
+          "description": "Raportează o problemă și primește o rambursare sau înlocuire în doar 1 zi lucrătoare."
+        },
+        "claimSupport": {
+          "title": "Experiență simplă de reclamație",
+          "description": "Depune o reclamație în mai puțin de 30 de secunde cu echipa noastră de suport premiată."
+        },
+        "carbonNeutral": {
+          "title": "Livrare neutră din punct de vedere al carbonului",
+          "description": "Comenzile tale protejate vor fi livrate neutru din punct de vedere al carbonului fără costuri suplimentare."
+        }
+      },
+      "disclaimer": "Protecția Transport este furnizată direct de echipa noastră. Acoperă pierderea, furtul sau deteriorarea în timpul tranzitului pentru comenzile eligibile. Reclamațiile trebuie trimise în termen de 10 zile de la livrare sau data de livrare așteptată. Această protecție nu este rambursabilă și se aplică doar comenzilor cu opțiunea selectată la finalizare.",
+      "links": {
+        "fileClaim": "Depune o reclamație",
+        "privacy": "Politica de confidențialitate",
+        "terms": "Termenii de serviciu"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Închide banner"
+  }
+}

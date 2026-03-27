@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Kézbesítési lehetőségek",
+      "description": "A kiválasztott kézbesítési dátum egy becsült érkezési dátum, amelyet a futár biztosít, és nem garantált a nemzetközi szállítmányok esetében. További információkért és arra vonatkozó utasításokért, hogyan biztosítható egy adott kézbesítési dátum, kérjük, látogassa meg a 'Szállítás' oldalunkat."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Kézbesítési lehetőségek",
+    "subtitle": "Válassza ki a szállítási stílust, amely illik a különleges pillanatához.",
+    "options": {
+      "free": {
+        "title": "Ingyenes kézbesítés",
+        "subtitle": "Élvezze a díjmentes kézbesítést",
+        "information": "3-5 munkanapon belül érkezik."
+      },
+      "scheduled": {
+        "title": "Ütemezett kézbesítés",
+        "subtitle": "Válassza ki a tökéletes napot",
+        "information": "Válassza ki a pontos kézbesítési dátumot, amely megfelel a különleges alkalmának."
+      },
+      "pickup": {
+        "title": "Üzleti átvétel",
+        "subtitle": "Vegye át, amikor kényelmes",
+        "information": "Elérhető a helyi üzletünkben."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Ütemezze a kézbesítését"
+    },
+    "pickup": {
+      "title": "Ütemezze az átvételét"
+    }
+  }
+}

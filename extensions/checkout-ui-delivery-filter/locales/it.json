@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Opzioni di consegna",
+      "description": "La data di consegna selezionata è una data di arrivo stimata fornita dal corriere e non è garantita per le spedizioni internazionali. Per maggiori informazioni e istruzioni su come garantire una data di consegna specifica, visita la nostra pagina 'Spedizioni'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Opzioni di consegna",
+    "subtitle": "Scegli lo stile di spedizione che si adatta al tuo momento speciale.",
+    "options": {
+      "free": {
+        "title": "Consegna gratuita",
+        "subtitle": "Goditi la consegna gratuita",
+        "information": "Arriva entro 3-5 giorni lavorativi."
+      },
+      "scheduled": {
+        "title": "Consegna programmata",
+        "subtitle": "Scegli il giorno perfetto",
+        "information": "Scegli la data esatta di consegna che si adatta alla tua occasione speciale."
+      },
+      "pickup": {
+        "title": "Ritiro in negozio",
+        "subtitle": "Ritira quando è comodo per te",
+        "information": "Disponibile presso il nostro negozio locale."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Programma la tua consegna"
+    },
+    "pickup": {
+      "title": "Programma il tuo ritiro"
+    }
+  }
+}

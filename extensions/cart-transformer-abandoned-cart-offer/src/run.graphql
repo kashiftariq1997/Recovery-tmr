@@ -1,0 +1,45 @@
+query RunInput {
+  shop {
+    abandonedCheckoutConfigJson: metafield(
+      namespace: "$app:tmr_app"
+      key: "abandoned_checkout_config_json"
+    ) {
+      type
+      jsonValue
+    }
+  }
+  cart {
+    attribute(key: "__ABANDONED_CHECKOUT_QUALIFIED") {
+      key
+      value
+    }
+    lines {
+      id
+      quantity
+      attribute(key: "__ABANDONED_CART_OFFER") {
+        key
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+          }
+        }
+      }
+      cost {
+        amountPerQuantity {
+          amount
+        }
+        subtotalAmount {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+}

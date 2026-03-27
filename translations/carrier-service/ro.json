@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "Livrarea pentru data selectată nu este disponibilă în zona dumneavoastră",
+      "description": "Vă rugăm să sunați la +36 1 700 9144 pentru mai multe opțiuni"
+    },
+    "free": {
+      "local": {
+        "service_name": "Livrare gratuită prin curier în zona Los Angeles (Până la sfârșitul zilei)",
+        "description": "3 până la 5 zile lucrătoare"
+      },
+      "standard": {
+        "service_name": "Livrare gratuită FedEx/UPS (Până la sfârșitul zilei)",
+        "description": "3 până la 5 zile lucrătoare"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Livrare prioritară prin curier în zona Los Angeles - {{date}} (Până la 14:00)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livrare prioritară prin curier în weekend în zona Los Angeles - {{date}} (Până la 14:00)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Livrare prin curier în zona Los Angeles - {{date}} (Până la sfârșitul zilei)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livrare prin curier în weekend în zona Los Angeles - {{date}} (Până la sfârșitul zilei)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Livrare specială de Ziua Îndrăgostiților în Los Angeles - {{date}} (Până la sfârșitul zilei)",
+        "description": "Livrare specială prin curier în zona Los Angeles pentru Ziua Îndrăgostiților"
+      },
+      "mothersday": {
+        "service_name": "Livrare specială de Ziua Mamei în Los Angeles - {{date}} (Până la sfârșitul zilei)",
+        "description": "Livrare specială prin curier în zona Los Angeles pentru Ziua Mamei"
+      }
+    },
+    "standard": {
+      "service_name": "Livrare internațională FedEx - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "Livrare internațională FedEx în weekend - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "Livrare prioritară FedEx/UPS - {{date}} (Până la 13:00)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livrare prioritară sâmbăta FedEx/UPS - {{date}} (Până la 13:00)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Livrare standard FedEx/UPS - {{date}} (Până la sfârșitul zilei)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livrare standard sâmbăta FedEx/UPS - {{date}} (Până la sfârșitul zilei)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Livrare specială de Ziua Îndrăgostiților - {{date}} (Până la sfârșitul zilei)",
+      "description": "Livrare specială pentru Ziua Îndrăgostiților"
+    },
+    "mothersday": {
+      "service_name": "Livrare specială de Ziua Mamei - {{date}} (Până la sfârșitul zilei)",
+      "description": "Livrare specială pentru Ziua Mamei"
+    },
+    "row_standard": {
+      "service_name": "{{type}} Livrare UPS - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "În aceeași zi",
+        "next_day": "Ziua următoare",
+        "express": "Expres",
+        "express_air": "Aerian expres",
+        "standard": "Standard",
+        "saturday": "Sâmbătă",
+        "air_only": "Aerian expres"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Ridicare de la {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Ridicare de la {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Ridicare de la {{address}} - {{date}}",
+        "description": "Ridicare exclusivă pentru Ziua Mamei"
+      },
+      "valentine": {
+        "service_name": "Ridicare de la {{address}} - {{date}}",
+        "description": "Ridicare exclusivă pentru Ziua Îndrăgostiților"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Livrare a doua zi - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS Livrare în 2 zile - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Livrare terestră - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS Selecție 3 zile - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Livrare a doua zi (economic) - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Livrare a doua zi dimineață - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS Livrare în 2 zile dimineață - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Mărfuri grele - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Expres mondial - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Expedited mondial - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Standard mondial - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Express Plus mondial - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Saver mondial - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Transport expres mondial - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Transport expres mondial (miezul zilei) - {{date}}",
+      "description": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "offer": {
+    "heading": "Romantické překvapení",
+    "addToCart": "Přidat",
+    "addToCartLabel": "Přidat {{title}} do košíku",
+    "addError": "Při přidávání tohoto produktu došlo k problému. Zkuste to prosím znovu."
+  },
+  "remove": {
+    "removeButtonText": "Odstranit",
+    "removeError": "Při odstraňování tohoto produktu došlo k problému. Zkuste to prosím znovu."
+  }
+}

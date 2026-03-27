@@ -1,0 +1,8 @@
+{
+  "unavailableProductsTitle": "Ces produits ne sont pas disponibles pour la livraison à votre adresse.",
+  "unknownProduct": "Produit Inconnu",
+  "quantity": "Quantité",
+  "deluxeDomeLocationRestriction": "Les arrangements Deluxe Dome ne peuvent être livrés qu'aux adresses de la région de Los Angeles.",
+  "changeAddressOrRemove": "Changez l'adresse de livraison ou",
+  "removeUnavailableItems": "supprimer les articles non disponibles"
+}

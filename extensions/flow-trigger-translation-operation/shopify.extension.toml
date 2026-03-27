@@ -1,0 +1,15 @@
+[[extensions]]
+name = "Translation Operation Completed"
+handle = "ft-translation-operation"
+type = "flow_trigger"
+uid = "20a998b9-491a-47fd-897d-715027b223196f3cb477"
+description = "Triggers when a translation operation (sync or translation) completes successfully"
+schema = "./schema.graphql"
+
+[settings]
+
+[[settings.fields]]
+type = "schema.TranslationOperationCompleted"
+key = "operationDetails"
+name = "Operation Details"
+description = "Complete details about the translation operation that finished"

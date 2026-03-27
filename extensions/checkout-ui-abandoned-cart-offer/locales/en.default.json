@@ -1,0 +1,22 @@
+{
+  "offer": {
+    "heading": "Special Offer",
+    "addToCart": "Add to Cart",
+    "changeSelection": "Change Selection",
+    "updateSelection": "Update Selection",
+    "cancelChange": "Cancel",
+    "claimedTitle": "Offer Claimed",
+    "selectProduct": "Select {{title}}",
+    "free": "FREE",
+    "addError": "Unable to add item to cart. Please try again.",
+    "applyingDiscount": "Applying discount code {{code}}...",
+    "discountApplied": "Discount code {{code}} applied successfully!",
+    "progress": {
+      "label": "Offer Progress",
+      "remaining": "{{amount}} to qualify",
+      "qualified": "Qualified!",
+      "claimed": "Claimed!",
+      "description": "Spend {{amount}} to unlock this offer ({{remaining}} remaining)"
+    }
+  }
+}

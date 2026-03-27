@@ -1,0 +1,36 @@
+query RunInput {
+  presentmentCurrencyRate
+  discount {
+    metafield(namespace: "tmr_app", key: "function-configuration") {
+      value
+    }
+  }
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+          currencyCode
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          __typename
+          id
+          title
+          product {
+            id
+            handle
+            title
+            hasTags(tags: ["shipping-protection-plus", "tmr-app-discount-exempt"]){
+              tag
+              hasTag
+            }
+          }
+        }
+      }
+    }
+  }
+}

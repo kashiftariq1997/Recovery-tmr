@@ -1,0 +1,135 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/api/checkout-extensions/checkout/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-07"
+
+[[extensions]]
+name = "Pre-purchase offer"
+handle = "checkout-ui-pre-purchase-offer"
+uid = "31ff816f-aacb-db78-d67a-1c00104722dfbc8c44f4"
+type = "ui_extension"
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/Offer.tsx"
+target = "purchase.checkout.block.render"
+export = "purchase-checkout-block-render"
+
+[[extensions.targeting]]
+module = "./src/Offer.tsx"
+target = "purchase.checkout.cart-line-list.render-after"
+export = "purchase-checkout-cart-line-list-render-after"
+
+[[extensions.targeting]]
+module = "./src/Offer.tsx"
+target = "purchase.thank-you.cart-line-list.render-after"
+export = "purchase-thank-you-cart-line-list-render-after"
+
+  # [[extensions.targeting.metafields]]
+  # namespace = "tmr_app"
+  # key = "global_add_on_upsells"
+
+[[extensions.targeting]]
+module = "./src/Remove.tsx"
+target = "purchase.checkout.cart-line-item.render-after"
+export = "purchase-checkout-cart-line-item-render-after"
+
+[[extensions.targeting]]
+module = "./src/Remove.tsx"
+target = "purchase.thank-you.cart-line-item.render-after"
+export = "purchase-thank-you-cart-line-item-render-after"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#network-access
+# network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#metafields
+
+# [[extensions.metafields]]
+# namespace = "tmr_app"
+# key = "global_add_on_upsells"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/unstable/configuration#settings-definition
+
+[extensions.settings]
+
+[[extensions.settings.fields]]
+key = "metaobject_id"
+type = "single_line_text_field"
+name = "Metaobject ID"
+description = "Enter the metaobject ID for the pre-purchase offer, or use the settings below to create a simple one"
+
+[[extensions.settings.fields]]
+key = "variant_id_1"
+type = "variant_reference"
+name = "Product variant 1"
+description = "Select a product variant to offer as a pre-purchase offer 1"
+
+[[extensions.settings.fields]]
+key = "valid_from_1"
+type = "date_time"
+name = "Valid from"
+description = "The date and time when the pre-purchase offer 1 will be available"
+
+[[extensions.settings.fields]]
+key = "valid_until_1"
+type = "date_time"
+name = "Valid until"
+description = "The date and time when the pre-purchase offer 1 will no longer be available, Keep empty for no expiry"
+
+[[extensions.settings.fields]]
+key = "regex_test_1"
+type = "single_line_text_field"
+name = "Regex test 1"
+description = "The regex to apply on the line item title to match the pre-purchase offer 1"
+
+[[extensions.settings.fields]]
+key = "excluded_flowers_1"
+type = "multi_line_text_field"
+name = "Excluded flowers"
+description = "The flowers to exclude from the pre-purchase offer, separated by line breaks"
+
+[[extensions.settings.fields]]
+key = "variant_id_2"
+type = "variant_reference"
+name = "Product variant 2"
+description = "Select a product variant to offer as a pre-purchase offer 2"
+
+[[extensions.settings.fields]]
+key = "valid_from_2"
+type = "date_time"
+name = "Valid from"
+description = "The date and time when the pre-purchase offer 2 will be available"
+
+[[extensions.settings.fields]]
+key = "valid_until_2"
+type = "date_time"
+name = "Valid until"
+description = "The date and time when the pre-purchase offer 2 will no longer be available, Keep empty for no expiry"
+
+[[extensions.settings.fields]]
+key = "regex_test_2"
+type = "single_line_text_field"
+name = "Regex test 2"
+description = "The regex to apply on the line item title to match the pre-purchase offer 2"
+
+[[extensions.settings.fields]]
+key = "excluded_flowers_2"
+type = "multi_line_text_field"
+name = "Excluded flowers"
+description = "The flowers to exclude from the pre-purchase offer, separated by line breaks"

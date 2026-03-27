@@ -1,0 +1,163 @@
+{% doc %}
+  @summary
+  BUTTON COMPONENT - Generate a button or link styled as a button with customizable appearance and functionality.
+
+  @description
+  This component renders either a button or a link that looks like a button based on the provided parameters.
+    It supports various customization options including style, size, colors, and functionality attributes.
+
+  @param {string} [content] - The content of the button
+  @param {string} [href] - Optional link URL. If provided, an "a" tag is generated, otherwise a "button"
+  @param {string} [size] - Button size, can be "sm". Default is "base"
+  @param {string} [background] - Optional background color to override the default
+  @param {string} [text_color] - Optional text color to override the default
+  @param {string} [style] - "solid", "outline" or "link". Default is "solid"
+  @param {boolean} [stretch] - If true, generates a full-width button
+  @param {boolean} [subdued] - When using "outline" style, reduces the visual importance
+  @param {string} [type] - When href is empty, can be "button" or "submit" (default is "button")
+  @param {string} [is] - If set, adds attribute for custom elements
+  @param {string} [name] - Sets the name attribute for form submission
+  @param {string} [icon] - Name of an optional icon to render with the button
+  @param {boolean} [disabled] - If true, button is disabled
+  @param {string} [form] - ID of the form this button is linked to
+  @param {boolean} [external] - If true and href is provided, opens in a new window
+  @param {string} [aria_controls] - ID of the element controlled by this button
+  @param {object} [block] - Optional block to output theme editor attributes
+  @param {string} [additional_classes] - Additional CSS classes to add
+  @param {string} [width] - Optional width for the button
+  @param {boolean} [offset] - If true, adds a class for offset icon
+  @param {boolean} [direction_aware] - If true, adds a class for direction aware icon
+  @param {string} [stroke_width] - Optional stroke width for the icon
+
+  @return [HTML] Rendered button or link element
+
+  @example
+  {% render 'button',
+       content: 'I Feel Lucky',
+       style: 'solid',
+       stretch: true %}
+{% enddoc %}
+
+{% liquid
+  capture class_attribute
+    if style == 'link'
+      echo 'link'
+    else
+      echo 'button'
+
+      if size != blank and size != 'base'
+        echo ' button-' | append: size
+      endif
+
+      if style == 'outline'
+        echo ' button--outline'
+      endif
+
+      if subdued
+        echo ' button--subdued'
+      endif
+
+      if stretch
+        echo ' w-full'
+      endif
+    endif
+  endcapture
+
+  capture style_attribute
+    if style != 'link'
+      if background != blank and background != 'rgba(0,0,0,0)'
+        echo '--button-background: ' | append: background.rgb | append: ';'
+        echo '--button-outline-color: ' | append: background.rgb | append: ';'
+      endif
+
+      if text_color != blank and text_color != 'rgba(0,0,0,0)'
+        echo '--button-text-color: ' | append: text_color.rgb | append: ';'
+      endif
+    endif
+  endcapture
+
+  capture attributes
+    if class_attribute != blank
+      echo 'class="' | append: class_attribute | append: ' ' | append: additional_classes | append: '"'
+    endif
+
+    if style_attribute != blank
+      echo 'style="' | append: style_attribute | append: '"'
+    endif
+
+    if aria_controls
+      echo 'aria-controls="' | append: aria_controls | append: '"'
+    endif
+
+    if disabled
+      if href
+        echo 'role="link" aria-disabled="true"'
+      else
+        echo 'disabled'
+      endif
+    endif
+
+    if name
+      echo 'name="' | append: name | append: '"'
+    endif
+
+    if form
+      echo 'form="' | append: form | append: '"'
+    endif
+
+    if is
+      echo 'is="' | append: is | append: '"'
+    endif
+
+    if href
+      echo 'href="' | append: href | append: '"'
+    endif
+
+    if external and href != blank
+      echo 'target="_blank"'
+    endif
+  endcapture
+%}
+
+{%- capture button_content -%}
+  {% if icon != blank %}
+    <div class="text-with-icon">
+      {%- capture class -%}{{ class_attribute }} icon icon-{{ icon | handle }} {% if offset %}offset-icon{% endif %} {% if direction_aware %}icon--direction-aware{% endif %}{%- endcapture -%}
+      {%- case block.settings.icon -%}
+        {%- when 'discount' -%}
+          <svg aria-hidden="true" focusable="false" fill="none" width="{{ width | default: 24 }}" class="{{ class | strip }}" viewBox="0 0 24 24">
+            <path d="M22.707 12.293l-11-11A1.002 1.002 0 0 0 11 1H2a1 1 0 0 0-1 1v9c0 .265.105.52.293.707l11 11a.997.997 0 0 0 1.414 0l9-9a.999.999 0 0 0 0-1.414zM7 9a2 2 0 1 1-.001-3.999A2 2 0 0 1 7 9zm6 8.414L8.586 13 10 11.586 14.414 16 13 17.414zm3-3L11.586 10 13 8.586 17.414 13 16 14.414z" fill="currentColor"></path>
+          </svg>
+        {%- when 'picto-award-gift' -%}
+          <svg aria-hidden="true" focusable="false" fill="none" stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}" width="{{ width | default: 24 }}" class="{{ class | strip }}" viewBox="0 0 24 24">
+            <path clip-rule="evenodd" d="M15.75 23.238a3 3 0 0 0-3-3H9a3 3 0 0 0-3-3H.75v6h15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 20.238h3m2.25-3H21a.75.75 0 0 0 .75-.75v-6.75m-13.5 0v4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path clip-rule="evenodd" d="M6.75 6.738a.75.75 0 0 1 .75-.75h15a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75v-2.25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 17.238V5.988" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path clip-rule="evenodd" d="M19.265 3.867a11.855 11.855 0 0 1-4.242 2.121 11.856 11.856 0 0 1 2.121-4.242C18.463.428 19.21.63 19.8 1.216c.59.586.784 1.333-.535 2.651Zm-8.531 0c1.257.985 2.7 1.707 4.242 2.121a11.838 11.838 0 0 0-2.121-4.242C11.537.428 10.79.63 10.2 1.216c-.59.586-.784 1.333.534 2.651Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {%- when 'picto-gift' -%}
+          <svg aria-hidden="true" focusable="false" fill="none" stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}" width="{{ width | default: 24 }}" class="{{ class | strip }}" viewBox="0 0 24 24">
+            <path clip-rule="evenodd" d="M21.75 11.25H2.25v10.5a1.5 1.5 0 0 0 1.5 1.5h16.5a1.5 1.5 0 0 0 1.5-1.5v-10.5Zm0-4.5H2.25a1.5 1.5 0 0 0-1.5 1.5v2.25c0 .414.336.75.75.75h21a.75.75 0 0 0 .75-.75V8.25a1.5 1.5 0 0 0-1.5-1.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.25 6.75c-3.314 0-6.75-2.686-6.75-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5.75c3.314 0 6.75 2.686 6.75 6m1.5 0c3.314 0 6.75-2.686 6.75-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19.5.75c-3.314 0-6.75 2.686-6.75 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path clip-rule="evenodd" d="M9.75 6.75h4.5v16.5h-4.5V6.75Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+      {%- endcase -%}
+      {{- content -}}
+    </div>
+  {%- else -%}
+    {{- content -}}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if href != blank -%}
+  <a {{ attributes }}>
+    {{- button_content -}}
+  </a>
+{%- else -%}
+  <button type="{{ type | default: 'button' }}" {{ attributes }}>
+    {{- button_content -}}
+  </button>
+{%- endif -%}

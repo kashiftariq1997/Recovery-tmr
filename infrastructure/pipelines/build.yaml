@@ -1,0 +1,47 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  branches:  
+    include:
+      - main
+  paths:
+    exclude:
+      - infrastructure
+
+variables:
+  date: $[format('{0:yyyy}-{0:MM}-{0:dd}T{0:HH}-{0:mm}', pipeline.startTime)]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: ArchiveFiles@2
+  displayName: 'Zip the build'
+  inputs:
+    rootFolderOrFile: '$(Build.SourcesDirectory)'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/$(date)-build.zip'
+    replaceExistingArchive: true
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish the zipped build'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(date)-build.zip'
+    ArtifactName: 'build'
+    publishLocation: 'Container'
+
+- task: AzureRmWebAppDeployment@4
+  displayName: 'Deploy to App Service'
+  inputs:
+    ConnectionType: 'AzureRM'
+    azureSubscription: 'Internal Development (119139ae-3609-49d3-a7bd-a892504029f6)'
+    appType: 'webAppLinux'
+    WebAppName: 'tmr-shopify-checkout-app-ezpsq5v52q3y4'
+    deployToSlotOrASE: true
+    ResourceGroupName: 'tmr-shopify-apps'
+    SlotName: 'staging'
+    packageForLinux: '$(Build.ArtifactStagingDirectory)/$(date)-build.zip'

@@ -1,0 +1,41 @@
+"Translation operation request parameters"
+type TranslationOperationRequest {
+  "Type of operation to perform"
+  operationType: OperationType!
+  "Target locale for the operation"
+  targetLocale: String
+  "Resource types to process"
+  resourceTypes: [String!]
+  "Whether to mark existing translations as outdated"
+  markExistingAsOutdated: Boolean
+}
+
+"Translation operation result details"
+type TranslationOperationResult {
+  "Unique identifier of the started operation"
+  operationId: ID!
+  "Type of operation that was started"
+  operationType: OperationType!
+  "Target locale that will be processed"
+  targetLocale: String
+  "All locales that will be processed"
+  targetLocales: [String!]
+  "Resource types that will be processed"
+  resourceTypes: [String!]!
+  "Total number of resource types in the operation"
+  totalResourceTypes: Int!
+  "Success message describing what was started"
+  message: String!
+}
+
+"Type of translation operation"
+enum OperationType {
+  SYNC
+  TRANSLATION
+}
+
+"Source of operation initiation"
+enum OperationSource {
+  FLOW
+  MANUAL
+}

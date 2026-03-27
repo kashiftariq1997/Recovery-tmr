@@ -1,0 +1,50 @@
+{
+  "title": "Filtru de Livrare: Călătorie în Timp",
+  "notice": "Această extensie este destinată doar administratorilor și nu va apărea la finalizarea comenzii live.",
+  
+  "northAmerica": "America de Nord",
+  "europe": "Europa",
+  "pacificTime": "Ora Pacificului",
+  "centralEuropeanTime": "Ora Europei Centrale",
+  
+  "northAmericaInstructions": "Selectați data și ora de livrare preferată direct în ora Pacificului. Ora de vară este detectată automat.",
+  "europeInstructions": "Selectați data și ora de livrare preferată direct în ora Europei Centrale. Ora de vară este detectată și aplicată automat.",
+  "northAmericaLimitation": "⚠️ Simularea livrării este limitată la următoarele 30 de zile de la astăzi.",
+  "europeLimitation": "⚠️ Simularea livrării este limitată la următoarele 30 de zile de la astăzi.",
+  
+  "selectDateTimePacific": "Selectați Data și Ora (Pacific)",
+  "selectDateTimeCET": "Selectați Data și Ora (OEC)",
+  "pdtDaylightTime": " (PDT - Ora de vară)",
+  "pstStandardTime": " (PST - Ora standard)",
+  "cestSummerTime": " (OEVS - Ora de vară)",
+  "cetStandardTime": " (OEC - Ora standard)",
+  
+  "dateLabel": "Data ({{ format }})",
+  "formatDateUS": "Format: LL/ZZ/AAAA (Lună/Zi/An)",
+  "formatDateEU": "Format: ZZ/LL/AAAA (Zi/Lună/An)",
+  
+  "timeLabel24": "Ora (format 24 ore)",
+  "timeLabel12": "Ora (format 12 ore)",
+  "selectTimePlaceholder24": "Selectați ora (OO:MM)",
+  "selectTimePlaceholder12": "Selectați ora (O:MM AM/PM)",
+  "european24HourFormat": "Format european 24 ore (00:00-23:59)",
+  "american12HourFormat": "Format american 12 ore cu AM/PM",
+  
+  "selectingTimePacific": "🕐 Selectarea orei în zona Pacificului (ora de vară detectată automat)",
+  "selectingTimeCET": "🕐 Selectarea orei în zona Europei Centrale (ora de vară detectată automat)",
+  
+  "selectedTime": "Ora selectată în {{ timezone }} ({{ abbreviation }})",
+  "daylightSaving": "Ora de vară",
+  "standardTime": "Ora standard",
+  
+  "simulationActive": "Simulare Activă",
+  "selectedLabel": "Selectat ({{ timezone }}):",
+  "utcForBackend": "UTC pentru Backend:",
+  
+  "shippingCalculatedPacific": "🚚 Livrare calculată pentru {{ time }} {{ timezone }}{{ dst }}",
+  "shippingCalculatedEuropean": "🚛 Livrare calculată pentru {{ time }} {{ timezone }}{{ dst }}",
+  "daylightSuffix": " (Ora de vară)",
+  "standardSuffix": " (Ora standard)",
+  "summerSuffix": " (Ora de vară)",
+  "normalSuffix": " (Ora standard)"
+}

@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Delivery Options",
+      "description": "The selected delivery date is an estimated arrival date provided by the courier and is not guaranteed for international shipments. For more information and instructions on how to ensure a specific delivery date, please visit our 'Shipping' page."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Delivery Options",
+    "subtitle": "Choose the shipping style that suits your special moment.",
+    "options": {
+      "free": {
+        "title": "Free Delivery",
+        "subtitle": "Enjoy Complimentary Delivery",
+        "information": "Arrives within 3-5 business days."
+      },
+      "scheduled": {
+        "title": "Scheduled Delivery",
+        "subtitle": "Pick the Perfect Day",
+        "information": "Choose the exact delivery date that fits your special occasion."
+      },
+      "pickup": {
+        "title": "In-Store Pickup",
+        "subtitle": "Pick Up at Your Convenience",
+        "information": "Available at our local store."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Schedule Your Delivery"
+    },
+    "pickup": {
+      "title": "Schedule Your Pickup"
+    }
+  }
+}

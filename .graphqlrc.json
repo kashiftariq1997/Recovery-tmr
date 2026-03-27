@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "adminApi": {
+      "schema": "./graphql/schemas/admin.graphql",
+      "documents": [
+        "./app/graphql/admin/**/*.ts"
+      ]
+    },
+    "storefrontApi": {
+      "schema": "./graphql/schemas/storefront.graphql",
+      "documents": [
+        "./app/graphql/storefront/**/*.ts"
+      ]
+    }
+  }
+}

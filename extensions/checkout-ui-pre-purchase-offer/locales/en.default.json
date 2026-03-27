@@ -1,0 +1,12 @@
+{
+  "offer": {
+    "heading": "Romantic Surprise",
+    "addToCart": "Add",
+    "addToCartLabel": "Add {{title}} to cart",
+    "addError": "There was an issue adding this product. Please try again."
+  },
+  "remove": {
+    "removeButtonText": "Remove",
+    "removeError": "There was an issue removing this product. Please try again."
+  }
+}

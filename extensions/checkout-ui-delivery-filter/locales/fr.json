@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Options de livraison",
+      "description": "La date de livraison sélectionnée est une date d'arrivée estimée fournie par le transporteur et n'est pas garantie pour les envois internationaux. Pour plus d'informations et des instructions sur la façon d'assurer une date de livraison spécifique, veuillez visiter notre page 'Expédition'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Options de livraison",
+    "subtitle": "Choisissez le style d'expédition qui convient à votre moment spécial.",
+    "options": {
+      "free": {
+        "title": "Livraison gratuite",
+        "subtitle": "Profitez de la livraison offerte",
+        "information": "Arrive dans un délai de 3 à 5 jours ouvrables."
+      },
+      "scheduled": {
+        "title": "Livraison programmée",
+        "subtitle": "Choisissez le jour parfait",
+        "information": "Choisissez la date exacte de livraison qui correspond à votre occasion spéciale."
+      },
+      "pickup": {
+        "title": "Récupération en magasin",
+        "subtitle": "Récupérez selon votre convenance",
+        "information": "Disponible dans notre magasin local."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Planifiez votre livraison"
+    },
+    "pickup": {
+      "title": "Planifiez votre récupération"
+    }
+  }
+}

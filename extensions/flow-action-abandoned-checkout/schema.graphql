@@ -1,0 +1,25 @@
+"Abandoned checkout processing request"
+type AbandonedCheckoutRequest {
+  "The abandonment reference ID"
+  abandonmentId: ID!
+  "Alternative shop domain if needed"
+  alternativeShop: String
+}
+
+"Abandoned checkout processing result"
+type AbandonedCheckoutResult {
+  "Whether the checkout was successfully processed"
+  success: Boolean!
+  "Unique checkout identifier that was processed"
+  checkoutId: ID!
+  "Customer email associated with the checkout"
+  customerEmail: String
+  "Customer phone associated with the checkout"
+  customerPhone: String
+  "Total price of the abandoned checkout"
+  totalPrice: String!
+  "Processing result message"
+  message: String!
+  "Whether this was a new checkout or update to existing"
+  isNewRecord: Boolean!
+}

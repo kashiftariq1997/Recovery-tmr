@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "La livraison pour la date sélectionnée n'est pas disponible dans votre région",
+      "description": "Veuillez appeler le +36 1 700 9144 pour plus d'options"
+    },
+    "free": {
+      "local": {
+        "service_name": "Livraison gratuite par coursier dans la région de Los Angeles (Avant la fin de la journée)",
+        "description": "3 à 5 jours ouvrables"
+      },
+      "standard": {
+        "service_name": "Livraison gratuite FedEx/UPS (Avant la fin de la journée)",
+        "description": "3 à 5 jours ouvrables"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Livraison prioritaire par coursier dans la région de Los Angeles - {{date}} (Avant 14h)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livraison prioritaire par coursier le week-end dans la région de Los Angeles - {{date}} (Avant 14h)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Livraison standard par coursier dans la région de Los Angeles - {{date}} (Avant la fin de la journée)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livraison par coursier le week-end dans la région de Los Angeles - {{date}} (Avant la fin de la journée)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Livraison spéciale de la Saint-Valentin à Los Angeles - {{date}} (Avant la fin de la journée)",
+        "description": "Livraison spéciale par coursier dans la région de Los Angeles pour la Saint-Valentin"
+      },
+      "mothersday": {
+        "service_name": "Livraison spéciale de la fête des mères à Los Angeles - {{date}} (Avant la fin de la journée)",
+        "description": "Livraison spéciale par coursier dans la région de Los Angeles pour la fête des mères"
+      }
+    },
+    "standard": {
+      "service_name": "Livraison internationale FedEx - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "Livraison internationale FedEx le week-end - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "Livraison prioritaire FedEx/UPS - {{date}} (Avant 13h)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livraison prioritaire du samedi FedEx/UPS - {{date}} (Avant 13h)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Livraison standard FedEx/UPS - {{date}} (Avant la fin de la journée)",
+        "description": "",
+        "weekend": {
+          "service_name": "Livraison standard du samedi FedEx/UPS - {{date}} (Avant la fin de la journée)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Livraison spéciale pour la Saint-Valentin - {{date}} (Avant la fin de la journée)",
+      "description": "Livraison spéciale pour la Saint-Valentin"
+    },
+    "mothersday": {
+      "service_name": "Livraison spéciale pour la fête des mères - {{date}} (Avant la fin de la journée)",
+      "description": "Livraison spéciale pour la fête des mères"
+    },
+    "row_standard": {
+      "service_name": "{{type}} Livraison UPS - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "Même jour",
+        "next_day": "Jour suivant",
+        "express": "Express",
+        "express_air": "Express aérien",
+        "standard": "Standard",
+        "saturday": "Samedi",
+        "air_only": "Express aérien"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Retrait à {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Retrait à {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Retrait à {{address}} - {{date}}",
+        "description": "Retrait exclusif pour la fête des mères"
+      },
+      "valentine": {
+        "service_name": "Retrait à {{address}} - {{date}}",
+        "description": "Retrait exclusif pour la Saint-Valentin"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Livraison le lendemain - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS Livraison en 2 jours - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Livraison standard - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS Sélection 3 jours - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Livraison le lendemain économique - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Livraison le lendemain matin - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS Livraison en 2 jours matin - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Marchandises lourdes - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Express mondial - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Expedited mondial - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Standard mondial - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Express Plus mondial - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Saver mondial - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Fret express mondial - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Fret express mondial midi - {{date}}",
+      "description": ""
+    }
+  }
+}

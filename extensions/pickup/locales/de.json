@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Meine Bestellung im Geschäft abholen:",
+  "updateFailedCheckoutType": "Checkout-Optionen konnten nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+  "updateFailedAddress": "Lieferadresse konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+  "updating": "wird aktualisiert..."
+}

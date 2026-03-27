@@ -1,0 +1,41 @@
+{
+  "label": "Package Protection",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Package Protection Information",
+  "defaultContent": "Protect your order against loss, damage, or theft during shipping.",
+
+  "popup": {
+    "title": {
+      "selected": "We've got you covered.",
+      "unselected": "We could cover you."
+    },
+    "subtitle": "Our in-house Package Protection gives you peace of mind at checkout by covering common delivery issues.",
+
+    "features": {
+      "protection": {
+        "title": "Order Protection",
+        "description": "We’ll cover your order if it’s lost, stolen, or damaged during delivery."
+      },
+      "instantResolution": {
+        "title": "Quick Resolutions",
+        "description": "Easily request a replacement or refund — no third parties involved."
+      },
+      "claimSupport": {
+        "title": "Responsive Support",
+        "description": "We respond quickly to claims, usually within an hour during business hours."
+      },
+      "carbonNeutral": {
+        "title": "Carbon Neutral Shipping",
+        "description": "We offset emissions from the delivery of your order — at no extra cost to you."
+      }
+    },
+
+    "disclaimer": "Package Protection is provided directly by our team. It covers loss, theft, or damage during transit for eligible orders. Claims must be submitted within 10 days of delivery or expected delivery date. This protection is non-refundable and only applies to orders with the option selected at checkout.",
+
+    "links": {
+      "fileClaim": "Submit a Claim",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    }
+  }
+}

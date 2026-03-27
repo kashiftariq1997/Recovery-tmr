@@ -1,0 +1,13 @@
+{
+  "offer": {
+    "heading": "Doplňte dárkový set",
+    "addToCart": "Přidat",
+    "addToCartLabel": "Přidat {{title}} do košíku",
+    "addError": "Při přidávání tohoto produktu došlo k problému. Zkuste to prosím znovu."
+  },
+  "remove": {
+    "removeButtonText": "Odstranit",
+    "removingText": "Odstraňování...",
+    "removeError": "Při odstraňování tohoto produktu došlo k problému. Zkuste to prosím znovu."
+  }
+}

@@ -1,0 +1,429 @@
+{%- liquid
+  assign package_protection = shop.metafields['$app:tmr_app'].package_protection_config.value
+  assign should_render = true
+  assign protection_price = 0
+  assign cart_total_excluding_protection = 0
+  assign protection_product_id = ''
+  assign protection_variant_id = ''
+
+  if block.settings.target_selectors and package_protection and package_protection.enabled and package_protection.protection_product
+    if package_protection.protection_product
+      assign protection_product_id = package_protection.protection_product | remove: 'gid://shopify/Product/'
+    endif
+    if package_protection.protection_variant
+      assign protection_variant_id = package_protection.protection_variant | remove: 'gid://shopify/ProductVariant/'
+    endif
+
+    for item in cart.items
+      assign item_product_id = item.product_id | append: ''
+      assign item_variant_id = item.variant_id | append: ''
+
+      if item_product_id != protection_product_id and item_variant_id != protection_variant_id
+        assign cart_total_excluding_protection = cart_total_excluding_protection | plus: item.final_line_price
+      endif
+    endfor
+
+    if package_protection.protection_percentage
+      assign protection_percentage = package_protection.protection_percentage | times: 1.0 | divided_by: 100
+      assign protection_price = cart_total_excluding_protection | times: protection_percentage
+    endif
+
+    # Check if current market/country is allowed
+    assign market_allowed = false
+    if package_protection.markets_config and package_protection.markets_config.value
+      assign current_country = localization.country.iso_code
+      for market in package_protection.markets_config.value
+        if market.iso == current_country
+          assign market_allowed = true
+          break
+        endif
+      endfor
+    else
+      # If no markets config is set, allow all markets
+      assign market_allowed = true
+    endif
+
+    if market_allowed == false
+      assign should_render = false
+    endif
+  else
+    assign should_render = false
+  endif
+-%}
+
+{%- if should_render -%}
+  <style>
+    .tmr-package-protection-container,
+    .tmr-protection-modal{
+      --protection-background: {{ block.settings.background_color | default: '#ffffff' }};
+      --protection-text: {{ block.settings.text_color | default: '#333333' }};
+      --protection-border: {{ block.settings.border_color | default: '#eeeeee' }};
+      --protection-accent: {{ block.settings.accent_color | default: '#0073e6' }};
+      --protection-check-color: {{ block.settings.check_color | default: '#00a94f' }};
+      --protection-cross-color: {{ block.settings.cross_color | default: '#dc3545' }};
+      --protection-font-size: {{ block.settings.font_size | default: 14 }}px;
+    }
+    .tmr-package-protection-container{
+      --protection-margin-top: {{ block.settings.margin_top | default: 16 }}px;
+      --protection-margin-bottom: {{ block.settings.margin_bottom | default: 16 }}px;
+      --protection-border-radius: {{ block.settings.border_radius | default: 4 }}px;
+      --protection-border-style: solid;
+      --protection-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --protection-border-width: 1px;
+    }
+  </style>
+  <link rel="stylesheet" href="{{ 'package-protection.css' | asset_url }}">
+
+  <script>
+    window.TMRPackageProtection = window.TMRPackageProtection || {};
+    window.TMRPackageProtection.config = {
+      targetSelectors: {{ block.settings.target_selectors | json }},
+      insertionMethod: {{ block.settings.insertion_method | json }},
+      ignoreSelectors: {{ block.settings.ignore_selectors | json }},
+      implementationType: {{ package_protection.implementation_type | json }},
+      protectionPercentage: {{ package_protection.protection_percentage | json }},
+      calculatedProtectionPrice: {{ protection_price | json }},
+      protectionProductId: {{ protection_product_id | json }},
+      protectionVariantId: {{ protection_variant_id | json }},
+      initialCurrency: {{ cart.currency.symbol | json }},
+      defaultEnabled: {{ block.settings.default_enabled | json }},
+      faviconUrl: {% if settings.favicon != blank %}"{{ settings.favicon | image_url: width: 32, height: 32 }}"{% else %}""{% endif %},
+      marketsConfig: {{ package_protection.markets_config.value | json }},
+      currentCountry: {{ localization.country.iso_code | json }},
+      tooltipConfig: {
+        displayType: {{ block.settings.tooltip_display_type | json }},
+        customText: {{ block.settings.tooltip_custom_text | json }},
+        iconOnly: {{ 'tooltip.svg' | asset_url | json }}
+      },
+      {%- if package_protection.implementation_type == 'standard' and package_protection.protection_product -%}
+      standardVariants: {{ package_protection.protection_product.value.variants | json }},
+      standardConfig: {
+        minPrice: {{ package_protection.standard_min_price.amount | json }},
+        maxPrice: {{ package_protection.standard_max_price.amount | json }},
+        currencyCode: {{ package_protection.standard_min_price.currency_code | json }},
+        variantCount: {{ package_protection.standard_variant_count | json }}
+      },
+      {%- endif -%}
+      translations: {
+        summary: {{ 'package_protection.protection_summary' | t | json }},
+        seeWhy: {{ 'package_protection.see_why' | t | json }},
+        seeLess: {{ 'package_protection.see_less' | t | json }},
+        benefits: {{ 'package_protection.benefits' | t | json }},
+        benefitsHeader: {{ 'package_protection.benefits_header' | t | json }},
+        withCoverage: {{ 'package_protection.with_coverage' | t | json }},
+        noCoverage: {{ 'package_protection.no_coverage' | t | json }},
+        refundReplacement: {{ 'package_protection.refund_replacement' | t | json }},
+        prioritySupport: {{ 'package_protection.priority_support' | t | json }},
+        protectedBy: {{ 'package_protection.protected_by' | t | json }},
+        tooltipText: {{ shop.name | json }},
+        {% comment %} tooltipText: {{ 'package_protection.tooltip_text' | t | json }}, {% endcomment %}
+        label: {{ 'package_protection.label' | t | json }},
+        popupTitleSelected: {{ 'package_protection.popup.title.selected' | t | json }},
+        popupTitleUnselected: {{ 'package_protection.popup.title.unselected' | t | json }},
+        popupSubtitle: {{ 'package_protection.popup.subtitle' | t | json }},
+        popupProtectionTitle: {{ 'package_protection.popup.features.protection.title' | t | json }},
+        popupProtectionDesc: {{ 'package_protection.popup.features.protection.description' | t | json }},
+        popupInstantTitle: {{ 'package_protection.popup.features.instantResolution.title' | t | json }},
+        popupInstantDesc: {{ 'package_protection.popup.features.instantResolution.description' | t | json }},
+        popupClaimTitle: {{ 'package_protection.popup.features.claimSupport.title' | t | json }},
+        popupClaimDesc: {{ 'package_protection.popup.features.claimSupport.description' | t | json }},
+        popupCarbonTitle: {{ 'package_protection.popup.features.carbonNeutral.title' | t | json }},
+        popupCarbonDesc: {{ 'package_protection.popup.features.carbonNeutral.description' | t | json }},
+        popupDisclaimer: {{ 'package_protection.popup.disclaimer' | t | json }},
+        popupFileClaim: {{ 'package_protection.popup.links.fileClaim' | t | json }},
+        popupPrivacy: {{ 'package_protection.popup.links.privacy' | t | json }},
+        popupTerms: {{ 'package_protection.popup.links.terms' | t | json }}
+      },
+      popupLinks: {
+        fileClaim: {{ block.settings.popup_file_claim_link | json }},
+        privacy: {{ block.settings.popup_privacy_link | json }},
+        terms: {{ block.settings.popup_terms_link | json }}
+      },
+      themeIntegration: {
+        cartUpdateMethod: {{ block.settings.cart_update_method | json }},
+        cartUpdateName: {{ block.settings.cart_update_name | json }},
+        cartUpdateTarget: {{ block.settings.cart_update_target | json }},
+        cartUpdatePubSubFunction: {{ block.settings.cart_update_pubsub_function | json }},
+        cartUpdateDetail: {% if block.settings.cart_update_detail != blank %}{{ block.settings.cart_update_detail }}{% else %}{}{% endif %}
+      },
+      visualPreviewMode: {{ request.design_mode }},
+      debugMode: {{ block.settings.debug_mode | json }}
+    };
+
+    document.addEventListener('TMRPackageProtectionReady', function() {
+      if (window.TMRPackageProtection && window.TMRPackageProtection.init) {
+        window.TMRPackageProtection.init();
+      }
+    });
+  </script>
+  <script src="{{ 'package-protection.min.js' | asset_url }}" defer></script>
+{%- else -%}
+  <style>
+    /* Hide loading elements when package protection should not render */
+    [data-tmr-package-protection-loading] {
+      display: none !important;
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Package Protection",
+  "target": "head",
+  "class": "tmr-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Targeting Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "target_selectors",
+      "label": "Target CSS Selectors",
+      "default": ".cart-form, #cart-form, [data-cart-form]",
+      "info": "Comma-separated CSS selectors for anchor elements where the protection UI should be inserted."
+    },
+    {
+      "type": "select",
+      "id": "insertion_method",
+      "label": "Insertion Method",
+      "options": [
+        {
+          "value": "appendChild",
+          "label": "As child (inside element)"
+        },
+        {
+          "value": "insertAfter",
+          "label": "After element (next sibling)"
+        },
+        {
+          "value": "insertBefore",
+          "label": "Before element (previous sibling)"
+        },
+        {
+          "value": "prepend",
+          "label": "First child (beginning of element)"
+        }
+      ],
+      "default": "appendChild"
+    },
+    {
+      "type": "header",
+      "content": "Behavior Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "default_enabled",
+      "label": "Default enabled state",
+      "default": false,
+      "info": "Sets the default state of the package protection checkbox when no previous selection is saved"
+    },
+    {
+      "type": "header",
+      "content": "Tooltip Settings"
+    },
+    {
+      "type": "select",
+      "id": "tooltip_display_type",
+      "label": "Tooltip Display Type",
+      "options": [
+        {
+          "value": "icon_only",
+          "label": "Icon Only"
+        },
+        {
+          "value": "store_name_and_icon",
+          "label": "Store Name and Icon"
+        },
+        {
+          "value": "store_name_only",
+          "label": "Store Name Only"
+        },
+        {
+          "value": "custom_text",
+          "label": "Custom Text"
+        },
+        {
+          "value": "custom_text_and_icon",
+          "label": "Custom Text and Store Icon"
+        }
+      ],
+      "default": "store_name_and_icon"
+    },
+    {
+      "type": "text",
+      "id": "tooltip_custom_text",
+      "label": "Custom Tooltip Text",
+      "default": "Learn More",
+      "info": "Used when 'Custom Text' or 'Custom Text and Store Icon' is selected as the tooltip display type"
+    },
+    {
+      "type": "header",
+      "content": "Styling Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#0073e6"
+    },
+    {
+      "type": "color",
+      "id": "check_color",
+      "label": "Check icon color",
+      "default": "#00a94f"
+    },
+    {
+      "type": "color",
+      "id": "cross_color",
+      "label": "Cross icon color",
+      "default": "#dc3545"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Container Styling"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (px)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (px)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "ignore_selectors",
+      "label": "Additional Ignore Selectors",
+      "info": "Comma-separated CSS selectors to ignore during re-rendering (e.g., .modal, #popup, [data-ignore])",
+      "placeholder": ".modal, #popup, [data-ignore]"
+    },
+    {
+      "type": "header",
+      "content": "Theme Integration Settings"
+    },
+    {
+      "type": "select",
+      "id": "cart_update_method",
+      "label": "Cart Update Method",
+      "options": [
+        {
+          "value": "refresh",
+          "label": "Page Refresh (Default)"
+        },
+        {
+          "value": "event",
+          "label": "Custom Event"
+        },
+        {
+          "value": "pubsub",
+          "label": "Pub/Sub System"
+        }
+      ],
+      "default": "refresh",
+      "info": "Choose how to notify the theme when the cart is updated"
+    },
+    {
+      "type": "text",
+      "id": "cart_update_name",
+      "label": "Event/Topic Name",
+      "info": "Event name for Custom Event method (e.g., 'cart:updated') or topic name for Pub/Sub method (e.g., 'cart.update'). Required when not using Page Refresh."
+    },
+    {
+      "type": "text",
+      "id": "cart_update_target",
+      "label": "Event Target Selector (Custom Event only)",
+      "info": "CSS selector for the element that should emit the custom event. If empty, uses document. Only applies to Custom Event method."
+    },
+    {
+      "type": "text",
+      "id": "cart_update_pubsub_function",
+      "label": "Pub/Sub Function Name (Pub/Sub only)",
+      "default": "publish",
+      "info": "Name of the global function to call for pub/sub (e.g., 'publish', 'emit', 'trigger'). Function should exist on window object."
+    },
+    {
+      "type": "textarea",
+      "id": "cart_update_detail",
+      "label": "Event Detail/Payload (JSON)",
+      "default": "{}",
+      "info": "JSON object to include as event detail (Custom Event) or payload (Pub/Sub). Example: {\"source\": \"package-protection\", \"action\": \"update\"}"
+    },
+    {
+      "type": "url",
+      "id": "popup_file_claim_link",
+      "label": "Modal: File Claim Link",
+      "info": "URL for the 'File a claim' link in the popup modal. Leave empty to hide this link."
+    },
+    {
+      "type": "url",
+      "id": "popup_privacy_link",
+      "label": "Modal: Privacy Policy Link",
+      "info": "URL for the 'Privacy policy' link in the popup modal. Leave empty to hide this link."
+    },
+    {
+      "type": "url",
+      "id": "popup_terms_link",
+      "label": "Modal: Terms of Service Link",
+      "info": "URL for the 'Terms of service' link in the popup modal. Leave empty to hide this link."
+    },
+    {
+      "type": "checkbox",
+      "id": "debug_mode",
+      "label": "Debug Mode",
+      "default": false,
+      "info": "Enable debug logging for developers. Should be turned OFF in production."
+    }
+  ]
+}
+{% endschema %}

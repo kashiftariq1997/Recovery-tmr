@@ -1,0 +1,50 @@
+1b399f7bdc31221d4986de0320693a681f67a5e6ac3e28ff813d167aef6a26f0:{
+  "__metadata": {
+    "version": 0.1
+  },
+  "root": {
+    "steps": [
+      {
+        "step_id": "20c977b0-6316-11f0-a47d-515e5d14224d",
+        "step_position": [0, 0],
+        "config_field_values": [],
+        "task_id": "shopify::admin::abandoned_checkout",
+        "task_version": "0.2",
+        "task_type": "TRIGGER",
+        "description": null,
+        "note": null,
+        "name": null
+      },
+      {
+        "step_id": "28232e70-6316-11f0-a47d-515e5d14224d",
+        "step_position": [360, 0],
+        "config_field_values": [
+          {
+            "config_field_id": "abandonment_id",
+            "value": "abandonment.id"
+          },
+          {
+            "config_field_id": "alternative_shop",
+            "value": ""
+          }
+        ],
+        "task_id": "d58e77ea-f21c-41d3-bd86-ca866804bca8",
+        "task_version": "draft",
+        "task_type": "ACTION",
+        "description": null,
+        "note": null,
+        "name": null
+      }
+    ],
+    "links": [
+      {
+        "from_step_id": "20c977b0-6316-11f0-a47d-515e5d14224d",
+        "from_port_id": "output",
+        "to_step_id": "28232e70-6316-11f0-a47d-515e5d14224d",
+        "to_port_id": "input"
+      }
+    ],
+    "patched_fields": [],
+    "workflow_name": "Automation: Abandoned checkout sync"
+  }
+}

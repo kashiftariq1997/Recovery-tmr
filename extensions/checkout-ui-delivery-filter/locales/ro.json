@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Opțiuni de livrare",
+      "description": "Data livrării selectată este o dată estimată de sosire furnizată de curier și nu este garantată pentru expedierile internaționale. Pentru mai multe informații și instrucțiuni despre cum să asigurați o anumită dată de livrare, vă rugăm să vizitați pagina noastră 'Expediere'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Opțiuni de livrare",
+    "subtitle": "Alegeți stilul de livrare care se potrivește momentului dumneavoastră special.",
+    "options": {
+      "free": {
+        "title": "Livrare gratuită",
+        "subtitle": "Bucurați-vă de livrare gratuită",
+        "information": "Sosește în 3-5 zile lucrătoare."
+      },
+      "scheduled": {
+        "title": "Livrare programată",
+        "subtitle": "Alegeți ziua perfectă",
+        "information": "Alegeți data exactă de livrare care se potrivește ocaziei dumneavoastră speciale."
+      },
+      "pickup": {
+        "title": "Ridicare din magazin",
+        "subtitle": "Ridicați când vă este convenabil",
+        "information": "Disponibil în magazinul nostru local."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Programați-vă livrarea"
+    },
+    "pickup": {
+      "title": "Programați-vă ridicarea"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[[extensions]]
+name = "Retry Translation Registration"
+handle = "fa-retry-registration"
+uid = "1e5adb5b-f071-73d5-8877-5b5fd58037ca08355532"
+type = "flow_action"
+
+description = "Retries failed translation registrations with Shopify or force registers all translated content"
+runtime_url = "https://tmr-app.onrender.com/flow/retry-registration"
+# runtime_url = "https://app.themillionroses.com/flow/retry-registration"
+# runtime_url = "https://alone-complicated-adapted-lock.trycloudflare.com/flow/retry-registration"
+schema = "./schema.graphql"
+return_type_ref = "RetryRegistrationResult"
+
+require_app = true
+discoverable = true
+
+# module = "./template.flow"
+
+[settings]
+
+# Force All
+[[settings.fields]]
+type = "boolean"
+key = "force all"
+name = "Force Register All"
+description = "If true, force register all translated content. If false, only retry failed registrations."
+required = true

@@ -1,0 +1,304 @@
+{% comment %}
+  Promo Banner Timer Block
+  This block displays promotional banners with countdown timer functionality
+  Supports multiple banners with automatic transitions
+  Reads active banners from shop metafield: tmr_app.active_promo_banners
+  Designed to match the theme's announcement bar styling
+{% endcomment %}
+
+{%- assign active_banners_metafield = shop.metafields.tmr_app.active_promo_banners.value -%}
+
+{%- if active_banners_metafield -%}
+  <style>
+    :root {
+      --promo-banner-is-sticky: {% if block.settings.enable_sticky %}1{% else %}0{% endif %};
+    }
+
+    {%- if block.settings.enable_sticky -%}
+      .shopify-section--header > .tmr-promo-banner-wrapper[data-sticky="true"] {
+        position: relative !important;
+        z-index: 6 !important;
+      }
+    {%- endif -%}
+  </style>
+
+  <div class="tmr-promo-banner-wrapper" data-sticky="{{ block.settings.enable_sticky }}" data-block-id="{{ block.id }}">
+    <div
+      class="tmr-promo-banner color-scheme color-scheme--scheme-3"
+      data-block-id="{{ block.id }}"
+      data-transition-type="{{ block.settings.transition_type | default: 'fade' }}"
+      data-transition-direction="{{ block.settings.transition_direction | default: 'horizontal' }}"
+    >
+      {%- assign carousel_id = 'promo-banner-carousel-' | append: block.id -%}
+
+      <div
+        class="tmr-promo-banner__carousel"
+        id="{{ carousel_id }}"
+        data-block-id="{{ block.id }}"
+        data-transition-type="{{ block.settings.transition_type | default: 'fade' }}"
+        data-transition-direction="{{ block.settings.transition_direction | default: 'horizontal' }}"
+      >
+        {%- for banner_handle in active_banners_metafield -%}
+          {%- assign banner_config = shop.metaobjects.promo_banner_config[banner_handle] -%}
+          {%- if banner_config -%}
+            {%- liquid
+              assign banner_config_json = banner_config | json
+              assign main_text_html = ''
+              if banner_config.main_text.value
+                assign main_text_html = banner_config.main_text | metafield_tag | strip
+              endif
+            -%}
+            <div
+              class="tmr-promo-banner-slide {% if forloop.first %}is-selected{% endif %}"
+              data-banner-id="{{ banner_handle }}"
+              data-block-id="{{ block.id }}"
+              data-timer-type="{{ banner_config.timer_type.value | default: 'daily' }}"
+              data-countdown-target="{% if banner_config.timer_type.value == 'fixed' %}{{ banner_config.countdown_end_date.value }}{% else %}{{ 'now' | date: '%Y-%m-%d' | append: 'T23:59:59' }}{% endif %}"
+              data-timezone="America/Los_Angeles"
+              data-timer-format="{{ banner_config.timer_format.value | default: 'HH:MM:SS' }}"
+              data-timer-preset="{{ banner_config.timer_preset.value | default: 'simple' }}"
+              data-dismissible="{{ banner_config.dismissible.value }}"
+              data-dismiss-duration="{{ banner_config.dismiss_duration.value | default: 86400 }}"
+              data-show-delay="{{ banner_config.show_delay.value | default: 0 }}"
+              data-animation="{{ banner_config.animation_type.value | default: 'slide' }}"
+              data-device-target="{{ banner_config.device_type.value | default: 'all' }}"
+              data-config="{{ banner_config_json | escape }}"
+              data-main-text-html="{{ main_text_html | escape }}"
+              {%- liquid
+                assign banner_styling_json = '{}'
+                if banner_config.banner_styling.value
+                  assign banner_styling_json = banner_config.banner_styling.value | json
+                endif
+                assign cta_styling_json = '{}'
+                if banner_config.cta_styling.value
+                  assign cta_styling_json = banner_config.cta_styling.value | json
+                endif
+                assign timer_card_styling_json = '{}'
+                if banner_config.timer_card_styling.value
+                  assign timer_card_styling_json = banner_config.timer_card_styling.value | json
+                endif
+              -%}
+              data-banner-styling="{{ banner_styling_json | escape }}"
+              data-cta-styling="{{ cta_styling_json | escape }}"
+              data-timer-card-styling="{{ timer_card_styling_json | escape }}"
+              data-fallback-background-color="{{ block.settings.background_color | default: '#000000' }}"
+              data-fallback-text-color="{{ block.settings.text_color | default: '#ffffff' }}"
+              data-fallback-banner-height="{{ block.settings.banner_height | default: 50 }}"
+              data-fallback-font-size-desktop="{{ block.settings.font_size_desktop | default: 16 }}"
+              data-fallback-font-size-mobile="{{ block.settings.font_size_mobile | default: 14 }}"
+              data-fallback-padding="{{ block.settings.padding | default: 10 }}"
+              style="--banner-padding: {{ block.settings.padding | default: 10 }}px;"
+            >
+              <div class="tmr-promo-banner-slide__container">
+                {%- if banner_config.dismissible.value -%}
+                  <button
+                    class="tmr-promo-banner-slide__close tap-area"
+                    aria-label="{{ 'promo_banner.close' | t }}"
+                    type="button"
+                    data-banner-id="{{ banner_handle }}"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="tmr-promo-banner-slide__close-text">{{ 'promo_banner.close' | t }}</span>
+                  </button>
+                {%- endif -%}
+
+                <div class="tmr-promo-banner-slide__content prose heading">
+                  {%- if main_text_html != blank -%}
+                    <span class="tmr-promo-banner-slide__text">{{ main_text_html }}</span>
+                  {%- endif -%}
+
+                  <div class="tmr-promo-banner-slide__right-group">
+                    {%- if banner_config.prefix_text.value != blank -%}
+                      <span class="tmr-promo-banner-slide__prefix">{{ banner_config.prefix_text.value }}</span>
+                    {%- endif -%}
+
+                    {%- if banner_config.timer_type.value != 'none' -%}
+                      <span
+                        class="tmr-promo-banner-slide__timer"
+                        data-timer-active="true"
+                        data-timer-preset="{{ banner_config.timer_preset.value | default: 'simple' }}"
+                      >
+                        <span class="tmr-promo-banner-slide__timer-value">--:--:--</span>
+                      </span>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if banner_config.cta_text.value != blank and banner_config.cta_url.value != blank -%}
+                    <a
+                      href="{{ banner_config.cta_url.value }}"
+                      class="tmr-promo-banner-slide__cta"
+                      {% if banner_config.cta_new_tab.value %}
+                        target="_blank" rel="noopener"
+                      {% endif %}
+                    >
+                      {{ banner_config.cta_text.value }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="{{ 'promo-banner-timer.css' | asset_url }}">
+
+  <script data-tracking-endpoint="{{ block.settings.tracking_endpoint | default: '/a/tmr/api/promo-banner-tracking' }}">
+    window.TMRPromoBanner = window.TMRPromoBanner || {};
+    window.TMRPromoBanner.config = {
+      blockId: {{ block.id | json }},
+      enableSticky: {{ block.settings.enable_sticky | json }},
+      transitionType: {{ block.settings.transition_type | default: 'fade' | json }},
+      transitionDirection: {{ block.settings.transition_direction | default: 'horizontal' | json }},
+      debugMode: {{ block.settings.debug_mode | json }},
+      fallbackSettings: {
+        backgroundColor: {{ block.settings.background_color | default: '#000000' | json }},
+        textColor: {{ block.settings.text_color | default: '#ffffff' | json }},
+        bannerHeight: {{ block.settings.banner_height | default: 50 | json }},
+        fontSize: {{ block.settings.font_size | default: 16 | json }},
+        padding: {{ block.settings.padding | default: 10 | json }}
+      },
+      context: {
+        currentTemplate: {{ template | split: '.' | first | json }},
+        currentCustomer: {% if customer %}{
+          id: {{ customer.id | json }},
+          tags: {{ customer.tags | json }}
+        }{% else %}null{% endif %},
+        currentMarket: {{ localization.market.handle | json }},
+        currentTime: {{ 'now' | date: '%s' | plus: 0 | json }}
+      }
+    };
+
+    document.addEventListener('TMRPromoBannerReady', function() {
+      if (window.TMRPromoBanner && window.TMRPromoBanner.init) {
+        window.TMRPromoBanner.init();
+      }
+    });
+  </script>
+  <script src="{{ 'promo-banner-timer.min.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promo Banner Timer",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky Banner",
+      "default": false,
+      "info": "Make the banner stick to the top when scrolling"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color Fallback",
+      "default": "#000000",
+      "info": "Fallback color used if banner metaobject doesn't specify a background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color Fallback",
+      "default": "#ffffff",
+      "info": "Fallback color used if banner metaobject doesn't specify a text color"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Banner Height Fallback",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 50,
+      "info": "Fallback height used if banner metaobject doesn't specify a height"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "label": "Desktop Font Size Fallback",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "info": "Fallback font size for desktop devices if banner metaobject doesn't specify a font size"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Mobile Font Size Fallback",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14,
+      "info": "Fallback font size for mobile devices if banner metaobject doesn't specify a font size"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "transition_type",
+      "label": "Transition Type",
+      "options": [
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "slide",
+          "label": "Slide"
+        }
+      ],
+      "default": "fade",
+      "info": "How banners transition: Fade shows each banner with a pause, Slide continuously moves through banners"
+    },
+    {
+      "type": "select",
+      "id": "transition_direction",
+      "label": "Transition Direction",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ],
+      "default": "horizontal",
+      "info": "Direction of banner transitions (only applies to Slide transition type)"
+    },
+    {
+      "type": "checkbox",
+      "id": "debug_mode",
+      "label": "Debug Mode",
+      "default": false,
+      "info": "Enable debug logging for developers. Should be turned OFF in production."
+    },
+    {
+      "type": "text",
+      "id": "tracking_endpoint",
+      "label": "Tracking Endpoint URL",
+      "default": "/a/tmr/api/promo-banner-tracking",
+      "info": "API endpoint URL for tracking banner views, clicks, and dismissals"
+    }
+  ]
+}
+{% endschema %}

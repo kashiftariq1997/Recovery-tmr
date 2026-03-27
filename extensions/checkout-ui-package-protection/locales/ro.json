@@ -1,0 +1,41 @@
+{
+  "label": "Protecție Transport",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Informații Protecție Transport",
+  "defaultContent": "Protejați-vă comanda împotriva pierderii, deteriorării sau furtului în timpul transportului.",
+
+  "popup": {
+    "title": {
+      "selected": "Vă avem acoperit.",
+      "unselected": "V-am putea acoperi."
+    },
+    "subtitle": "Protecția noastră internă de Transport vă oferă liniște la finalizarea comenzii acoperind problemele comune de livrare.",
+
+    "features": {
+      "protection": {
+        "title": "Protecția Comenzii",
+        "description": "Vă vom acoperi comanda dacă se pierde, este furată sau deteriorată în timpul livrării."
+      },
+      "instantResolution": {
+        "title": "Rezolvări Rapide",
+        "description": "Solicitați ușor o înlocuire sau o rambursare — fără terțe părți implicate."
+      },
+      "claimSupport": {
+        "title": "Suport Receptiv",
+        "description": "Răspundem rapid la reclamații, de obicei într-o oră în timpul programului de lucru."
+      },
+      "carbonNeutral": {
+        "title": "Transport Neutru din Punct de Vedere al Carbonului",
+        "description": "Compensăm emisiile din livrarea comenzii dumneavoastră — fără costuri suplimentare pentru dumneavoastră."
+      }
+    },
+
+    "disclaimer": "Protecția Transport este furnizată direct de echipa noastră. Acoperă pierderea, furtul sau deteriorarea în timpul tranzitului pentru comenzile eligibile. Reclamațiile trebuie trimise în termen de 10 zile de la livrare sau data de livrare așteptată. Această protecție nu este rambursabilă și se aplică doar comenzilor cu opțiunea selectată la finalizare.",
+
+    "links": {
+      "fileClaim": "Trimite o Reclamație",
+      "privacy": "Politica de Confidențialitate",
+      "terms": "Termeni de Utilizare"
+    }
+  }
+}

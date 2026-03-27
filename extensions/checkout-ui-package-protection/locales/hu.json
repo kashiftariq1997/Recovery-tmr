@@ -1,0 +1,41 @@
+{
+  "label": "Szállítási Védelem",
+  "infoButton": "ⓘ",
+  "defaultTitle": "Szállítási Védelem Információk",
+  "defaultContent": "Védje meg rendelését az elvesztés, károsodás vagy lopás ellen szállítás közben.",
+
+  "popup": {
+    "title": {
+      "selected": "Fedezzük Önt.",
+      "unselected": "Fedezhetnénk Önt."
+    },
+    "subtitle": "Saját Szállítási Védelmünk nyugalmat biztosít a fizetéskor a gyakori kézbesítési problémák lefedésével.",
+
+    "features": {
+      "protection": {
+        "title": "Rendelés Védelem",
+        "description": "Fedjük rendelését, ha elvész, ellopják vagy megsérül a kézbesítés során."
+      },
+      "instantResolution": {
+        "title": "Gyors Megoldások",
+        "description": "Könnyen kérjen csere vagy visszatérítést — harmadik felek bevonása nélkül."
+      },
+      "claimSupport": {
+        "title": "Gyors Támogatás",
+        "description": "Gyorsan válaszolunk az igényekre, általában egy órán belül munkaidőben."
+      },
+      "carbonNeutral": {
+        "title": "Szén-neutrális Szállítás",
+        "description": "Kompenzáljuk a rendelése kézbesítéséből származó kibocsátásokat — további költség nélkül Önnek."
+      }
+    },
+
+    "disclaimer": "A Szállítási Védelmet közvetlenül csapatunk nyújtja. Lefedi az elvesztést, lopást vagy károsodást szállítás közben jogosult rendelések esetén. Az igényeket a kézbesítéstől vagy várható kézbesítési dátumtól számított 10 napon belül kell benyújtani. Ez a védelem nem visszatéríthető és csak a fizetéskor kiválasztott opcióval rendelkező rendelésekre vonatkozik.",
+
+    "links": {
+      "fileClaim": "Igény Benyújtása",
+      "privacy": "Adatvédelmi Irányelvek",
+      "terms": "Használati Feltételek"
+    }
+  }
+}

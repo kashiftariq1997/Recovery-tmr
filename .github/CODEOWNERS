@@ -1,0 +1,21 @@
+# Code Owners for The Million Roses App
+# These owners will be automatically requested for review when PRs touch these files
+
+# Default owner for everything
+* @brahim.benzarti
+
+# Core Application Code
+/app/ @brahim.benzarti
+/prisma/ @brahim.benzarti
+/graphql/ @brahim.benzarti
+
+# Shopify Extensions
+/extensions/ @brahim.benzarti
+
+# CI/CD and Configuration
+/.github/workflows/ @brahim.benzarti
+/scripts/ @brahim.benzarti
+
+# Documentation
+/README.md @brahim.benzarti
+/changelogs/ @brahim.benzarti

@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Opciones de entrega",
+      "description": "La fecha de entrega seleccionada es una fecha estimada de llegada proporcionada por el servicio de mensajería y no está garantizada para envíos internacionales. Para más información e instrucciones sobre cómo asegurar una fecha de entrega específica, visite nuestra página de 'Envíos'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Opciones de entrega",
+    "subtitle": "Elija el estilo de envío que se adapte a su momento especial.",
+    "options": {
+      "free": {
+        "title": "Entrega gratuita",
+        "subtitle": "Disfrute de entrega de cortesía",
+        "information": "Llega en 3-5 días hábiles."
+      },
+      "scheduled": {
+        "title": "Entrega programada",
+        "subtitle": "Elija el día perfecto",
+        "information": "Elija la fecha exacta de entrega que se adapte a su ocasión especial."
+      },
+      "pickup": {
+        "title": "Recogida en tienda",
+        "subtitle": "Recoja cuando le convenga",
+        "information": "Disponible en nuestra tienda local."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Programe su entrega"
+    },
+    "pickup": {
+      "title": "Programe su recogida"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+query RunInput {
+  shop {
+    localTime {
+      date
+    }
+  }
+  cart {
+    surface: attribute(key: "__TMR_APP_SURFACE") {
+      key
+      value
+    }
+    deliveryDate: attribute(key: "__TMR_APP_DELIVERY_DATE") {
+      key
+      value
+    }
+    deliveryOption: attribute(key: "__TMR_APP_DELIVERY_OPTION") {
+      key
+      value
+    }
+    deliveryGroups {
+      id
+      deliveryOptions {
+        handle
+        title
+        code
+        cost{
+          amount
+          currencyCode
+        }
+        description
+        deliveryMethodType
+      }
+    }
+  }
+}

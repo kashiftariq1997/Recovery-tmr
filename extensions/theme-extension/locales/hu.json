@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Szerencsém van"
+    },
+    "modal": {
+      "form": {
+        "title": "Ügyfél információk",
+        "name": "Teljes név",
+        "email": "Email",
+        "phone": "Telefonszám",
+        "shipping": {
+          "title": "Szállítási cím",
+          "address1": "Cím",
+          "address2": "Lakás, lakosztály, stb. (opcionális)",
+          "city": "Város",
+          "province": "Állam/Tartomány",
+          "zip": "Irányítószám",
+          "country": "Ország"
+        },
+        "preferences": {
+          "title": "Szállítási preferenciák",
+          "date": "Preferált szállítási dátum (opcionális)",
+          "occasion": "Alkalom (opcionális)",
+          "occasions": {
+            "birthday": "Születésnap",
+            "anniversary": "Évforduló",
+            "wedding": "Esküvő",
+            "thank_you": "Köszönöm",
+            "just_because": "Csak úgy"
+          },
+          "occasion_placeholder": "Válasszon alkalmat",
+          "gift_message": "Ajándék üzenet (opcionális)"
+        },
+        "marketing": {
+          "title": "Marketing preferenciák",
+          "consent": "Beleegyezem a marketing emailek fogadásába.",
+          "disclaimer": "Bármikor leiratkozhat."
+        },
+        "sms": {
+          "consent": "Beleegyezem a marketing SMS üzenetek fogadásába.",
+          "disclaimer": "Bármikor leiratkozhat."
+        },
+        "submit": "Szerencsém van!",
+        "cancel": "Mégse",
+        "input": {
+          "required": "Mező kötelező",
+          "email": "Kérjük, adjon meg érvényes email címet",
+          "phone": "Kérjük, adjon meg érvényes telefonszámot",
+          "max_length": "{{ max_length }} karakter maximum",
+          "min_length": "{{ min_length }} karakter minimum",
+          "invalid": "Kérjük, adjon meg érvényes értéket",
+          "invalid_date": "Kérjük, adjon meg érvényes dátumot (ÉÉÉÉ-HH-NN)",
+          "invalid_occasion": "Kérjük, válasszon érvényes alkalmat",
+          "marketing_consent_required": "Bele kell egyeznie a marketing kommunikáció fogadásába a részvételhez",
+          "sms_consent_required": "Bele kell egyeznie az SMS üzenetek fogadásába a részvételhez",
+          "network_error": "Hálózati hiba. Ellenőrizze a kapcsolatot és próbálja újra.",
+          "general_error": "Ellenőrizze az űrlapot hibákért.",
+          "server_error": "Szerver hiba. Próbálja később.",
+          "invalid_request": "Érvénytelen kérés. Ellenőrizze az információkat.",
+          "invalid_response": "Érvénytelen válasz a szervertől. Próbálja újra."
+        }
+      },
+      "order_summary": {
+        "title": "Rendelés összegzése",
+        "product": "Termék",
+        "price": "Ár",
+        "total": "Összesen"
+      },
+      "success": {
+        "title": "Köszönjük!",
+        "return": "Vissza a vásárláshoz"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "A rendelése {price} értékben védett",
+    "see_why": "miért",
+    "see_less": "kevesebb",
+    "benefits_header": "",
+    "benefits": "Előnyök",
+    "with_coverage": "Lefedettséggel",
+    "no_coverage": "Lefedettség nélkül",
+    "refund_replacement": "Visszatérítés vagy csere lopás, elveszés vagy sérülés esetén",
+    "priority_support": "Prioritásos támogatás 24/7",
+    "protected_by": "Védve",
+    "label": "Csomag Védelem",
+    "popup": {
+      "title": {
+        "selected": "Fedezzük Önt.",
+        "unselected": "Fedezhetnénk Önt."
+      },
+      "subtitle": "Mit fedez?",
+      "features": {
+        "protection": {
+          "title": "Védelem elveszés, lopás és sérülés ellen",
+          "description": "Gyors megoldást kap, ha a csomagja soha nem érkezik meg vagy sérülten érkezik."
+        },
+        "instantResolution": {
+          "title": "Azonnali megoldás",
+          "description": "Jelentsen be egy problémát és kapjon visszatérítést vagy cserét akár 1 munkanap alatt."
+        },
+        "claimSupport": {
+          "title": "Egyszerű igényeljárás",
+          "description": "Nyújtson be igényt kevesebb mint 30 másodperc alatt díjnyertes támogatási csapatunkkal."
+        },
+        "carbonNeutral": {
+          "title": "Szén-dioxid semleges szállítás",
+          "description": "A védett rendelései szén-dioxid semlegesen lesznek szállítva extra költség nélkül."
+        }
+      },
+      "disclaimer": "A Szállítási Védelmet közvetlenül csapatunk nyújtja. Lefedi az elvesztést, lopást vagy károsodást szállítás közben jogosult rendelések esetén. Az igényeket a kézbesítéstől vagy várható kézbesítési dátumtól számított 10 napon belül kell benyújtani. Ez a védelem nem visszatéríthető és csak a fizetéskor kiválasztott opcióval rendelkező rendelésekre vonatkozik.",
+      "links": {
+        "fileClaim": "Igény benyújtása",
+        "privacy": "Adatvédelmi irányelvek",
+        "terms": "Szolgáltatási feltételek"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Banner bezárása"
+  }
+}

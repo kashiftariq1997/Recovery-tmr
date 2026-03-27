@@ -1,0 +1,50 @@
+{
+  "title": "Szállítási Szűrő: Időutazás",
+  "notice": "Ez a bővítmény csak adminisztrátorok számára érhető el, és nem jelenik meg az élő pénztárnál.",
+  
+  "northAmerica": "Észak-Amerika",
+  "europe": "Európa",
+  "pacificTime": "Csendes-óceáni Idő",
+  "centralEuropeanTime": "Közép-európai Idő",
+  
+  "northAmericaInstructions": "Válassza ki a kívánt szállítási dátumot és időt közvetlenül a Csendes-óceáni időben. A nyári időszámítás automatikusan felismerésre kerül.",
+  "europeInstructions": "Válassza ki a kívánt szállítási dátumot és időt közvetlenül a közép-európai időben. A nyári időszámítás automatikusan felismerésre és alkalmazásra kerül.",
+  "northAmericaLimitation": "⚠️ A szállítási szimuláció a mai naptól számított következő 30 napra korlátozódik.",
+  "europeLimitation": "⚠️ A szállítási szimuláció a mai naptól számított következő 30 napra korlátozódik.",
+  
+  "selectDateTimePacific": "Dátum és Idő Kiválasztása (Csendes-óceáni)",
+  "selectDateTimeCET": "Dátum és Idő Kiválasztása (KET)",
+  "pdtDaylightTime": " (PDT - Nyári idő)",
+  "pstStandardTime": " (PST - Téli idő)",
+  "cestSummerTime": " (KESZ - Nyári idő)",
+  "cetStandardTime": " (KET - Téli idő)",
+  
+  "dateLabel": "Dátum ({{ format }})",
+  "formatDateUS": "Formátum: HH/NN/ÉÉÉÉ (Hónap/Nap/Év)",
+  "formatDateEU": "Formátum: NN/HH/ÉÉÉÉ (Nap/Hónap/Év)",
+  
+  "timeLabel24": "Idő (24 órás formátum)",
+  "timeLabel12": "Idő (12 órás formátum)",
+  "selectTimePlaceholder24": "Idő kiválasztása (ÓÓ:PP)",
+  "selectTimePlaceholder12": "Idő kiválasztása (Ó:PP DE/DU)",
+  "european24HourFormat": "Európai 24 órás formátum (00:00-23:59)",
+  "american12HourFormat": "Amerikai 12 órás formátum DE/DU-val",
+  
+  "selectingTimePacific": "🕐 Idő kiválasztása a Csendes-óceáni zónában (nyári idő automatikusan felismerve)",
+  "selectingTimeCET": "🕐 Idő kiválasztása a közép-európai zónában (nyári idő automatikusan felismerve)",
+  
+  "selectedTime": "Kiválasztott idő {{ timezone }}-ban ({{ abbreviation }})",
+  "daylightSaving": "Nyári időszámítás",
+  "standardTime": "Téli időszámítás",
+  
+  "simulationActive": "Szimuláció Aktív",
+  "selectedLabel": "Kiválasztva ({{ timezone }}):",
+  "utcForBackend": "UTC a Backend számára:",
+  
+  "shippingCalculatedPacific": "🚚 Szállítás kiszámítva {{ time }} {{ timezone }}{{ dst }} időpontra",
+  "shippingCalculatedEuropean": "🚛 Szállítás kiszámítva {{ time }} {{ timezone }}{{ dst }} időpontra",
+  "daylightSuffix": " (Nyári idő)",
+  "standardSuffix": " (Téli idő)",
+  "summerSuffix": " (Nyári idő)",
+  "normalSuffix": " (Téli idő)"
+}

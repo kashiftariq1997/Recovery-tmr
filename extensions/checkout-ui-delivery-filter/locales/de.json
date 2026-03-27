@@ -1,0 +1,37 @@
+{
+  "banner": {
+    "ca": {
+      "title": "Lieferoptionen",
+      "description": "Das ausgewählte Lieferdatum ist ein geschätztes Ankunftsdatum, das vom Kurier angegeben wird und für internationale Sendungen nicht garantiert werden kann. Für weitere Informationen und Anweisungen zur Sicherstellung eines bestimmten Lieferdatums besuchen Sie bitte unsere Seite 'Versand'."
+    }
+  },
+  "deliveryOptions": {
+    "title": "Lieferoptionen",
+    "subtitle": "Wählen Sie den Versandstil, der zu Ihrem besonderen Moment passt.",
+    "options": {
+      "free": {
+        "title": "Kostenlose Lieferung",
+        "subtitle": "Genießen Sie die kostenlose Lieferung",
+        "information": "Kommt innerhalb von 3-5 Werktagen an."
+      },
+      "scheduled": {
+        "title": "Geplante Lieferung",
+        "subtitle": "Wählen Sie den perfekten Tag",
+        "information": "Wählen Sie das genaue Lieferdatum, das zu Ihrem besonderen Anlass passt."
+      },
+      "pickup": {
+        "title": "Abholung im Geschäft",
+        "subtitle": "Abholen nach Ihren Wünschen",
+        "information": "Verfügbar in unserem lokalen Geschäft."
+      }
+    }
+  },
+  "default": {
+    "delivery": {
+      "title": "Planen Sie Ihre Lieferung"
+    },
+    "pickup": {
+      "title": "Planen Sie Ihre Abholung"
+    }
+  }
+}

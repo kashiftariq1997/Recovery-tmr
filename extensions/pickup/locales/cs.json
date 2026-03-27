@@ -1,0 +1,6 @@
+{
+  "pickUpHeader": "Vyzvednout mou objednávku v obchodě:",
+  "updateFailedCheckoutType": "Aktualizace možností platby se nezdařila. Zkuste to prosím znovu.",
+  "updateFailedAddress": "Aktualizace dodací adresy se nezdařila. Zkuste to prosím znovu.",
+  "updating": "aktualizace..."
+}

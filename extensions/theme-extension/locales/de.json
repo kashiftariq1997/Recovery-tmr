@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Ich habe Glück"
+    },
+    "modal": {
+      "form": {
+        "title": "Kundeninformationen",
+        "name": "Vollständiger Name",
+        "email": "E-Mail",
+        "phone": "Telefonnummer",
+        "shipping": {
+          "title": "Lieferadresse",
+          "address1": "Adresse",
+          "address2": "Wohnung, Suite, etc. (optional)",
+          "city": "Stadt",
+          "province": "Staat/Provinz",
+          "zip": "Postleitzahl",
+          "country": "Land"
+        },
+        "preferences": {
+          "title": "Lieferpräferenzen",
+          "date": "Bevorzugtes Lieferdatum (optional)",
+          "occasion": "Anlass (optional)",
+          "occasions": {
+            "birthday": "Geburtstag",
+            "anniversary": "Jahrestag",
+            "wedding": "Hochzeit",
+            "thank_you": "Danke",
+            "just_because": "Einfach so"
+          },
+          "occasion_placeholder": "Wählen Sie einen Anlass",
+          "gift_message": "Geschenknachricht (optional)"
+        },
+        "marketing": {
+          "title": "Marketing-Präferenzen",
+          "consent": "Ich stimme zu, Marketing-E-Mails zu erhalten.",
+          "disclaimer": "Sie können sich jederzeit abmelden."
+        },
+        "sms": {
+          "consent": "Ich stimme zu, SMS-Marketing-Nachrichten zu erhalten.",
+          "disclaimer": "Sie können sich jederzeit abmelden."
+        },
+        "submit": "Ich habe Glück!",
+        "cancel": "Abbrechen",
+        "input": {
+          "required": "Feld ist erforderlich",
+          "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+          "phone": "Bitte geben Sie eine gültige Telefonnummer ein",
+          "max_length": "{{ max_length }} Zeichen maximal",
+          "min_length": "{{ min_length }} Zeichen minimal",
+          "invalid": "Bitte geben Sie einen gültigen Wert ein",
+          "invalid_date": "Bitte geben Sie ein gültiges Datum ein (JJJJ-MM-TT)",
+          "invalid_occasion": "Bitte wählen Sie einen gültigen Anlass",
+          "marketing_consent_required": "Sie müssen zustimmen, Marketing-Kommunikation zu erhalten, um teilzunehmen",
+          "sms_consent_required": "Sie müssen zustimmen, SMS-Nachrichten zu erhalten, um teilzunehmen",
+          "network_error": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+          "general_error": "Bitte überprüfen Sie das Formular auf Fehler.",
+          "server_error": "Serverfehler. Bitte versuchen Sie es später erneut.",
+          "invalid_request": "Ungültige Anfrage. Bitte überprüfen Sie Ihre Informationen.",
+          "invalid_response": "Ungültige Antwort vom Server. Bitte versuchen Sie es erneut."
+        }
+      },
+      "order_summary": {
+        "title": "Bestellübersicht",
+        "product": "Produkt",
+        "price": "Preis",
+        "total": "Gesamt"
+      },
+      "success": {
+        "title": "Danke!",
+        "return": "Zurück zum Einkaufen"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Ihre Bestellung ist für {price} geschützt",
+    "see_why": "sehen warum",
+    "see_less": "weniger sehen",
+    "benefits_header": "",
+    "benefits": "Vorteile",
+    "with_coverage": "Mit Schutz",
+    "no_coverage": "Ohne Schutz",
+    "refund_replacement": "Rückerstattung oder Ersatz bei Diebstahl, Verlust oder Beschädigung",
+    "priority_support": "24/7 Prioritätssupport",
+    "protected_by": "Geschützt durch",
+    "label": "Paketschutz",
+    "popup": {
+      "title": {
+        "selected": "Wir haben Sie abgedeckt.",
+        "unselected": "Wir könnten Sie abdecken."
+      },
+      "subtitle": "Was ist abgedeckt?",
+      "features": {
+        "protection": {
+          "title": "Schutz vor Verlust, Diebstahl und Beschädigung",
+          "description": "Erhalten Sie eine schnelle Lösung, wenn Ihr Paket nie ankommt oder beschädigt ankommt."
+        },
+        "instantResolution": {
+          "title": "Sofortige Lösung",
+          "description": "Melden Sie ein Problem und erhalten Sie eine Rückerstattung oder einen Ersatz so schnell wie 1 Werktag."
+        },
+        "claimSupport": {
+          "title": "Einfache Schadensmeldung",
+          "description": "Melden Sie einen Schaden in unter 30 Sekunden mit unserem preisgekrönten Support-Team."
+        },
+        "carbonNeutral": {
+          "title": "Klimaneutraler Versand",
+          "description": "Ihre geschützten Bestellungen werden klimaneutral ohne zusätzliche Kosten versendet."
+        }
+      },
+      "disclaimer": "Der Versandschutz wird direkt von unserem Team bereitgestellt. Er deckt Verlust, Diebstahl oder Beschädigung während des Transports für berechtigte Bestellungen ab. Ansprüche müssen innerhalb von 10 Tagen nach Lieferung oder erwartetem Lieferdatum eingereicht werden. Dieser Schutz ist nicht erstattungsfähig und gilt nur für Bestellungen mit der beim Checkout ausgewählten Option.",
+      "links": {
+        "fileClaim": "Schaden melden",
+        "privacy": "Datenschutzrichtlinie",
+        "terms": "Nutzungsbedingungen"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Banner schließen"
+  }
+}

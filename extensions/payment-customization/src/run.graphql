@@ -1,0 +1,37 @@
+query RunInput {
+  cart {
+    buyerIdentity {
+      customer {
+        firstName
+        lastName
+      }
+    }
+    lines {
+      merchandise {
+        ... on ProductVariant {
+          product {
+            noAfterPayTag: hasAnyTag(tags: ["no-afterpay"])
+          }
+        }
+      }
+    }
+  }
+  localization {
+    country {
+      isoCode
+    }
+  }
+  presentmentCurrencyRate
+  paymentCustomization {
+    metafield(namespace: "tmr_app", key: "function-configuration") {
+      type
+      value
+      jsonValue
+    }
+  }
+  paymentMethods {
+    id
+    name
+    placements
+  }
+}

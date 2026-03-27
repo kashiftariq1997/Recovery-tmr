@@ -1,0 +1,169 @@
+{
+  "rates": {
+    "unavailable": {
+      "service_name": "Lieferung für den ausgewählten Termin ist in Ihrer Region nicht verfügbar",
+      "description": "Bitte rufen Sie +36 1 700 9144 für weitere Optionen an"
+    },
+    "free": {
+      "local": {
+        "service_name": "Kostenlose Kurierlieferung im Raum Los Angeles (Bis zum Ende des Tages)",
+        "description": "3 bis 5 Werktage"
+      },
+      "standard": {
+        "service_name": "Kostenlose FedEx/UPS-Lieferung (Bis zum Ende des Tages)",
+        "description": "3 bis 5 Werktage"
+      }
+    },
+    "local": {
+      "morning": {
+        "service_name": "Prioritätslieferung durch Kurier im Raum Los Angeles - {{date}} (Bis 14 Uhr)",
+        "description": "",
+        "weekend": {
+          "service_name": "Prioritätslieferung durch Kurier am Wochenende im Raum Los Angeles - {{date}} (Bis 14 Uhr)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "Kurierlieferung im Raum Los Angeles - {{date}} (Bis zum Ende des Tages)",
+        "description": "",
+        "weekend": {
+          "service_name": "Kurierlieferung am Wochenende im Raum Los Angeles - {{date}} (Bis zum Ende des Tages)",
+          "description": ""
+        }
+      },
+      "valentine": {
+        "service_name": "Valentinstagslieferung in Los Angeles - {{date}} (Bis zum Tagesende)",
+        "description": "Spezielle Kurierlieferung für den Raum Los Angeles am Valentinstag"
+      },
+      "mothersday": {
+        "service_name": "Muttertagslieferung in Los Angeles mit FedEx - {{date}} (Bis zum Tagesende)",
+        "description": "Spezielle Kurierlieferung für den Raum Los Angeles am Muttertag"
+      }
+    },
+    "standard": {
+      "service_name": "FedEx Internationale Lieferung - {{date}}",
+      "description": "",
+      "weekend": {
+        "service_name": "FedEx Internationale Lieferung am Wochenende - {{date}}",
+        "description": ""
+      },
+      "morning": {
+        "service_name": "FedEx/UPS Prioritätslieferung - {{date}} (Bis 13 Uhr)",
+        "description": "",
+        "weekend": {
+          "service_name": "FedEx/UPS Samstagslieferung - {{date}} (Bis 13 Uhr)",
+          "description": ""
+        }
+      },
+      "afternoon": {
+        "service_name": "FedEx/UPS Standardlieferung - {{date}} (Bis zum Ende des Tages)",
+        "description": "",
+        "weekend": {
+          "service_name": "FedEx/UPS Samstagslieferung - {{date}} (Bis zum Ende des Tages)",
+          "description": ""
+        }
+      }
+    },
+    "valentine": {
+      "service_name": "Valentinstagslieferung - {{date}} (Bis zum Ende des Tages)",
+      "description": "Sonderlieferung für den Valentinstag"
+    },
+    "mothersday": {
+      "service_name": "Muttertagslieferung mit FedEx - {{date}} (Bis zum Ende des Tages)",
+      "description": "Sonderlieferung für den Muttertag"
+    },
+    "row_standard": {
+      "service_name": "{{type}} UPS Lieferung - {{date}}",
+      "description": "",
+      "type": {
+        "same_day": "Gleicher Tag",
+        "next_day": "Nächster Tag",
+        "express": "Express",
+        "express_air": "Express Luft",
+        "standard": "Standard",
+        "saturday": "Samstag",
+        "air_only": "Express Luft"
+      }
+    },
+    "pickup": {
+      "standard": {
+        "service_name": "Abholung bei {{address}} - {{date}}",
+        "description": ""
+      },
+      "row_standard": {
+        "service_name": "Abholung bei {{address}} - {{date}}",
+        "description": ""
+      },
+      "mothersday": {
+        "service_name": "Abholung bei {{address}} - {{date}}",
+        "description": "Exklusive Abholung zum Muttertag"
+      },
+      "valentine": {
+        "service_name": "Abholung bei {{address}} - {{date}}",
+        "description": "Exklusive Abholung zum Valentinstag"
+      }
+    }
+  },
+  "ups_rates": {
+    "01": {
+      "service_name": "UPS Express am nächsten Tag - {{date}}",
+      "description": ""
+    },
+    "02": {
+      "service_name": "UPS 2-Tage-Express - {{date}}",
+      "description": ""
+    },
+    "03": {
+      "service_name": "UPS Standard - {{date}}",
+      "description": ""
+    },
+    "12": {
+      "service_name": "UPS 3-Tage-Select - {{date}}",
+      "description": ""
+    },
+    "13": {
+      "service_name": "UPS Express Saver - {{date}}",
+      "description": ""
+    },
+    "14": {
+      "service_name": "UPS Express am nächsten Morgen - {{date}}",
+      "description": ""
+    },
+    "59": {
+      "service_name": "UPS 2-Tage-Express am Morgen - {{date}}",
+      "description": ""
+    },
+    "75": {
+      "service_name": "UPS Schwergut - {{date}}",
+      "description": ""
+    },
+    "07": {
+      "service_name": "UPS Weltweiter Express - {{date}}",
+      "description": ""
+    },
+    "08": {
+      "service_name": "UPS Weltweit beschleunigt - {{date}}",
+      "description": ""
+    },
+    "11": {
+      "service_name": "UPS Weltweiter Standard - {{date}}",
+      "description": ""
+    },
+    "54": {
+      "service_name": "UPS Weltweiter Express Plus - {{date}}",
+      "description": ""
+    },
+    "65": {
+      "service_name": "UPS Weltweiter Saver - {{date}}",
+      "description": ""
+    },
+    "96": {
+      "service_name": "UPS Weltweiter Express-Fracht - {{date}}",
+      "description": ""
+    },
+    "71": {
+      "service_name": "UPS Weltweiter Express-Fracht Mittag - {{date}}",
+      "description": ""
+    }
+  }
+}

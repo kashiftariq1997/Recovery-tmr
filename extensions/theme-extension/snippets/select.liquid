@@ -1,0 +1,91 @@
+{% doc %}
+  @summary
+  SELECT COMPONENT - Generate a styled select dropdown with customizable options and appearance.
+
+  @description
+  This component renders a native select element with custom styling. It supports various options
+  for dropdown content, empty value handling, and styling attributes.
+
+  @param {string} [name] - The HTML name attribute used when the form is submitted
+  @param {string} [form] - ID of the form this select is linked to
+  @param {string} [label] - The label text to display
+  @param {boolean} [show_label_as_block] - If true, the label is shown as a block element
+  @param {string} [options] - Pre-rendered option elements (mutually exclusive with option_values)
+  @param {object} [option_values] - Array of option values/labels (mutually exclusive with options)
+  @param {boolean} [show_empty_value] - If true, adds an empty disabled option with label text
+  @param {boolean} [show_selectable_empty_value] - If true, adds a selectable empty option
+  @param {string} [empty_label] - Custom label for empty option (defaults to label value)
+  @param {boolean} [required] - If true, the select is required
+  @param {string} [autocomplete] - Hint for browser autocompletion
+  @param {string} [id_prefix] - Optional prefix for the select ID
+  @param {string} [class] - Optional additional classes to add
+  @param {number} [width] - Optional width for the select
+
+  @return [HTML] Rendered select element with custom styling
+
+  @example
+  {% render 'select',
+       name: 'country',
+       label: 'Country',
+       option_values: countries,
+       show_empty_value: true,
+       required: true %}
+{% enddoc %}
+
+{% # theme-check-disable UndefinedObject %}
+{%- capture id -%}select-{{ id_prefix }}-{{ section.id }}-{{ form }}-{{ name | handle }}{%- endcapture -%}
+{% # theme-check-enable UndefinedObject %}
+
+{%- capture optional_attributes -%}
+  {% if form %}form="{{ form }}"{% endif %}
+  {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+  {% if required %}required{% endif %}
+{%- endcapture -%}
+
+<div class="form-control">
+  {%- if label != blank and show_label_as_block -%}
+    <label for="{{ id }}">{{ label }}</label>
+  {%- endif -%}
+
+  {%- liquid
+    if empty_label == blank
+      assign empty_label = label
+    endif
+  -%}
+
+  <select id="{{ id }}" class="select" name="{{ name }}" {{ optional_attributes }}>
+    {%- if options != blank -%}
+      {{- options -}}
+    {%- else -%}
+      {%- if show_empty_value -%}
+        <option value="" selected disabled>{{ label }}</option>
+      {%- endif -%}
+
+      {% comment %} The Million Roses custom option {% endcomment %}
+      {%- if show_selectable_empty_value -%}
+        <option value="---" selected>{{ empty_label }}</option>
+      {%- endif -%}
+
+      {%- for value in option_values -%}
+        <option value="{{ value | strip | split: ':' | first | escape }}">
+          {{ value | strip | split: ':' | last | escape }}
+        </option>
+      {%- endfor -%}
+    {%- endif -%}
+  </select>
+
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+    width="{{ width | default: 10 }}"
+    class="{{ class | strip }}"
+    viewBox="0 0 10 6"
+  >
+    <path d="m1 1 4 4 4-4" stroke="currentColor" stroke-linecap="square"/>
+  </svg>
+
+  {%- if label != blank and show_label_as_block != true -%}
+    <label for="{{ id }}" class="floating-label text-xs">{{ label }}</label>
+  {%- endif -%}
+</div>

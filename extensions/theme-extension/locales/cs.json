@@ -1,0 +1,123 @@
+{
+  "i-feel-lucky": {
+    "button": {
+      "label": "Mám štěstí"
+    },
+    "modal": {
+      "form": {
+        "title": "Informace o zákazníkovi",
+        "name": "Celé jméno",
+        "email": "Email",
+        "phone": "Telefonní číslo",
+        "shipping": {
+          "title": "Doručovací adresa",
+          "address1": "Adresa",
+          "address2": "Byt, apartmán, atd. (volitelné)",
+          "city": "Město",
+          "province": "Stát/Provincie",
+          "zip": "PSČ",
+          "country": "Země"
+        },
+        "preferences": {
+          "title": "Preference doručení",
+          "date": "Preferované datum doručení (volitelné)",
+          "occasion": "Příležitost (volitelné)",
+          "occasions": {
+            "birthday": "Narozeniny",
+            "anniversary": "Výročí",
+            "wedding": "Svatba",
+            "thank_you": "Děkuji",
+            "just_because": "Jen tak"
+          },
+          "occasion_placeholder": "Vyberte příležitost",
+          "gift_message": "Dárkový vzkaz (volitelné)"
+        },
+        "marketing": {
+          "title": "Marketingové preference",
+          "consent": "Souhlasím s přijímáním marketingových emailů.",
+          "disclaimer": "Odhlásit se můžete kdykoli."
+        },
+        "sms": {
+          "consent": "Souhlasím s přijímáním marketingových SMS zpráv.",
+          "disclaimer": "Odhlásit se můžete kdykoli."
+        },
+        "submit": "Mám štěstí!",
+        "cancel": "Zrušit",
+        "input": {
+          "required": "Pole je povinné",
+          "email": "Zadejte platnou emailovou adresu",
+          "phone": "Zadejte platné telefonní číslo",
+          "max_length": "{{ max_length }} znaků maximum",
+          "min_length": "{{ min_length }} znaků minimum",
+          "invalid": "Zadejte platnou hodnotu",
+          "invalid_date": "Zadejte platné datum (RRRR-MM-DD)",
+          "invalid_occasion": "Vyberte platnou příležitost",
+          "marketing_consent_required": "Musíte souhlasit s přijímáním marketingové komunikace pro účast",
+          "sms_consent_required": "Musíte souhlasit s přijímáním SMS zpráv pro účast",
+          "network_error": "Chyba sítě. Zkontrolujte připojení a zkuste to znovu.",
+          "general_error": "Zkontrolujte formulář na chyby.",
+          "server_error": "Chyba serveru. Zkuste to později.",
+          "invalid_request": "Neplatný požadavek. Zkontrolujte své informace.",
+          "invalid_response": "Neplatná odpověď ze serveru. Zkuste to znovu."
+        }
+      },
+      "order_summary": {
+        "title": "Shrnutí objednávky",
+        "product": "Produkt",
+        "price": "Cena",
+        "total": "Celkem"
+      },
+      "success": {
+        "title": "Děkujeme!",
+        "return": "Zpět k nákupu"
+      }
+    }
+  },
+  "package_protection": {
+    "protection_summary": "Vaše objednávka je chráněna za {price}",
+    "see_why": "proč",
+    "see_less": "méně",
+    "benefits_header": "",
+    "benefits": "Výhody",
+    "with_coverage": "S krytím",
+    "no_coverage": "Bez krytí",
+    "refund_replacement": "Vrácení peněz nebo náhrada při krádeži, ztrátě nebo poškození",
+    "priority_support": "Prioritní podpora 24/7",
+    "protected_by": "Chráněno",
+    "label": "Ochrana Balíčku",
+    "popup": {
+      "title": {
+        "selected": "Máme vás pokryté.",
+        "unselected": "Mohli bychom vás pokrýt."
+      },
+      "subtitle": "Co je pokryto?",
+      "features": {
+        "protection": {
+          "title": "Ochrana proti ztrátě, krádeži a poškození",
+          "description": "Získejte rychlé řešení, pokud váš balíček nikdy nedorazí nebo dorazí poškozený."
+        },
+        "instantResolution": {
+          "title": "Okamžité řešení",
+          "description": "Nahlaste problém a získejte vrácení peněz nebo náhradu již za 1 pracovní den."
+        },
+        "claimSupport": {
+          "title": "Jednoduchý proces reklamace",
+          "description": "Podejte reklamaci za méně než 30 sekund s naším oceněným týmem podpory."
+        },
+        "carbonNeutral": {
+          "title": "Uhlíkově neutrální doprava",
+          "description": "Vaše chráněné objednávky budou doručeny uhlíkově neutrálně bez dalších poplatků."
+        }
+      },
+      "disclaimer": "Ochrana Přepravy je poskytována přímo naším týmem. Pokrývá ztrátu, krádež nebo poškození během přepravy pro způsobilé objednávky. Nároky musí být podány do 10 dnů od doručení nebo očekávaného data doručení. Tato ochrana není vratná a platí pouze pro objednávky s vybranou možností při placení.",
+      "links": {
+        "fileClaim": "Podat reklamaci",
+        "privacy": "Zásady ochrany osobních údajů",
+        "terms": "Podmínky služby"
+      }
+    }
+  },
+  "promo_banner": {
+    "close": "Zavřít banner"
+  }
+}
