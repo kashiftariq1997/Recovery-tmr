@@ -50,7 +50,7 @@
     "@shopify/shopify-app-remix": "^3.7.0",
     "@shopify/shopify-app-session-storage-prisma": "^6.0.0",
     "@shopify/storefront-api-client": "^1.0.7",
-    "axios": "^1.10.0",
+    "axios": "^1.15.0",
     "countries-and-timezones": "^3.6.0",
     "date-fns": "^4.1.0",
     "date-holidays": "^3.23.12",
