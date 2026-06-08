@@ -25,7 +25,7 @@
     }
   },
   "devDependencies": {
-    "vitest": "^0.29.8"
+    "vitest": "^3.2.6"
   },
   "dependencies": {
     "@shopify/shopify_function": "1.0.0"
